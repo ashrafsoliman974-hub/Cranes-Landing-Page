@@ -1,0 +1,297 @@
+{
+  "sectors": [
+    {
+      "id": "construction",
+      "title": {
+        "ar": "الإنشاءات والمباني",
+        "en": "Construction",
+        "zh": "建筑工程",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "roads-bridges",
+      "title": {
+        "ar": "الطرق والأنفاق والكباري",
+        "en": "Roads, Tunnels & Bridges",
+        "zh": "道路、隧道与桥梁",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "power-stations",
+      "title": {
+        "ar": "محطات توليد الطاقة",
+        "en": "Power Stations",
+        "zh": "发电站",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "oil-gas",
+      "title": {
+        "ar": "البترول والغاز والبتروكيماويات",
+        "en": "Oil, Gas & Petrochemicals",
+        "zh": "石油、天然气与石化",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "marine",
+      "title": {
+        "ar": "الأرصفة البحرية والموانئ",
+        "en": "Marine Jetties & Sea Water",
+        "zh": "海运码头与涉水工程",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "industrial",
+      "title": {
+        "ar": "المنشآت الصناعية",
+        "en": "Industrial Facilities",
+        "zh": "工业设施",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "water-wastewater",
+      "title": {
+        "ar": "محطات المياه والصرف الصحي",
+        "en": "Water & Wastewater Stations",
+        "zh": "水厂与污水处理/排水泵站",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "el-dabaa-nuclear",
+      "sector": "power-stations",
+      "name": {
+        "ar": "مشروع محطة الضبعة النووية",
+        "en": "El Dabaa Nuclear Power Plant",
+        "zh": "达巴核电站",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "أعمال الرفع الثقيل والإنشاءات لمشروع محطة الضبعة النووية (التفاصيل قيد الإضافة).",
+        "en": "Heavy lifting support at El Dabaa Nuclear Power Plant (details to be added).",
+        "zh": "达巴核电站重型吊装支持（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 31.0442, "lng": 28.4979 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "rod-el-farag-axis",
+      "sector": "roads-bridges",
+      "name": {
+        "ar": "مشروع محور روض الفرج",
+        "en": "Rod El Farag Axis",
+        "zh": "罗德法拉格轴线桥梁项目",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "عمليات رفع ثقيلة لمشروع محور روض الفرج (التفاصيل قيد الإضافة).",
+        "en": "Heavy crane operations for the Rod El Farag Axis corridor (details to be added).",
+        "zh": "罗德法拉格轴线交通走廊重型起重机作业（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 30.1066, "lng": 31.2244 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "el-zomor-canal",
+      "sector": "water-wastewater",
+      "name": {
+        "ar": "مشروع ترعة الزمر",
+        "en": "El Zomor Canal",
+        "zh": "祖穆尔运河项目",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "أعمال البنية التحتية والرفع لمشروع ترعة الزمر (التفاصيل قيد الإضافة).",
+        "en": "Water and infrastructure crane works along El Zomor Canal (details to be added).",
+        "zh": "祖穆尔运河水利基础设施起重机作业（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 30.0085, "lng": 31.1965 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "bahr-el-baqar-wastewater",
+      "sector": "water-wastewater",
+      "name": {
+        "ar": "محطة صرف بحر البقر",
+        "en": "Bahr El Baqar Wastewater Station",
+        "zh": "巴赫尔·巴卡尔污水处理/排水泵站",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "دعم أعمال الرفع الثقيل لمحطة صرف بحر البقر (التفاصيل قيد الإضافة).",
+        "en": "Heavy lifting support for Bahr El Baqar Wastewater Station (details to be added).",
+        "zh": "巴赫尔·巴卡尔污水处理/排水泵站重型吊装支持（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 30.9781, "lng": 32.3338 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "10th-ramadan-wastewater",
+      "sector": "water-wastewater",
+      "name": {
+        "ar": "محطة صرف العاشر من رمضان",
+        "en": "10th of Ramadan Wastewater Station",
+        "zh": "斋月十日城污水处理/排水泵站",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "أعمال الرفع لمحطة صرف العاشر من رمضان (التفاصيل قيد الإضافة).",
+        "en": "Crane lifting operations at 10th of Ramadan Wastewater Station (details to be added).",
+        "zh": "斋月十日城污水处理/排水泵站起重机吊装作业（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 30.3064, "lng": 31.7414 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "north-giza-power-station",
+      "sector": "power-stations",
+      "name": {
+        "ar": "محطة كهرباء شمال الجيزة",
+        "en": "North Giza Power Station",
+        "zh": "北吉萨发电站",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "أعمال الرفع الثقيل لمحطة توليد كهرباء شمال الجيزة (التفاصيل قيد الإضافة).",
+        "en": "Heavy lifting works at North Giza Power Station (details to be added).",
+        "zh": "北吉萨发电站重型吊装作业（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 30.1684, "lng": 31.0692 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "el-sokhna-power-station",
+      "sector": "power-stations",
+      "name": {
+        "ar": "محطة كهرباء العين السخنة",
+        "en": "El Sokhna Power Station",
+        "zh": "苏赫奈泉发电站",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "عمليات الرفع لمحطة كهرباء العين السخنة (التفاصيل قيد الإضافة).",
+        "en": "Crane operations at El Sokhna Power Station (details to be added).",
+        "zh": "苏赫奈泉发电站起重机作业（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 29.5931, "lng": 32.3414 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "zafarana-wind-farm",
+      "sector": "power-stations",
+      "name": {
+        "ar": "مزرعة رياح الزعفرانة",
+        "en": "Zafarana Wind Farm",
+        "zh": "扎法拉纳风电场",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "رفع وتركيب توربينات الرياح في الزعفرانة (التفاصيل قيد الإضافة).",
+        "en": "Wind turbine lifting operations at Zafarana Wind Farm (details to be added).",
+        "zh": "扎法拉纳风电场风机吊装作业（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 29.1167, "lng": 32.65 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "zohr-oil-field",
+      "sector": "oil-gas",
+      "name": {
+        "ar": "حقل ظهر للغاز",
+        "en": "Zohr Gas & Oil Field",
+        "zh": "佐尔油气田",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "عمليات الرفع الثقيل لمنشآت حقل ظهر (التفاصيل قيد الإضافة).",
+        "en": "Heavy lifting support at Zohr Field onshore facilities (details to be added).",
+        "zh": "佐尔油气田陆上设施重型吊装支持（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 31.2816, "lng": 32.1642 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "mostorod-refinery",
+      "sector": "oil-gas",
+      "name": {
+        "ar": "مصفاة مسطرد للبترول",
+        "en": "Mostorod Refinery",
+        "zh": "莫斯托罗德炼油厂",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "أعمال الرفع والصيانة الثقيلة في مصفاة مسطرد (التفاصيل قيد الإضافة).",
+        "en": "Refinery maintenance and heavy lift support at Mostorod (details to be added).",
+        "zh": "莫斯托罗德炼油厂检修与重型吊装支持（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 30.1456, "lng": 31.2947 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "grand-egyptian-museum",
+      "sector": "construction",
+      "name": {
+        "ar": "المتحف المصري الكبير",
+        "en": "Grand Egyptian Museum",
+        "zh": "大埃及博物馆",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "دعم أعمال الرفع في مشروع المتحف المصري الكبير (التفاصيل قيد الإضافة).",
+        "en": "Heavy lifting support at the Grand Egyptian Museum site (details to be added).",
+        "zh": "大埃及博物馆工地重型吊装支持（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 29.9945, "lng": 31.1194 },
+      "imageUrl": "",
+      "detailsPending": true
+    },
+    {
+      "id": "sukari-gold-mine",
+      "sector": "industrial",
+      "name": {
+        "ar": "منجم السكري للذهب",
+        "en": "Sukari Gold Mine",
+        "zh": "苏卡里金矿",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "عمليات الرفع الصناعية في منجم السكري (التفاصيل قيد الإضافة).",
+        "en": "Industrial crane lifting at Sukari Gold Mine (details to be added).",
+        "zh": "苏卡里金矿工业起重机吊装作业（详细信息待补充）。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 24.9489, "lng": 34.7114 },
+      "imageUrl": "",
+      "detailsPending": true
+    }
+  ]
+}

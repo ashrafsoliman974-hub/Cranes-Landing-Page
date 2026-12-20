@@ -1,0 +1,307 @@
+{
+  "heroSlides": [
+    {
+      "id": "hero-1",
+      "imageUrl": "/src/assets/images/crane_media_hero_1795666344039.webp",
+      "altKey": "media.alts.hero1",
+      "alt": {
+        "ar": "ونش زاحف ثقيل في موقع إنشائي ليلي في مصر",
+        "en": "Heavy crawler crane operating at a twilight construction site in Egypt",
+        "zh": "埃及大型工地暮色中的重型履带式起重机",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "hero-2",
+      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "altKey": "media.alts.hero2",
+      "alt": {
+        "ar": "ونش زاحف يرفع كمرات كباري فولاذية",
+        "en": "Crawler crane lifting steel bridge girders at dusk",
+        "zh": "履带式起重机吊装钢桥箱梁",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "hero-3",
+      "imageUrl": "/src/assets/images/crane_gallery_allterrain_1795666345053.webp",
+      "altKey": "media.alts.hero3",
+      "alt": {
+        "ar": "ونش جميع التضاريس في موقع محطة طاقة",
+        "en": "All-terrain mobile crane stationed at a power generation facility",
+        "zh": "全地形起重机在发电站项目现场",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "hero-4",
+      "imageUrl": "/src/assets/images/crane_gallery_port_1795666345523.webp",
+      "altKey": "media.alts.hero4",
+      "alt": {
+        "ar": "أوناش ثقيلة على رصيف ميناء بحري",
+        "en": "Twin heavy cranes operating on a coastal marine jetty",
+        "zh": "双台重型起重机在海运码头作业",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "crane-rental",
+      "title": {
+        "ar": "تأجير الأوناش",
+        "en": "Crane Rental",
+        "zh": "起重机租赁",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "description": {
+        "ar": "تأجير الأوناش المتحركة والزاحفة قصير وطويل الأجل بقدرات من 30 إلى 800 طن مع مشغلين معتمدين وعرض سعر في نفس اليوم.",
+        "en": "Short-term and long-term mobile and crawler crane rentals from 30T to 800T with certified operators and same-day quotations.",
+        "zh": "提供 30 至 800 吨移动式及履带式设备长短期起重机租赁，配备认证操作手并提供当日报价。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "crane-sales",
+      "title": {
+        "ar": "مبيعات الأوناش (جديدة ومستعملة معتمدة)",
+        "en": "Crane Sales (New & Certified Used)",
+        "zh": "起重机销售（全新及认证二手设备）",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "description": {
+        "ar": "بيع الأوناش الجديدة والمستعملة المفحوصة والمعتمدة وفق متطلبات المشاريع الصناعية والإنشائية.",
+        "en": "Supply of new and inspection-ready certified used cranes matched to industrial and infrastructure requirements.",
+        "zh": "提供符合工业与基建项目标准的全新及经检验认证的二手起重机销售服务。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "lift-planning",
+      "title": {
+        "ar": "تخطيط الرفع الهندسي",
+        "en": "Engineered Lift Planning",
+        "zh": "吊装方案设计",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "description": {
+        "ar": "إعداد دراسات وخطط تخطيط الرفع الهندسية وعمليات الرفع المزدوج وفق أعلى معايير السلامة الدولية.",
+        "en": "Engineered lift plans, tandem lift calculations, and rigging studies built to international safety standards.",
+        "zh": "按照国际安全标准编制工程吊装方案、双机抬吊计算与索具方案。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "transport-surveys",
+      "title": {
+        "ar": "النقل الثقيل ومعاينة الطرق",
+        "en": "Heavy Equipment Transport & Road Surveys",
+        "zh": "重型设备运输与路况勘察",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "description": {
+        "ar": "خدمات النقل الثقيل للمعدات وتنفيذ معاينات الطرق والتصاريح اللوجستية في جميع أنحاء مصر ومنطقة الشرق الأوسط وشمال أفريقيا.",
+        "en": "Heavy equipment transport logistics, route surveys, and mobilization coordination across Egypt and MENA.",
+        "zh": "为埃及及中东北非地区提供重型设备运输物流、路况勘察与现场调遣协调服务。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    }
+  ],
+  "articles": [
+    {
+      "slug": "crane-rental-guide-egypt",
+      "category": {
+        "ar": "دليل المعدات",
+        "en": "Equipment Guide",
+        "zh": "设备指南",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "readTimeMinutes": 5,
+      "title": {
+        "ar": "دليل تأجير الأوناش في مصر",
+        "en": "Crane Rental Guide in Egypt",
+        "zh": "埃及起重机租赁指南",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "excerpt": {
+        "ar": "",
+        "en": "",
+        "zh": "",
+        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+      },
+      "body": {
+        "ar": "",
+        "en": "",
+        "zh": "",
+        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+      }
+    },
+    {
+      "slug": "why-hire-professional-crane-services",
+      "category": {
+        "ar": "العمليات الهندسية",
+        "en": "Operations",
+        "zh": "工程运营",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "readTimeMinutes": 4,
+      "title": {
+        "ar": "لماذا تستعين بخدمات الأوناش الاحترافية",
+        "en": "Why Hire Professional Crane Services",
+        "zh": "为何选择专业起重机租赁服务",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "excerpt": {
+        "ar": "",
+        "en": "",
+        "zh": "",
+        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+      },
+      "body": {
+        "ar": "",
+        "en": "",
+        "zh": "",
+        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+      }
+    },
+    {
+      "slug": "top-crane-safety-tips-egypt",
+      "category": {
+        "ar": "السلامة والجودة",
+        "en": "Safety & SHEQ",
+        "zh": "安全与质量",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "readTimeMinutes": 6,
+      "title": {
+        "ar": "أهم نصائح السلامة لتشغيل الأوناش في مصر",
+        "en": "Top Crane Safety Tips in Egypt",
+        "zh": "埃及起重机作业核心安全提示",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "excerpt": {
+        "ar": "",
+        "en": "",
+        "zh": "",
+        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+      },
+      "body": {
+        "ar": "",
+        "en": "",
+        "zh": "",
+        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t-1",
+      "author": "Ahmed El-Sayed",
+      "role": {
+        "ar": "مدير مشروع",
+        "en": "Project Manager",
+        "zh": "项目经理",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "quote": {
+        "ar": "وفرت إيجيبت كرينز ونشاً زاحفاً بقدرة 600 طن لأعمال صيانة المصفاة خلال 48 ساعة من الإخطار. كان المشغل على درجة عالية من الخبرة والمستندات مكتملة وخطة الرفع الهندسية دقيقة، ونعمل معهم منذ 8 سنوات.",
+        "en": "Egypt Cranes delivered a 600-ton crawler crane for refinery maintenance within 48 hours of notice. The operator was highly experienced, the documents were clean, and the lift plan was precise. We have worked with them for 8 years.",
+        "zh": "Egypt Cranes 在接到通知后 48 小时内调遣了一台 600 吨履带式起重机用于炼油厂检修。操作手经验丰富，文件齐全，吊装方案精准，我们已与他们合作 8 年。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "t-2",
+      "author": "Mahmoud Hassan",
+      "role": {
+        "ar": "مهندس موقع",
+        "en": "Site Engineer",
+        "zh": "现场工程师",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "quote": {
+        "ar": "استخدمنا 3 أوناش LIEBHERR جميع التضاريس من إيجيبت كرينز في مشروع العاصمة الإدارية الجديدة. كان التجهيز والتحريك في الموعد المحدد في كل مرة، وفريق التنسيق لديهم هو الأسرع الذي عملت معه في مصر.",
+        "en": "We used 3 LIEBHERR all-terrain cranes from Egypt Cranes on the New Administrative Capital project. Mobilization was on time every single time. Their coordination team is the fastest I have worked with in Egypt.",
+        "zh": "我们在新行政首都项目中使用了 Egypt Cranes 的 3 台 LIEBHERR 全地形起重机，每次进场调遣都非常准时，其协调团队的响应速度在埃及首屈一指。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "question": {
+        "ar": "ما قدرات الرفع الثقيل المتاحة لدى إيجيبت كرينز؟",
+        "en": "What heavy lifting capacities are available?",
+        "zh": "Egypt Cranes 提供哪些起重量级别的设备？",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "answer": {
+        "ar": "نشغل أسطولاً يضم أكثر من 100 ونش بقدرات رفع تصل إلى 800T من علامات عالمية تشمل DEMAG وLIEBHERR وGROVE وHITACHI وKRUPP وSumitomo وGOTTWALD.",
+        "en": "We operate a fleet of 100+ cranes with lifting capacities up to 800T from global manufacturers including DEMAG, LIEBHERR, GROVE, HITACHI, KRUPP, Sumitomo, and GOTTWALD.",
+        "zh": "我们拥有超过 100 台起重机，最大起重量达 800T，涵盖 DEMAG、LIEBHERR、GROVE、HITACHI、KRUPP、Sumitomo 和 GOTTWALD 等国际品牌。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "faq-2",
+      "question": {
+        "ar": "ما المناطق الجغرافية والقطاعات التي تغطيها خدماتكم؟",
+        "en": "What geographic areas and industrial zones do you serve?",
+        "zh": "服务覆盖哪些地理区域和工业园区？",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "answer": {
+        "ar": "تغطية شاملة في جميع أنحاء مصر ومنطقة الشرق الأوسط وشمال أفريقيا، بما في ذلك القاهرة الكبرى والعاصمة الإدارية والإسكندرية والعين السخنة والسويس وبورسعيد والسادس من أكتوبر وصعيد مصر والمناطق الساحلية، بعد خبرة تتجاوز 35 عاماً وأكثر من 250 مشروعاً.",
+        "en": "Nationwide coverage across Egypt and MENA—including Greater Cairo, the New Administrative Capital, Alexandria, Ain Sokhna, Suez, Port Said, 6th of October City, Upper Egypt, and coastal zones—backed by 35+ years and 250+ completed projects.",
+        "zh": "服务覆盖全埃及（含大开罗、新行政首都、亚历山大、苏赫奈泉、苏伊士、塞得港、十月六日城、上埃及及沿海工业区）及中东北非地区，拥有 35+ 年经验及 250+ 完工项目。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "faq-3",
+      "question": {
+        "ar": "ما مدة تجهيز وتحريك الأوناش إلى الموقع، وما مدة الرد على عروض الأسعار؟",
+        "en": "How long does mobilization take, and how fast do you quote?",
+        "zh": "设备调遣进场需要多长时间？报价响应速度如何？",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "answer": {
+        "ar": "نوفر عرض سعر في نفس اليوم، وبحد أقصى 48 ساعة للرد، مع دعم على مدار 24/7. يتم تحريك الأوناش الهيدروليكية عادةً خلال 24 إلى 72 ساعة، بينما تتطلب الأوناش الزاحفة الكبيرة (200T–800T) معاينة الطرق والتصاريح خلال 3 إلى 7 أيام.",
+        "en": "We provide same-day quotations with a maximum response time of 48 hours and 24/7 support. Hydraulic cranes mobilize within 24–72 hours in Greater Cairo and the Delta, while large crawler cranes (200T–800T) typically require 3–7 days for route surveys and permits.",
+        "zh": "我们提供当日报价（最长响应时间不超过 48 小时）及 24/7 全天候支持。大开罗及三角洲地区的液压起重机通常在 24–72 小时内进场，大型履带式起重机（200T–800T）因需路勘与许可通常需要 3–7 天。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "faq-4",
+      "question": {
+        "ar": "هل المشغلون والمعدات معتمدون لمواقع البترول والغاز والمشاريع القومية؟",
+        "en": "Are operators and cranes certified for oil, gas, and high-security sites?",
+        "zh": "操作手和设备是否具备油气及高安全标准工地的认证？",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "answer": {
+        "ar": "نعم، الشركة حاصلة على شهادات ISO 9001:2015 وISO 14001:2015 وISO 45001:2018، وجميع المشغلين معتمدون والمعدات تخضع لفحص يومي واختبار أحمال سنوي من جهة ثالثة مستقلة.",
+        "en": "Yes. Egypt Cranes holds ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications. All operators are third-party certified, and equipment undergoes daily checks plus annual independent third-party load testing.",
+        "zh": "是的。Egypt Cranes 持有 ISO 9001:2015、ISO 14001:2015 和 ISO 45001:2018 认证。所有操作手均持第三方认证，设备每日巡检并每年接受独立第三方载荷测试。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "faq-5",
+      "question": {
+        "ar": "كيف يتم احتساب تكلفة تأجير الأوناش؟",
+        "en": "How are crane rental rates structured?",
+        "zh": "起重机租赁费率如何计算？",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "answer": {
+        "ar": "تعتمد التكلفة على قدرة الونش ومدة الإيجار وموقع المشروع ومتطلبات الرفع. وتوفر العقود الشهرية أسعاراً يومية أقل مقارنة بالحجوزات اليومية قصيرة الأجل، كما يمكن أن تشمل الباقات المشغلين والوقود والنقل والتجهيز.",
+        "en": "Rates depend on crane capacity, rental duration, project location, and lift scope. Monthly contracts provide lower daily rates than short-term daily bookings, and packages can include operators, fuel, and mobilization.",
+        "zh": "起重机租赁费用根据设备吨位、租赁周期、项目地点及吊装需求而定。按月租赁的日均费率通常低于短期日租，并可包含操作手、燃油及调遣服务。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    }
+  ]
+}

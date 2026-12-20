@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Egypt Cranes Design Tokens — FlowTex Visual Replica System
+   Reference Viewport: 1355 x 605
+   Single source of truth for colors, typography, layout, and motion tokens.
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --black: #000000;
+  --white: #FFFFFF;
+  --panel-dark: #1A1A15;
+  --panel-dark-alpha: rgba(0, 0, 0, 0.85);
+  --strip-light: #F0F0F0;
+  --accent-gold: #DCAC3F; /* [VERIFY] Estimated from FlowTex reference; swappable here */
+  --line: #737373;
+  --frame: rgba(255, 255, 255, 0.50);
+  --overlay: rgba(0, 0, 0, 0.40);
+
+  /* Egypt Cranes Original Brand Colors (preserved for light backgrounds / accents) */
+  --brand-charcoal: #3B3B38;
+  --brand-red: #9A3034;
+
+  /* Typography Families */
+  --font-latin: 'Montserrat', sans-serif;
+  --font-arabic: 'Cairo', sans-serif;
+  --font-chinese: 'Noto Sans SC', sans-serif;
+  --font-active: var(--font-arabic);
+
+  /* Type Scale & Letter-Spacing */
+  --title-size: clamp(2.25rem, 4.5vw, 4rem); /* ~60-64px at 1355px */
+  --title-tracking: 0.30em;
+  --title-tracking-rtl: 0em;
+  --title-tracking-zh: 0.08em;
+  --menu-item-size: 0.9375rem; /* 15px */
+  --tab-size: 0.75rem; /* 12px */
+  --tab-tracking: 0.20em;
+
+  /* Layout Geometry (Reference 1355x605, logical offsets for RTL/LTR mirroring) */
+  --menu-width-desktop: 439px; /* ~32.4% viewport */
+  --menu-close-top: 51px;
+  --menu-close-inset: 32px;
+  --menu-list-inset: 60px;
+  --menu-list-width: 231px;
+  --menu-item-height: 107px;
+
+  --page-title-top: 125px;
+  --page-title-inset: 121px;
+  --panel-top: 159px;
+  --panel-inset: 121px;
+  --strip-top: 223px;
+  --strip-inset: 221px;
+  --cards-top: 259px;
+  --cards-inset: 157px;
+  --card-gap: 27px;
+  --card-width-min: 273px;
+  --card-width-max: 288px;
+  --tabs-inset: 72px;
+
+  /* Corner Bracket Frame Geometry */
+  --frame-inset-x: 15px;
+  --frame-inset-y: 30px;
+  --frame-arm-h: 200px;
+  --frame-arm-v: 70px;
+  --frame-stroke: 1px;
+
+  /* Motion Tokens [VERIFY against FlowTex original] */
+  --duration-menu: 450ms;
+  --easing-menu: cubic-bezier(0.77, 0, 0.18, 1);
+  --duration-fade: 300ms;
+  --stagger-step: 70ms;
+  --duration-image-zoom: 600ms;
+  --duration-page-curtain: 600ms;
+  --duration-tab-crossfade: 400ms;
+  --duration-bg-reveal: 1000ms;
+  --easing-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-Index Layers */
+  --z-bg: 0;
+  --z-panel: 10;
+  --z-header: 30;
+  --z-floating: 40;
+  --z-overlay: 50;
+  --z-curtain: 55;
+  --z-menu: 60;
+  --z-lightbox: 80;
+}
+
+/* Language-specific font and tracking overrides */
+html[lang="ar"] {
+  --font-active: var(--font-arabic);
+}
+
+html[lang="en"] {
+  --font-active: var(--font-latin);
+}
+
+html[lang="zh"] {
+  --font-active: var(--font-chinese);
+}

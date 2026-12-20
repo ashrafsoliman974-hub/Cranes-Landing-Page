@@ -1,0 +1,72 @@
+{
+  "name": {
+    "ar": "إيجيبت كرينز",
+    "en": "Egypt Cranes",
+    "zh": "Egypt Cranes",
+    "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+  },
+  "legalName": {
+    "ar": "شركة المقاولات التخصصية - كرينز",
+    "en": "The Specialized Contracting Company \"CRANES\"",
+    "zh": "专业工程承包公司 \"CRANES\"",
+    "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+  },
+  "foundedYear": 1990,
+  "companyType": {
+    "ar": "شركة مساهمة مصرية",
+    "en": "Egyptian Joint-Stock Company",
+    "zh": "埃及股份有限公司",
+    "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+  },
+  "stats": {
+    "cranes": "100+",
+    "projects": "250+",
+    "maxCapacity": "800T",
+    "years": "35+",
+    "availability": "24/7"
+  },
+  "quotationSla": {
+    "ar": "عرض سعر في نفس اليوم، وبحد أقصى 48 ساعة للرد.",
+    "en": "Same-day quotation, and a maximum response time of 48 hours.",
+    "zh": "当日提供报价，最长响应时间不超过 48 小时。",
+    "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+  },
+  "certifications": [
+    "ISO 9001:2015",
+    "ISO 14001:2015",
+    "ISO 45001:2018"
+  ],
+  "brands": [
+    "DEMAG",
+    "LIEBHERR",
+    "GROVE",
+    "HITACHI",
+    "KRUPP",
+    "Sumitomo",
+    "GOTTWALD"
+  ],
+  "contact": {
+    "mobile": "+20 100 818 1125",
+    "mobileHref": "tel:+201008181125",
+    "whatsappHref": "https://wa.me/201008181125",
+    "landline": "+20 2 2417 5419",
+    "landlineHref": "tel:+20224175419",
+    "email": "info@egyptcranes.com",
+    "address": {
+      "ar": "41 شارع النزهة، مصر الجديدة، القاهرة",
+      "en": "41 El Nozha St., Heliopolis, Cairo",
+      "zh": "埃及开罗赫利奥波利斯 El Nozha 街 41 号",
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    "coordinates": {
+      "lat": 30.0897,
+      "lng": 31.3372
+    }
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/EGYPTHEAVYCRANES",
+    "linkedin": "https://www.linkedin.com/company/egyptcranes/",
+    "youtube": "https://youtube.com/channel/UCC_dq0sC-ry0-On1pVoxO9A",
+    "instagram": "https://www.instagram.com/egyptcranesofficial/"
+  }
+}

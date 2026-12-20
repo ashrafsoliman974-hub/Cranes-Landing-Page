@@ -1,0 +1,436 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'ashraf.soliman974@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidLangStatusMap(m) {
+      return m is map
+        && m.keys().hasAll(['ar', 'en', 'zh'])
+        && m.keys().hasOnly(['ar', 'en', 'zh'])
+        && m.ar in ['draft', 'reviewed']
+        && m.en in ['draft', 'reviewed']
+        && m.zh in ['draft', 'reviewed'];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'displayName', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.role in ['admin', 'editor', 'super_admin']
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidFleetCategory(data) {
+      return data.keys().hasAll(['id', 'totalCount', 'titleEn', 'order', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'totalCount', 'capacityRange', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && data.totalCount is number && data.totalCount >= 0
+        && (!('capacityRange' in data) || (data.capacityRange is string && data.capacityRange.size() <= 80))
+        && (!('titleAr' in data) || (data.titleAr is string && data.titleAr.size() <= 150))
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 150
+        && (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 150))
+        && (!('titleStatus' in data) || isValidLangStatusMap(data.titleStatus))
+        && data.order is number
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFleetItem(data) {
+      return data.keys().hasAll(['id', 'category', 'brand', 'model', 'capacity', 'order', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'category', 'brand', 'model', 'capacity', 'imageUrl', 'availability', 'order', 'status', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && data.category in ['crawler', 'all-terrain', 'lattice-boom', 'truck-mounted', 'rough-terrain']
+        && data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 80
+        && data.model is string && data.model.size() >= 1 && data.model.size() <= 120
+        && data.capacity is string && data.capacity.size() >= 1 && data.capacity.size() <= 40
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
+        && (!('availability' in data) || data.availability in ['available', 'on-project', 'maintenance'])
+        && (!('status' in data) || isValidLangStatusMap(data.status))
+        && data.order is number
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProjectSector(data) {
+      return data.keys().hasAll(['id', 'titleEn', 'order', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && (!('titleAr' in data) || (data.titleAr is string && data.titleAr.size() <= 200))
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 200
+        && (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 200))
+        && (!('titleStatus' in data) || isValidLangStatusMap(data.titleStatus))
+        && data.order is number
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProjectItem(data) {
+      return data.keys().hasAll(['id', 'sector', 'nameAr', 'nameEn', 'nameZh', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'sector', 'nameAr', 'nameEn', 'nameZh', 'nameStatus', 'summaryAr', 'summaryEn', 'summaryZh', 'summaryStatus', 'locationAr', 'locationEn', 'locationZh', 'locationStatus', 'lat', 'lng', 'imageUrl', 'galleryUrls', 'detailsPending', 'order', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && data.sector is string && data.sector.size() >= 1 && data.sector.size() <= 80
+        && data.nameAr is string && data.nameAr.size() <= 200
+        && data.nameEn is string && data.nameEn.size() <= 200
+        && data.nameZh is string && data.nameZh.size() <= 200
+        && (!('nameStatus' in data) || isValidLangStatusMap(data.nameStatus))
+        && (!('summaryAr' in data) || (data.summaryAr is string && data.summaryAr.size() <= 1000))
+        && (!('summaryEn' in data) || (data.summaryEn is string && data.summaryEn.size() <= 1000))
+        && (!('summaryZh' in data) || (data.summaryZh is string && data.summaryZh.size() <= 1000))
+        && (!('summaryStatus' in data) || isValidLangStatusMap(data.summaryStatus))
+        && (!('locationAr' in data) || (data.locationAr is string && data.locationAr.size() <= 200))
+        && (!('locationEn' in data) || (data.locationEn is string && data.locationEn.size() <= 200))
+        && (!('locationZh' in data) || (data.locationZh is string && data.locationZh.size() <= 200))
+        && (!('locationStatus' in data) || isValidLangStatusMap(data.locationStatus))
+        && (!('lat' in data) || data.lat is number)
+        && (!('lng' in data) || data.lng is number)
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
+        && (!('galleryUrls' in data) || (data.galleryUrls is list && data.galleryUrls.size() <= 12 && (data.galleryUrls.size() == 0 || data.galleryUrls[0] is string)))
+        && (!('detailsPending' in data) || data.detailsPending is bool)
+        && (!('order' in data) || data.order is number)
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidServiceItem(data) {
+      return data.keys().hasAll(['id', 'titleEn', 'order', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'descriptionAr', 'descriptionEn', 'descriptionZh', 'descriptionStatus', 'order', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && (!('titleAr' in data) || (data.titleAr is string && data.titleAr.size() <= 200))
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 200
+        && (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 200))
+        && (!('titleStatus' in data) || isValidLangStatusMap(data.titleStatus))
+        && (!('descriptionAr' in data) || (data.descriptionAr is string && data.descriptionAr.size() <= 2000))
+        && (!('descriptionEn' in data) || (data.descriptionEn is string && data.descriptionEn.size() <= 2000))
+        && (!('descriptionZh' in data) || (data.descriptionZh is string && data.descriptionZh.size() <= 2000))
+        && (!('descriptionStatus' in data) || isValidLangStatusMap(data.descriptionStatus))
+        && data.order is number
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['id', 'category', 'imageUrl', 'order', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'category', 'imageUrl', 'aspectClass', 'widthPx', 'altAr', 'altEn', 'altZh', 'altStatus', 'order', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 1000
+        && (!('aspectClass' in data) || (data.aspectClass is string && data.aspectClass.size() <= 60))
+        && (!('widthPx' in data) || data.widthPx is number)
+        && (!('altAr' in data) || (data.altAr is string && data.altAr.size() <= 300))
+        && (!('altEn' in data) || (data.altEn is string && data.altEn.size() <= 300))
+        && (!('altZh' in data) || (data.altZh is string && data.altZh.size() <= 300))
+        && (!('altStatus' in data) || isValidLangStatusMap(data.altStatus))
+        && data.order is number
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidArticleItem(data) {
+      return data.keys().hasAll(['slug', 'titleEn', 'translationStatus', 'published', 'updatedAt'])
+        && data.keys().hasOnly(['slug', 'categoryAr', 'categoryEn', 'categoryZh', 'categoryStatus', 'readTimeMinutes', 'imageUrl', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'excerptAr', 'excerptEn', 'excerptZh', 'excerptStatus', 'bodyAr', 'bodyEn', 'bodyZh', 'bodyStatus', 'seoTitleAr', 'seoTitleEn', 'seoTitleZh', 'seoTitleStatus', 'seoDescriptionAr', 'seoDescriptionEn', 'seoDescriptionZh', 'seoDescriptionStatus', 'order', 'translationStatus', 'published', 'updatedAt'])
+        && isValidId(data.slug)
+        && (!('categoryAr' in data) || (data.categoryAr is string && data.categoryAr.size() <= 150))
+        && (!('categoryEn' in data) || (data.categoryEn is string && data.categoryEn.size() <= 150))
+        && (!('categoryZh' in data) || (data.categoryZh is string && data.categoryZh.size() <= 150))
+        && (!('categoryStatus' in data) || isValidLangStatusMap(data.categoryStatus))
+        && (!('readTimeMinutes' in data) || data.readTimeMinutes is number)
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
+        && (!('titleAr' in data) || (data.titleAr is string && data.titleAr.size() <= 250))
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 250
+        && (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 250))
+        && (!('titleStatus' in data) || isValidLangStatusMap(data.titleStatus))
+        && (!('excerptAr' in data) || (data.excerptAr is string && data.excerptAr.size() <= 1000))
+        && (!('excerptEn' in data) || (data.excerptEn is string && data.excerptEn.size() <= 1000))
+        && (!('excerptZh' in data) || (data.excerptZh is string && data.excerptZh.size() <= 1000))
+        && (!('excerptStatus' in data) || isValidLangStatusMap(data.excerptStatus))
+        && (!('bodyAr' in data) || (data.bodyAr is string && data.bodyAr.size() <= 20000))
+        && (!('bodyEn' in data) || (data.bodyEn is string && data.bodyEn.size() <= 20000))
+        && (!('bodyZh' in data) || (data.bodyZh is string && data.bodyZh.size() <= 20000))
+        && (!('bodyStatus' in data) || isValidLangStatusMap(data.bodyStatus))
+        && (!('seoTitleAr' in data) || (data.seoTitleAr is string && data.seoTitleAr.size() <= 200))
+        && (!('seoTitleEn' in data) || (data.seoTitleEn is string && data.seoTitleEn.size() <= 200))
+        && (!('seoTitleZh' in data) || (data.seoTitleZh is string && data.seoTitleZh.size() <= 200))
+        && (!('seoTitleStatus' in data) || isValidLangStatusMap(data.seoTitleStatus))
+        && (!('seoDescriptionAr' in data) || (data.seoDescriptionAr is string && data.seoDescriptionAr.size() <= 500))
+        && (!('seoDescriptionEn' in data) || (data.seoDescriptionEn is string && data.seoDescriptionEn.size() <= 500))
+        && (!('seoDescriptionZh' in data) || (data.seoDescriptionZh is string && data.seoDescriptionZh.size() <= 500))
+        && (!('seoDescriptionStatus' in data) || isValidLangStatusMap(data.seoDescriptionStatus))
+        && (!('order' in data) || data.order is number)
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.published is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonialItem(data) {
+      return data.keys().hasAll(['id', 'author', 'quoteEn', 'order', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'author', 'roleAr', 'roleEn', 'roleZh', 'roleStatus', 'quoteAr', 'quoteEn', 'quoteZh', 'quoteStatus', 'order', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 150
+        && (!('roleAr' in data) || (data.roleAr is string && data.roleAr.size() <= 150))
+        && (!('roleEn' in data) || (data.roleEn is string && data.roleEn.size() <= 150))
+        && (!('roleZh' in data) || (data.roleZh is string && data.roleZh.size() <= 150))
+        && (!('roleStatus' in data) || isValidLangStatusMap(data.roleStatus))
+        && (!('quoteAr' in data) || (data.quoteAr is string && data.quoteAr.size() <= 2000))
+        && data.quoteEn is string && data.quoteEn.size() >= 1 && data.quoteEn.size() <= 2000
+        && (!('quoteZh' in data) || (data.quoteZh is string && data.quoteZh.size() <= 2000))
+        && (!('quoteStatus' in data) || isValidLangStatusMap(data.quoteStatus))
+        && data.order is number
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFaqItem(data) {
+      return data.keys().hasAll(['id', 'questionEn', 'answerEn', 'order', 'translationStatus', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'questionAr', 'questionEn', 'questionZh', 'questionStatus', 'answerAr', 'answerEn', 'answerZh', 'answerStatus', 'order', 'translationStatus', 'updatedAt'])
+        && isValidId(data.id)
+        && (!('questionAr' in data) || (data.questionAr is string && data.questionAr.size() <= 500))
+        && data.questionEn is string && data.questionEn.size() >= 1 && data.questionEn.size() <= 500
+        && (!('questionZh' in data) || (data.questionZh is string && data.questionZh.size() <= 500))
+        && (!('questionStatus' in data) || isValidLangStatusMap(data.questionStatus))
+        && (!('answerAr' in data) || (data.answerAr is string && data.answerAr.size() <= 3000))
+        && data.answerEn is string && data.answerEn.size() >= 1 && data.answerEn.size() <= 3000
+        && (!('answerZh' in data) || (data.answerZh is string && data.answerZh.size() <= 3000))
+        && (!('answerStatus' in data) || isValidLangStatusMap(data.answerStatus))
+        && data.order is number
+        && data.translationStatus in ['draft', 'reviewed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll(['fullName', 'email', 'phone', 'craneId', 'projectLocation', 'startDate', 'locale', 'status', 'createdAt'])
+        && data.keys().hasOnly(['fullName', 'email', 'phone', 'company', 'craneId', 'projectLocation', 'startDate', 'rentalDuration', 'maxLiftWeight', 'maxLiftHeight', 'additionalDetails', 'locale', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 150
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 200
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 40
+        && (!('company' in data) || (data.company is string && data.company.size() <= 150))
+        && isValidId(data.craneId)
+        && data.projectLocation is string && data.projectLocation.size() >= 2 && data.projectLocation.size() <= 250
+        && data.startDate is string && data.startDate.size() >= 4 && data.startDate.size() <= 40
+        && (!('rentalDuration' in data) || (data.rentalDuration is string && data.rentalDuration.size() <= 80))
+        && (!('maxLiftWeight' in data) || (data.maxLiftWeight is string && data.maxLiftWeight.size() <= 40))
+        && (!('maxLiftHeight' in data) || (data.maxLiftHeight is string && data.maxLiftHeight.size() <= 40))
+        && (!('additionalDetails' in data) || (data.additionalDetails is string && data.additionalDetails.size() <= 2000))
+        && data.locale in ['ar', 'en', 'zh']
+        && data.status in ['new', 'contacted', 'closed', 'quoted', 'archived']
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['key', 'updatedAt'])
+        && data.keys().hasOnly(['key', 'isPublic', 'name', 'legalName', 'companyType', 'quotationSla', 'foundedYear', 'stats', 'contact', 'social', 'brands', 'certifications', 'heroSlides', 'backgrounds', 'sheq', 'careers', 'menuItems', 'seoPages', 'siteIdentity', 'updatedAt'])
+        && isValidId(data.key)
+        && (!('isPublic' in data) || data.isPublic is bool)
+        && (!('name' in data) || data.name is map)
+        && (!('legalName' in data) || data.legalName is map)
+        && (!('companyType' in data) || data.companyType is map)
+        && (!('quotationSla' in data) || data.quotationSla is map)
+        && (!('foundedYear' in data) || data.foundedYear is number)
+        && (!('stats' in data) || data.stats is map)
+        && (!('contact' in data) || data.contact is map)
+        && (!('social' in data) || data.social is map)
+        && (!('brands' in data) || (data.brands is list && data.brands.size() <= 30 && (data.brands.size() == 0 || data.brands[0] is string)))
+        && (!('certifications' in data) || (data.certifications is list && data.certifications.size() <= 20 && (data.certifications.size() == 0 || data.certifications[0] is string)))
+        && (!('heroSlides' in data) || (data.heroSlides is list && data.heroSlides.size() <= 20 && (data.heroSlides.size() == 0 || data.heroSlides[0] is map)))
+        && (!('backgrounds' in data) || data.backgrounds is map)
+        && (!('sheq' in data) || data.sheq is map)
+        && (!('careers' in data) || data.careers is map)
+        && (!('menuItems' in data) || (data.menuItems is list && data.menuItems.size() <= 20 && (data.menuItems.size() == 0 || data.menuItems[0] is map)))
+        && (!('seoPages' in data) || data.seoPages is map)
+        && (!('siteIdentity' in data) || data.siteIdentity is map)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMediaAsset(data) {
+      return data.keys().hasAll(['id', 'fileName', 'url', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'fileName', 'url', 'storagePath', 'mimeType', 'sizeBytes', 'width', 'height', 'uploadedByEmail', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.url is string && data.url.size() >= 1 && data.url.size() <= 1200
+        && (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 500))
+        && (!('mimeType' in data) || (data.mimeType is string && data.mimeType.size() <= 100))
+        && (!('sizeBytes' in data) || data.sizeBytes is number)
+        && (!('width' in data) || data.width is number)
+        && (!('height' in data) || data.height is number)
+        && (!('uploadedByEmail' in data) || (data.uploadedByEmail is string && data.uploadedByEmail.size() <= 200))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'actorUid', 'actorEmail', 'action', 'module', 'targetId', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['id', 'actorUid', 'actorEmail', 'action', 'module', 'targetId', 'summary', 'createdAt'])
+        && isValidId(data.id)
+        && data.actorUid is string && data.actorUid == request.auth.uid && data.actorUid.size() <= 128
+        && data.actorEmail is string && data.actorEmail.size() >= 3 && data.actorEmail.size() <= 200
+        && data.action in ['create', 'update', 'delete', 'review', 'publish', 'translate', 'status', 'seed']
+        && data.module is string && data.module.size() >= 1 && data.module.size() <= 80
+        && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 150
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collections ---
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isAdmin() || (isVerifiedEmail() && request.auth.uid == adminId));
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
+      allow update: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == existing().createdAt && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time) && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role', 'displayName', 'updatedAt']);
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    match /fleet_categories/{categoryId} {
+      allow get: if isValidId(categoryId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(categoryId) && isAdmin() && isValidFleetCategory(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(categoryId) && isAdmin() && isValidFleetCategory(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['totalCount', 'capacityRange', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    match /fleet/{fleetId} {
+      allow get: if isValidId(fleetId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(fleetId) && isAdmin() && isValidFleetItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(fleetId) && isAdmin() && isValidFleetItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'brand', 'model', 'capacity', 'imageUrl', 'availability', 'order', 'status', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(fleetId) && isAdmin();
+    }
+
+    match /sectors/{sectorId} {
+      allow get: if isValidId(sectorId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(sectorId) && isAdmin() && isValidProjectSector(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(sectorId) && isAdmin() && isValidProjectSector(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(sectorId) && isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(projectId) && isAdmin() && isValidProjectItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) && isAdmin() && isValidProjectItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['sector', 'nameAr', 'nameEn', 'nameZh', 'nameStatus', 'summaryAr', 'summaryEn', 'summaryZh', 'summaryStatus', 'locationAr', 'locationEn', 'locationZh', 'locationStatus', 'lat', 'lng', 'imageUrl', 'galleryUrls', 'detailsPending', 'order', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(serviceId) && isAdmin() && isValidServiceItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceId) && isAdmin() && isValidServiceItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['titleAr', 'titleEn', 'titleZh', 'titleStatus', 'descriptionAr', 'descriptionEn', 'descriptionZh', 'descriptionStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    match /gallery/{galleryId} {
+      allow get: if isValidId(galleryId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(galleryId) && isAdmin() && isValidGalleryItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(galleryId) && isAdmin() && isValidGalleryItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'imageUrl', 'aspectClass', 'widthPx', 'altAr', 'altEn', 'altZh', 'altStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(galleryId) && isAdmin();
+    }
+
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && ((existing().translationStatus == 'reviewed' && existing().published == true) || isAdmin());
+      allow list: if (existing().translationStatus == 'reviewed' && existing().published == true) || isBootstrappedAdmin();
+      allow create: if isValidId(articleId) && isAdmin() && isValidArticleItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(articleId) && isAdmin() && isValidArticleItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['categoryAr', 'categoryEn', 'categoryZh', 'categoryStatus', 'readTimeMinutes', 'imageUrl', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'excerptAr', 'excerptEn', 'excerptZh', 'excerptStatus', 'bodyAr', 'bodyEn', 'bodyZh', 'bodyStatus', 'seoTitleAr', 'seoTitleEn', 'seoTitleZh', 'seoTitleStatus', 'seoDescriptionAr', 'seoDescriptionEn', 'seoDescriptionZh', 'seoDescriptionStatus', 'order', 'translationStatus', 'published', 'updatedAt']);
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(testimonialId) && isAdmin() && isValidTestimonialItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(testimonialId) && isAdmin() && isValidTestimonialItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['author', 'roleAr', 'roleEn', 'roleZh', 'roleStatus', 'quoteAr', 'quoteEn', 'quoteZh', 'quoteStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(testimonialId) && isAdmin();
+    }
+
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId) && (existing().translationStatus == 'reviewed' || isAdmin());
+      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
+      allow create: if isValidId(faqId) && isAdmin() && isValidFaqItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(faqId) && isAdmin() && isValidFaqItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['questionAr', 'questionEn', 'questionZh', 'questionStatus', 'answerAr', 'answerEn', 'answerZh', 'answerStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow delete: if isValidId(faqId) && isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(bookingId)
+        && isValidBooking(incoming())
+        && incoming().status == 'new'
+        && !('notes' in incoming())
+        && !('updatedAt' in incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(bookingId)
+        && isAdmin()
+        && isValidBooking(incoming())
+        && incoming().createdAt == existing().createdAt
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (existing().isPublic == true || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['isPublic', 'name', 'legalName', 'companyType', 'quotationSla', 'foundedYear', 'stats', 'contact', 'social', 'brands', 'certifications', 'heroSlides', 'backgrounds', 'sheq', 'careers', 'menuItems', 'seoPages', 'siteIdentity', 'updatedAt']);
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    match /media_assets/{mediaId} {
+      allow get: if isValidId(mediaId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(mediaId) && isAdmin() && isValidMediaAsset(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(mediaId) && isAdmin() && isValidMediaAsset(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['fileName', 'url', 'storagePath', 'mimeType', 'sizeBytes', 'width', 'height', 'uploadedByEmail', 'updatedAt']);
+      allow delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    match /audit_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

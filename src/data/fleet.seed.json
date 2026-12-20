@@ -1,0 +1,141 @@
+{
+  "categories": [
+    {
+      "id": "crawler",
+      "totalCount": 19,
+      "capacityRange": "150T – 800T",
+      "title": {
+        "ar": "أوناش زاحفة",
+        "en": "Crawler Cranes",
+        "zh": "履带式起重机",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "all-terrain",
+      "totalCount": 15,
+      "capacityRange": "100T – 500T",
+      "title": {
+        "ar": "أوناش جميع التضاريس",
+        "en": "All Terrain Cranes",
+        "zh": "全地形起重机",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "lattice-boom",
+      "totalCount": 4,
+      "capacityRange": "",
+      "title": {
+        "ar": "أوناش بذراع شبكي",
+        "en": "Lattice Boom Cranes",
+        "zh": "格构臂起重机",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "truck-mounted",
+      "totalCount": 4,
+      "capacityRange": "",
+      "title": {
+        "ar": "أوناش محملة على شاحنات",
+        "en": "Truck Mounted Cranes",
+        "zh": "汽车起重机",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    },
+    {
+      "id": "rough-terrain",
+      "totalCount": 5,
+      "capacityRange": "",
+      "title": {
+        "ar": "أوناش للطرق الوعرة",
+        "en": "Rough Terrain Cranes",
+        "zh": "越野轮胎式起重机",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "demag-xgc800-1",
+      "category": "crawler",
+      "brand": "DEMAG",
+      "model": "XGC800-1",
+      "capacity": "800T",
+      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "order": 1,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lr1650",
+      "category": "crawler",
+      "brand": "LIEBHERR",
+      "model": "LR1650",
+      "capacity": "650/800T",
+      "imageUrl": "/src/assets/images/crane_media_hero_1795666344039.webp",
+      "order": 2,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-cc2800-1",
+      "category": "crawler",
+      "brand": "DEMAG",
+      "model": "CC2800-1",
+      "capacity": "600T",
+      "imageUrl": "/src/assets/images/crane_gallery_rigging_1795666344959.webp",
+      "order": 3,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lr1400-2",
+      "category": "crawler",
+      "brand": "LIEBHERR",
+      "model": "LR1400/2",
+      "capacity": "400T",
+      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "order": 4,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-cc1200",
+      "category": "crawler",
+      "brand": "DEMAG",
+      "model": "CC1200",
+      "capacity": "250/300T",
+      "imageUrl": "/src/assets/images/crane_gallery_port_1795666345523.webp",
+      "order": 5,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-cc1100",
+      "category": "crawler",
+      "brand": "DEMAG",
+      "model": "CC1100",
+      "capacity": "220/250T",
+      "imageUrl": "/src/assets/images/crane_media_hero_1795666344039.webp",
+      "order": 6,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lr1160",
+      "category": "crawler",
+      "brand": "LIEBHERR",
+      "model": "LR1160",
+      "capacity": "160T",
+      "imageUrl": "/src/assets/images/crane_gallery_rigging_1795666344959.webp",
+      "order": 7,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lr1200",
+      "category": "crawler",
+      "brand": "LIEBHERR",
+      "model": "LR1200",
+      "capacity": "150T",
+      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "order": 8,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    }
+  ]
+}

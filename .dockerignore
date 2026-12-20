@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+coverage
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.gmp_cache
+*.log
+npm-debug.log*
+.DS_Store
+walkthrough.md

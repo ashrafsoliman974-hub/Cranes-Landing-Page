@@ -1,0 +1,329 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted administrator account for the /admin dashboard.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "editor", "super_admin"] },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "FleetCategory": {
+      "title": "FleetCategory",
+      "description": "Fleet category metadata with trilingual title and capacity range.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalCount": { "type": "number" },
+        "capacityRange": { "type": "string", "maxLength": 80 },
+        "titleAr": { "type": "string", "maxLength": 150 },
+        "titleEn": { "type": "string", "maxLength": 150 },
+        "titleZh": { "type": "string", "maxLength": 150 },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "totalCount", "titleEn", "order", "translationStatus", "updatedAt"]
+    },
+    "FleetItem": {
+      "title": "FleetItem",
+      "description": "Crane model in the Egypt Cranes fleet catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["crawler", "all-terrain", "lattice-boom", "truck-mounted", "rough-terrain"] },
+        "brand": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 120 },
+        "capacity": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "availability": { "type": "string", "enum": ["available", "on-project", "maintenance"] },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "brand", "model", "capacity", "order", "translationStatus", "updatedAt"]
+    },
+    "ProjectSector": {
+      "title": "ProjectSector",
+      "description": "Industry sector classification for Egypt Cranes engineering projects.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleAr": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "titleZh": { "type": "string", "maxLength": 200 },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "titleEn", "order", "translationStatus", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Engineering project record with sector, trilingual content, gallery, and map coordinates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sector": { "type": "string", "maxLength": 80 },
+        "nameAr": { "type": "string", "maxLength": 200 },
+        "nameEn": { "type": "string", "maxLength": 200 },
+        "nameZh": { "type": "string", "maxLength": 200 },
+        "summaryAr": { "type": "string", "maxLength": 1000 },
+        "summaryEn": { "type": "string", "maxLength": 1000 },
+        "summaryZh": { "type": "string", "maxLength": 1000 },
+        "locationAr": { "type": "string", "maxLength": 200 },
+        "locationEn": { "type": "string", "maxLength": 200 },
+        "locationZh": { "type": "string", "maxLength": 200 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "detailsPending": { "type": "boolean" },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sector", "nameAr", "nameEn", "nameZh", "translationStatus", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Service line offered by Egypt Cranes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleAr": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "titleZh": { "type": "string", "maxLength": 200 },
+        "descriptionAr": { "type": "string", "maxLength": 2000 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "descriptionZh": { "type": "string", "maxLength": 2000 },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "titleEn", "order", "translationStatus", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Media gallery image entry with trilingual alt text.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "aspectClass": { "type": "string", "maxLength": 60 },
+        "widthPx": { "type": "number" },
+        "altAr": { "type": "string", "maxLength": 300 },
+        "altEn": { "type": "string", "maxLength": 300 },
+        "altZh": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "imageUrl", "order", "translationStatus", "updatedAt"]
+    },
+    "ArticleItem": {
+      "title": "ArticleItem",
+      "description": "Trilingual blog/media article with rich body and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryAr": { "type": "string", "maxLength": 150 },
+        "categoryEn": { "type": "string", "maxLength": 150 },
+        "categoryZh": { "type": "string", "maxLength": 150 },
+        "readTimeMinutes": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "titleAr": { "type": "string", "maxLength": 250 },
+        "titleEn": { "type": "string", "maxLength": 250 },
+        "titleZh": { "type": "string", "maxLength": 250 },
+        "excerptAr": { "type": "string", "maxLength": 1000 },
+        "excerptEn": { "type": "string", "maxLength": 1000 },
+        "excerptZh": { "type": "string", "maxLength": 1000 },
+        "bodyAr": { "type": "string", "maxLength": 20000 },
+        "bodyEn": { "type": "string", "maxLength": 20000 },
+        "bodyZh": { "type": "string", "maxLength": 20000 },
+        "seoTitleAr": { "type": "string", "maxLength": 200 },
+        "seoTitleEn": { "type": "string", "maxLength": 200 },
+        "seoTitleZh": { "type": "string", "maxLength": 200 },
+        "seoDescriptionAr": { "type": "string", "maxLength": 500 },
+        "seoDescriptionEn": { "type": "string", "maxLength": 500 },
+        "seoDescriptionZh": { "type": "string", "maxLength": 500 },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "titleEn", "translationStatus", "published", "updatedAt"]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Client testimonial with trilingual role and quote.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "author": { "type": "string", "maxLength": 150 },
+        "roleAr": { "type": "string", "maxLength": 150 },
+        "roleEn": { "type": "string", "maxLength": 150 },
+        "roleZh": { "type": "string", "maxLength": 150 },
+        "quoteAr": { "type": "string", "maxLength": 2000 },
+        "quoteEn": { "type": "string", "maxLength": 2000 },
+        "quoteZh": { "type": "string", "maxLength": 2000 },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "author", "quoteEn", "order", "translationStatus", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question and trilingual answer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionAr": { "type": "string", "maxLength": 500 },
+        "questionEn": { "type": "string", "maxLength": 500 },
+        "questionZh": { "type": "string", "maxLength": 500 },
+        "answerAr": { "type": "string", "maxLength": 3000 },
+        "answerEn": { "type": "string", "maxLength": 3000 },
+        "answerZh": { "type": "string", "maxLength": 3000 },
+        "order": { "type": "number" },
+        "translationStatus": { "type": "string", "enum": ["draft", "reviewed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "questionEn", "answerEn", "order", "translationStatus", "updatedAt"]
+    },
+    "BookingRequest": {
+      "title": "BookingRequest",
+      "description": "Crane rental or quotation request submitted from the booking form.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "company": { "type": "string", "maxLength": 150 },
+        "craneId": { "type": "string", "maxLength": 128 },
+        "projectLocation": { "type": "string", "minLength": 2, "maxLength": 250 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "rentalDuration": { "type": "string", "maxLength": 80 },
+        "maxLiftWeight": { "type": "string", "maxLength": 40 },
+        "maxLiftHeight": { "type": "string", "maxLength": 40 },
+        "additionalDetails": { "type": "string", "maxLength": 2000 },
+        "locale": { "type": "string", "enum": ["ar", "en", "zh"] },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed", "quoted", "archived"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "phone", "craneId", "projectLocation", "startDate", "locale", "status", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site configuration, stats, contact info, SHEQ, careers, menu items, per-page SEO, and backgrounds.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Tracked media file stored in Firebase Storage or local assets.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "url": { "type": "string", "maxLength": 1200 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "sizeBytes": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "uploadedByEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fileName", "url", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin activity log recording who changed what and when.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "enum": ["create", "update", "delete", "review", "publish", "translate", "status", "seed"] },
+        "module": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 150 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "module", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin allowlist documents keyed by Firebase Auth UID."
+    },
+    "/fleet_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/FleetCategory" },
+      "description": "Fleet category tabs and summary capacities."
+    },
+    "/fleet/{fleetId}": {
+      "schema": { "$ref": "#/entities/FleetItem" },
+      "description": "Public fleet catalog items (reviewed) and admin drafts."
+    },
+    "/sectors/{sectorId}": {
+      "schema": { "$ref": "#/entities/ProjectSector" },
+      "description": "Engineering sector definitions."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Public projects (reviewed) and admin drafts."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Core crane rental, sales, lift planning, and transport services."
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Media gallery items."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/ArticleItem" },
+      "description": "Media & blog articles."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Reviewed client testimonials."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Frequently asked questions."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Customer crane booking and quotation requests (write-only for public, read/update/delete for admins)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Site configuration and CMS settings."
+    },
+    "/media_assets/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Admin media library metadata and storage tracking."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin change log."
+    }
+  }
+}

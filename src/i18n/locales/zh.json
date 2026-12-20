@@ -1,0 +1,477 @@
+{
+  "brand": {
+    "name": "Egypt Cranes",
+    "legalName": "专业工程承包公司 \"CRANES\"",
+    "tagline": "自 1990 年起吊装巨构",
+    "subTagline": "吊装更高，建设更宏伟",
+    "copyright": "© 2026 Egypt Cranes — 保留所有权利。"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "ourHistory": "发展历程",
+    "ourTeam": "核心团队",
+    "certificates": "资质认证 (ISO)",
+    "projects": "工程项目",
+    "listView": "列表视图",
+    "mapView": "地图视图",
+    "services": "服务项目",
+    "craneRental": "起重机租赁",
+    "craneSales": "起重机销售",
+    "liftPlanning": "吊装方案",
+    "transport": "重型运输与路勘",
+    "equipment": "设备车队",
+    "crawler": "履带式起重机",
+    "allTerrain": "全地形起重机",
+    "latticeBoom": "格构臂起重机",
+    "truckMounted": "汽车起重机",
+    "roughTerrain": "越野轮胎式起重机",
+    "sheq": "安全健康环境质量 (SHEQ)",
+    "media": "媒体中心",
+    "gallery": "图库",
+    "articles": "行业文章",
+    "blog": "行业博客",
+    "careers": "加入我们",
+    "contact": "联系我们",
+    "bookCrane": "预订起重机",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "backToMenu": "返回",
+    "sitemap": "网站地图",
+    "submenu": "子菜单",
+    "languageLabel": "切换语言"
+  },
+  "seo": {
+    "ogLocale": "zh_CN",
+    "defaultDescription": "Egypt Cranes（专业工程承包公司 CRANES）自 1990 年立足埃及，拥有 100+ 台起重机（最大 800T）、250+ 工程项目及 35+ 年经验，提供 24/7 支持。",
+    "jsonLdDescription": "拥有 100+ 台最大 800T 起重机、250+ 完工项目、35+ 年行业经验，并在埃及及中东北非地区提供 24/7 吊装支持。",
+    "pages": {
+      "home": {
+        "title": "首页",
+        "description": "Egypt Cranes — 1990 年起中东北非地区领先的重型起重机车队，提供起重机租赁、起重机销售及最高 800T 吊装方案设计。"
+      },
+      "about": {
+        "title": "关于我们",
+        "description": "Egypt Cranes 成立于 1990 年（埃及股份有限公司），持有 ISO 9001:2015、ISO 14001:2015 和 ISO 45001:2018 认证。"
+      },
+      "fleet": {
+        "title": "设备车队",
+        "description": "浏览 100+ 台履带式起重机、全地形起重机、格构臂起重机、汽车起重机与越野轮胎式起重机（最大 800T）。"
+      },
+      "services": {
+        "title": "服务项目",
+        "description": "在埃及提供起重机租赁、起重机销售（全新及认证二手设备）、工程吊装方案设计及重型设备运输与路况勘察服务。"
+      },
+      "projects": {
+        "title": "工程项目",
+        "description": "250+ 完工项目，覆盖埃及发电站、核电站、道路桥梁、油气石化、海运码头、工业设施及污水处理/排水泵站。"
+      },
+      "sheq": {
+        "title": "安全健康环境质量 (SHEQ)",
+        "description": "符合 ISO 9001:2015、ISO 14001:2015 和 ISO 45001:2018 标准，严格执行每日巡检、年度第三方载荷测试及零事故安全方针。"
+      },
+      "media": {
+        "title": "媒体中心",
+        "description": "查看 Egypt Cranes 现场吊装图库与工程技术文章。"
+      },
+      "blog": {
+        "title": "行业博客",
+        "description": "埃及起重机租赁指南、专业吊装服务及起重机作业安全技术文章。"
+      },
+      "careers": {
+        "title": "加入我们",
+        "description": "欢迎吊装工程师与持证操作手加入位于埃及开罗的 Egypt Cranes 团队。"
+      },
+      "contact": {
+        "title": "联系我们",
+        "description": "联系 Egypt Cranes（开罗赫利奥波利斯 El Nozha 街 41 号）或在线预订起重机，当日提供报价，最长响应时间不超过 48 小时。"
+      }
+    }
+  },
+  "home": {
+    "aboutTeaserTitle": "中东和北非地区规模领先的起重机车队",
+    "aboutTeaserBody": "自 1990 年作为埃及股份有限公司成立以来，Egypt Cranes 运营 100+ 台最大起重量达 800T 的起重机车队，已成功交付 250+ 个重型吊装工程项目。",
+    "brandsTitle": "合作品牌制造商",
+    "fleetSectionTitle": "设备车队分类",
+    "servicesSectionTitle": "工程服务项目",
+    "sectorsSectionTitle": "工程项目行业领域",
+    "testimonialsTitle": "客户评价",
+    "blogTeaserTitle": "最新文章",
+    "faqTitle": "常见问题",
+    "contactStripTitle": "24/7 全天候吊装支持"
+  },
+  "about": {
+    "title": "关于我们",
+    "tabs": {
+      "history": "发展历程",
+      "team": "核心团队",
+      "certificates": "资质认证 (ISO)"
+    },
+    "historyHeading": "专业工程承包公司 \"CRANES\" — 始于 1990 年",
+    "historyBody": "Egypt Cranes 于 1990 年在埃及成立（埃及股份有限公司），拥有 35+ 年重型吊装经验、100+ 台最高 800T 起重机，并在埃及及中东北非地区完成 250+ 个项目。",
+    "teamNote": "管理团队与工程师详细介绍待补充。",
+    "certificatesIntro": "Egypt Cranes 严格执行国际质量、环境与职业健康安全管理体系认证："
+  },
+  "fleet": {
+    "title": "设备车队",
+    "unitsLabel": "台",
+    "bookModel": "预订",
+    "categoryEmptyNote": "该类别的详细设备型号参数待补充。",
+    "availability": {
+      "available": "可租用",
+      "on-project": "项目施工中",
+      "maintenance": "维护保养中"
+    }
+  },
+  "services": {
+    "title": "服务项目",
+    "requestService": "申请报价"
+  },
+  "projects": {
+    "title": "工程项目",
+    "tabs": {
+      "list": "列表视图",
+      "map": "地图视图"
+    },
+    "allSectors": "全部行业",
+    "coordinatesLabel": "地理坐标"
+  },
+  "sheq": {
+    "title": "SHEQ",
+    "tabs": {
+      "iso": "ISO 认证标准",
+      "inspections": "巡检与测试",
+      "policy": "安全方针"
+    },
+    "isoBody": "公司已通过 ISO 9001:2015（质量管理）、ISO 14001:2015（环境管理）和 ISO 45001:2018（职业健康安全管理）体系认证。",
+    "inspectionsBody": "所有起重机每日均进行班前安全巡检，并每年由独立第三方机构进行载荷测试。",
+    "policyBody": "坚持零事故目标，开展每日班前安全会议、编制工程吊装方案，并配备获油气及国家基建项目准入的持证操作手。"
+  },
+  "media": {
+    "title": "媒体中心",
+    "tabs": {
+      "articles": "行业文章",
+      "gallery": "图库"
+    },
+    "filters": {
+      "all": "全部",
+      "crawler": "履带式起重机",
+      "allTerrain": "全地形起重机",
+      "lattice": "格构臂起重机",
+      "truckMounted": "汽车起重机",
+      "roughTerrain": "越野轮胎式起重机",
+      "projects": "工程项目"
+    },
+    "readTime": "{{count}} 分钟阅读",
+    "readArticle": "阅读文章",
+    "backToArticles": "返回文章列表",
+    "zoomImage": "查看大图",
+    "articleBodyPending": "文章正文内容待补充。",
+    "alts": {
+      "hero1": "埃及大型工地暮色中的重型履带式起重机",
+      "hero2": "履带式起重机吊装钢桥箱梁",
+      "hero3": "全地形起重机在发电站项目现场",
+      "hero4": "双台重型起重机在海运码头作业",
+      "gallery1": "履带式起重机暮色中吊装钢桥箱梁",
+      "gallery2": "全地形起重机在发电站工地作业",
+      "gallery3": "格构臂起重机与重型吊钩特写",
+      "gallery4": "双台重型起重机在海运码头项目协同吊装",
+      "gallery5": "大型建筑工地夜间履带式起重机重型吊装作业"
+    }
+  },
+  "careers": {
+    "title": "加入我们",
+    "heading": "加入 Egypt Cranes 团队",
+    "body": "当前招聘职位正在更新中，欢迎将您的简历直接发送至公司官方邮箱。",
+    "emailAction": "发送简历",
+    "emailSubject": "求职申请 - Egypt Cranes"
+  },
+  "contact": {
+    "title": "联系我们",
+    "formHeading": "联系我们 / 预订起重机",
+    "officeHeading": "埃及开罗赫利奥波利斯总部",
+    "mobileLabel": "手机 / WhatsApp",
+    "landlineLabel": "座机",
+    "emailLabel": "电子邮箱",
+    "addressLabel": "公司地址",
+    "hoursLabel": "服务时间",
+    "hoursValue": "24/7 全天候支持"
+  },
+  "stats": {
+    "cranes": "100+ 台起重机",
+    "projects": "250+ 个项目",
+    "capacity": "800T 最大起重量",
+    "years": "35+ 年经验",
+    "availability": "24/7"
+  },
+  "common": {
+    "bookAction": "预订",
+    "learnMore": "了解更多",
+    "close": "关闭",
+    "previous": "上一张",
+    "next": "下一张",
+    "call": "致电",
+    "whatsapp": "WhatsApp",
+    "quote": "获取报价",
+    "quotationSla": "当日提供报价，最长响应时间不超过 48 小时。",
+    "address": "埃及开罗赫利奥波利斯 El Nozha 街 41 号",
+    "detailsPending": "详细信息待补充",
+    "viewAll": "查看全部",
+    "carousel": "轮播展示",
+    "dismiss": "关闭"
+  },
+  "whatsapp": {
+    "prefill": "您好 Egypt Cranes，我想咨询起重机租赁与预订事宜。"
+  },
+  "booking": {
+    "title": "预订起重机",
+    "fullName": "姓名",
+    "email": "电子邮箱",
+    "phone": "联系电话",
+    "company": "公司名称",
+    "selectCrane": "选择起重机",
+    "selectCranePlaceholder": "选择设备型号或起重量",
+    "projectLocation": "项目地点",
+    "startDate": "开始日期",
+    "rentalDuration": "租赁周期",
+    "maxLiftWeight": "最大起重量 (吨)",
+    "maxLiftHeight": "最大起升高度 (米)",
+    "additionalDetails": "补充说明",
+    "submit": "提交预订申请",
+    "submitting": "正在提交...",
+    "success": "已收到您的申请。当日提供报价，最长响应时间不超过 48 小时。",
+    "error": "提交失败，请重试或通过电话/WhatsApp 联系我们。",
+    "rateLimit": "请等待一分钟后再提交新的申请。",
+    "required": "此项为必填项",
+    "invalidEmail": "请输入有效的电子邮箱地址",
+    "emailSubject": "起重机预订与报价请求 - Egypt Cranes",
+    "emailAutoReply": "感谢联系 Egypt Cranes。我们已收到您的申请，将在当日提供报价，最长响应时间不超过 48 小时。"
+  },
+  "map": {
+    "apiKeyNotice": "交互式 Google 地图预览需要配置 VITE_GOOGLE_MAPS_API_KEY。",
+    "quotaNotice": "已达到 Google Maps Platform 配额上限。如果您是应用所有者，请访问",
+    "switchKeyLink": "Maps 开发者网站",
+    "quotaSuffix": "了解如何更新您的账户。"
+  },
+  "errors": {
+    "unexpected": "发生意外错误。",
+    "reload": "重新加载"
+  },
+  "admin": {
+    "title": "Egypt Cranes 管理后台",
+    "verifyingSession": "正在验证会话...",
+    "pendingModule": "管理员认证与内容管理模块将在管理后台阶段启用。",
+    "livePreviewBtn": "实时预览",
+    "livePreviewTitle": "实时预览（含未发布草稿）",
+    "livePreviewHint": "在正式发布前预览草稿翻译和待发布内容。",
+    "nav": {
+      "overview": "概览与审核队列",
+      "bookings": "预订收件箱",
+      "fleet": "设备车队与分类",
+      "projects": "项目与行业",
+      "media": "图库与媒体库",
+      "articles": "文章博客",
+      "content": "页面模块与 SEO",
+      "audit": "变更日志与管理员"
+    },
+    "auth": {
+      "loginSubtitle": "使用授权管理员邮箱和密码登录。",
+      "resetSubtitle": "输入管理员邮箱以接收密码重置链接。",
+      "emailLabel": "电子邮箱",
+      "passwordLabel": "密码",
+      "forgotPassword": "忘记密码？",
+      "signInButton": "登录",
+      "backToLogin": "返回登录",
+      "sendResetEmail": "发送重置邮件",
+      "resetEmailSent": "密码重置邮件已发送，请查收。",
+      "resetFailed": "发送失败，请检查邮箱地址。",
+      "enterEmailFirst": "请先输入电子邮箱。",
+      "invalidCredentials": "账号或密码错误，或无权限访问。",
+      "tooManyRequests": "登录失败次数过多，请稍后再试。",
+      "enableEmailProviderHint": "Firebase 控制台尚未启用邮箱/密码登录。",
+      "throttledWait": "登录尝试过于频繁，请等待 {{seconds}} 秒。",
+      "googleSignIn": "使用 Google 登录",
+      "emailProviderNote": "管理员账号须在 Firestore /admins/{uid} 中授权。",
+      "notAuthorizedTitle": "无权访问",
+      "notAuthorizedBody": "账号 {{email}} 未被列入管理员白名单。",
+      "signOut": "退出登录",
+      "idleWarning": "由于长时间无操作，系统将在 {{seconds}} 秒后自动退出。",
+      "staySignedIn": "保持登录",
+      "sessionTimedOut": "因 30 分钟无操作已自动退出。",
+      "sessionTimer": "闲置自动退出倒计时"
+    },
+    "common": {
+      "all": "全部",
+      "save": "保存",
+      "cancel": "取消",
+      "edit": "编辑",
+      "order": "排序",
+      "image": "图片",
+      "coverImage": "封面图",
+      "draft": "草稿",
+      "published": "已发布",
+      "preview": "预览",
+      "emptyPreview": "暂无预览内容。",
+      "refresh": "刷新",
+      "savedSuccess": "已成功保存至数据库。",
+      "loadingData": "正在加载管理数据..."
+    },
+    "overview": {
+      "kpiBookings": "新申请 / 总预订",
+      "kpiFleet": "设备数量",
+      "kpiProjects": "项目数量",
+      "kpiArticles": "已发布文章",
+      "kpiMedia": "媒体与图库",
+      "kpiDrafts": "待审翻译字段",
+      "syncTitle": "初始数据同步",
+      "syncDesc": "向 Firestore 补充缺失的初始集合，不覆盖已有修改。",
+      "seedMissing": "填充缺失数据",
+      "seedDone": "完成：新增 {{created}} 项，跳过 {{skipped}} 项。",
+      "openPublicSite": "打开前台网站"
+    },
+    "translations": {
+      "queueTitle": "翻译审核队列",
+      "queueSubtitle": "AI 翻译结果始终保存为草稿，需人工审核后发布。",
+      "queueEmpty": "所有三语字段均已审核发布。",
+      "sourceLang": "源语言",
+      "translateAi": "AI 翻译（草稿）",
+      "draft": "草稿",
+      "reviewed": "已审核",
+      "markReviewed": "标记已审",
+      "approveAll": "全部审核通过",
+      "emptySourceError": "请先在源语言中输入文本。",
+      "aiError": "AI 翻译失败。"
+    },
+    "fleet": {
+      "cranesTab": "起重机",
+      "categoriesTab": "设备分类",
+      "addCrane": "添加起重机",
+      "category": "分类",
+      "brand": "品牌",
+      "model": "型号",
+      "capacity": "起重量",
+      "availability": "状态",
+      "totalCount": "台数",
+      "capacityRange": "吨位范围",
+      "categoryTitle": "分类名称"
+    },
+    "projects": {
+      "projectsTab": "项目",
+      "sectorsTab": "行业",
+      "addProject": "添加项目",
+      "addSector": "添加行业",
+      "sector": "行业",
+      "sectorTitle": "行业名称",
+      "name": "项目名称",
+      "location": "项目地点",
+      "summary": "项目简介",
+      "galleryImages": "项目图集",
+      "addGalleryPhoto": "添加图片",
+      "detailsPendingToggle": "标记为“详情待补充”",
+      "pendingBadge": "详情待补充"
+    },
+    "media": {
+      "galleryTab": "图库管理",
+      "libraryTab": "媒体库",
+      "uploadWebp": "上传并裁剪 WebP",
+      "bulkUploadWebp": "批量上传转 WebP",
+      "uploading": "正在上传",
+      "saveDragOrder": "保存排序",
+      "altText": "图片替代文本",
+      "chooseImage": "选择 / 上传图片",
+      "chooseCover": "选择封面图",
+      "pickerTitle": "媒体库选择器",
+      "searchPlaceholder": "按文件名搜索...",
+      "uploadedTag": "已上传 WebP",
+      "seedTag": "初始图片",
+      "uploadCropTitle": "上传、裁剪并转为 WebP",
+      "replaceTitle": "替换图片文件 (WebP)",
+      "selectFilePrompt": "点击选择图片（自动转换为 WebP）",
+      "aspectLabel": "裁剪比例",
+      "qualityLabel": "质量",
+      "maxWidthLabel": "最大宽度",
+      "convertUploadWebp": "裁剪并上传 WebP",
+      "uploadFailed": "上传失败。",
+      "whereUsed": "引用位置",
+      "unusedAsset": "暂未引用",
+      "replaceBtn": "替换",
+      "noAssetsYet": "暂无已上传的 WebP 资源。"
+    },
+    "articles": {
+      "title": "文章与博客",
+      "addArticle": "新建文章",
+      "livePreview": "实时预览",
+      "readTime": "阅读时长（分钟）",
+      "categoryField": "文章分类",
+      "titleField": "文章标题",
+      "excerptField": "摘要",
+      "bodyField": "正文（富文本）",
+      "seoFields": "文章 SEO 设置",
+      "publishedFlag": "公开发布"
+    },
+    "content": {
+      "heroBgTab": "首页轮播与背景",
+      "servicesTab": "服务项目",
+      "sheqStatsTab": "数据、品牌与 SHEQ",
+      "testimonialsTab": "客户评价",
+      "faqTab": "常见问题",
+      "careersTab": "招聘信息",
+      "contactTab": "联系方式与社交",
+      "menuTab": "导航菜单",
+      "seoTab": "页面 SEO",
+      "heroSlides": "首页轮播图",
+      "addSlide": "添加轮播",
+      "pageBackgrounds": "各页面背景图",
+      "addService": "添加服务",
+      "serviceTitle": "服务名称",
+      "serviceDescription": "服务描述",
+      "statsTitle": "公司核心数据",
+      "certificationsLabel": "资质认证（逗号分隔，仅限 ISO）",
+      "brandsLabel": "合作品牌（逗号分隔）",
+      "addTestimonial": "添加客户评价",
+      "authorName": "客户姓名/单位",
+      "authorRole": "职位",
+      "quoteField": "评价内容",
+      "addFaq": "添加问题",
+      "questionField": "问题",
+      "answerField": "回答",
+      "careersHeading": "招聘标题",
+      "careersBody": "招聘说明",
+      "openRoles": "在招职位",
+      "addRole": "添加职位",
+      "menuHint": "管理主导航项的显示状态、排序和三语名称。",
+      "visibleInMenu": "在菜单中显示"
+    },
+    "bookings": {
+      "title": "预订与报价收件箱",
+      "exportCsv": "导出 CSV",
+      "searchPlaceholder": "按姓名、公司、邮箱、电话、地点或设备搜索...",
+      "allLocales": "全部语言",
+      "colClient": "客户",
+      "colCraneLocation": "设备与地点",
+      "colDates": "开始日期 / 周期",
+      "colStatus": "状态",
+      "colActions": "操作",
+      "empty": "暂无匹配的预订记录。",
+      "internalNotes": "内部跟进备注",
+      "statuses": {
+        "all": "全部状态",
+        "new": "新申请",
+        "contacted": "已联系",
+        "closed": "已关闭",
+        "quoted": "已报价",
+        "archived": "已归档"
+      }
+    },
+    "audit": {
+      "logsTab": "变更日志",
+      "adminsTab": "管理员白名单",
+      "when": "时间",
+      "who": "操作人",
+      "action": "动作",
+      "what": "内容",
+      "emptyLogs": "暂无操作记录。",
+      "addAdmin": "添加管理员"
+    }
+  }
+}

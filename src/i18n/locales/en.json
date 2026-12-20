@@ -1,0 +1,477 @@
+{
+  "brand": {
+    "name": "Egypt Cranes",
+    "legalName": "The Specialized Contracting Company \"CRANES\"",
+    "tagline": "Moving Giants Since 1990",
+    "subTagline": "Lift Higher, Build Greater",
+    "copyright": "© 2026 Egypt Cranes — All rights reserved."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "ourHistory": "Our History",
+    "ourTeam": "Our Team",
+    "certificates": "Certificates (ISO)",
+    "projects": "Projects",
+    "listView": "List View",
+    "mapView": "Map View",
+    "services": "Services",
+    "craneRental": "Crane Rental",
+    "craneSales": "Crane Sales",
+    "liftPlanning": "Lift Planning",
+    "transport": "Transport & Road Surveys",
+    "equipment": "Equipment",
+    "crawler": "Crawler",
+    "allTerrain": "All Terrain",
+    "latticeBoom": "Lattice Boom",
+    "truckMounted": "Truck Mounted",
+    "roughTerrain": "Rough Terrain",
+    "sheq": "SHEQ",
+    "media": "Media",
+    "gallery": "Gallery",
+    "articles": "Articles",
+    "blog": "Blog",
+    "careers": "Careers",
+    "contact": "Contact",
+    "bookCrane": "Book a Crane",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "backToMenu": "Back",
+    "sitemap": "Sitemap",
+    "submenu": "submenu",
+    "languageLabel": "Switch language"
+  },
+  "seo": {
+    "ogLocale": "en_US",
+    "defaultDescription": "Egypt Cranes (The Specialized Contracting Company CRANES) since 1990. 100+ cranes up to 800T max capacity, 250+ projects, 35+ years experience, 24/7 support.",
+    "jsonLdDescription": "100+ cranes up to 800T max capacity, 250+ completed projects, 35+ years experience, 24/7 mobilization across Egypt and MENA.",
+    "pages": {
+      "home": {
+        "title": "Home",
+        "description": "Egypt Cranes — The largest crane fleet in MENA since 1990. 100+ cranes up to 800T max capacity, 250+ projects, 35+ years experience, 24/7 support."
+      },
+      "about": {
+        "title": "About",
+        "description": "Founded in 1990 as an Egyptian joint-stock company, Egypt Cranes holds ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications."
+      },
+      "fleet": {
+        "title": "Our Fleet",
+        "description": "Explore 100+ crawler, all-terrain, lattice boom, truck-mounted, and rough terrain cranes up to 800T capacity."
+      },
+      "services": {
+        "title": "Services",
+        "description": "Crane rental, crane sales (new & certified used), engineered lift planning, and heavy equipment transport & road surveys across Egypt."
+      },
+      "projects": {
+        "title": "Projects",
+        "description": "250+ completed heavy-lifting projects across power stations, construction, bridges, oil & gas, marine, industrial, and water & wastewater stations."
+      },
+      "sheq": {
+        "title": "SHEQ",
+        "description": "ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 compliance with daily crane inspections, annual third-party load testing, and a zero-incident policy."
+      },
+      "media": {
+        "title": "Media",
+        "description": "Egypt Cranes field photography gallery and heavy-lifting engineering articles."
+      },
+      "blog": {
+        "title": "Blog",
+        "description": "Technical guides on crane rental, heavy-lift planning, and crane safety in Egypt."
+      },
+      "careers": {
+        "title": "Careers",
+        "description": "Join Egypt Cranes — heavy-lifting engineering, project coordination, and certified crane operator careers in Cairo and across Egypt."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Book a crane or contact Egypt Cranes at 41 El Nozha St., Heliopolis, Cairo. Same-day quotation, and a maximum response time of 48 hours."
+      }
+    }
+  },
+  "home": {
+    "aboutTeaserTitle": "The Largest Crane Fleet in MENA",
+    "aboutTeaserBody": "Operating since 1990 as an Egyptian joint-stock company, The Specialized Contracting Company \"CRANES\" (Egypt Cranes) delivers 100+ cranes up to 800T capacity across 250+ completed heavy-lifting projects.",
+    "brandsTitle": "Fleet Manufacturers",
+    "fleetSectionTitle": "Fleet Categories",
+    "servicesSectionTitle": "Engineering Services",
+    "sectorsSectionTitle": "Project Sectors",
+    "testimonialsTitle": "Client Testimonials",
+    "blogTeaserTitle": "Latest Articles",
+    "faqTitle": "Frequently Asked Questions",
+    "contactStripTitle": "24/7 Mobilization & Support"
+  },
+  "about": {
+    "title": "ABOUT",
+    "tabs": {
+      "history": "OUR HISTORY",
+      "team": "OUR TEAM",
+      "certificates": "CERTIFICATES"
+    },
+    "historyHeading": "The Specialized Contracting Company \"CRANES\" — Since 1990",
+    "historyBody": "Established as an Egyptian joint-stock company in 1990, Egypt Cranes brings 35+ years of heavy-lifting leadership, 100+ cranes up to 800T capacity, and 250+ completed projects across Egypt and MENA.",
+    "teamNote": "Detailed leadership and team profiles are to be added.",
+    "certificatesIntro": "Egypt Cranes maintains internationally audited quality, environmental, and occupational safety management certifications:"
+  },
+  "fleet": {
+    "title": "OUR FLEET",
+    "unitsLabel": "Units",
+    "bookModel": "Book",
+    "categoryEmptyNote": "Detailed model specifications for this category are to be added.",
+    "availability": {
+      "available": "Available",
+      "on-project": "On Project",
+      "maintenance": "In Maintenance"
+    }
+  },
+  "services": {
+    "title": "SERVICES",
+    "requestService": "Request Quotation"
+  },
+  "projects": {
+    "title": "PROJECTS",
+    "tabs": {
+      "list": "LIST VIEW",
+      "map": "MAP VIEW"
+    },
+    "allSectors": "All Sectors",
+    "coordinatesLabel": "Coordinates"
+  },
+  "sheq": {
+    "title": "SHEQ",
+    "tabs": {
+      "iso": "ISO STANDARDS",
+      "inspections": "INSPECTIONS",
+      "policy": "SAFETY POLICY"
+    },
+    "isoBody": "Certified to ISO 9001:2015 (Quality), ISO 14001:2015 (Environmental Management), and ISO 45001:2018 (Occupational Health & Safety).",
+    "inspectionsBody": "Every crane undergoes daily internal pre-shift inspections and annual independent third-party load testing.",
+    "policyBody": "Driven by a zero-incident target with daily toolbox talks, engineered lift plans, and third-party certified operators cleared for oil, gas, and national infrastructure sites."
+  },
+  "media": {
+    "title": "MEDIA",
+    "tabs": {
+      "articles": "ARTICLES",
+      "gallery": "GALLERY"
+    },
+    "filters": {
+      "all": "All",
+      "crawler": "Crawler",
+      "allTerrain": "All Terrain",
+      "lattice": "Lattice",
+      "truckMounted": "Truck Mounted",
+      "roughTerrain": "Rough Terrain",
+      "projects": "Projects"
+    },
+    "readTime": "{{count}} min read",
+    "readArticle": "Read Article",
+    "backToArticles": "Back to Articles",
+    "zoomImage": "View image",
+    "articleBodyPending": "Full article text is to be added.",
+    "alts": {
+      "hero1": "Heavy crawler crane operating at a twilight construction site in Egypt",
+      "hero2": "Crawler crane lifting steel bridge girders at dusk",
+      "hero3": "All-terrain mobile crane stationed at a power generation facility",
+      "hero4": "Twin heavy cranes operating on a coastal marine jetty",
+      "gallery1": "Crawler crane lifting steel bridge girders at dusk",
+      "gallery2": "All-terrain crane rigged at a power station site",
+      "gallery3": "Lattice boom crane and heavy-lift hoist block against dusk sky",
+      "gallery4": "Twin heavy cranes operating on a coastal marine jetty project",
+      "gallery5": "Night heavy lifting operations with a crawler crane at a major construction site"
+    }
+  },
+  "careers": {
+    "title": "CAREERS",
+    "heading": "Build With Egypt Cranes",
+    "body": "Open role listings are currently being updated. Send your CV directly to our recruitment team.",
+    "emailAction": "Email Your CV",
+    "emailSubject": "Careers Inquiry - Egypt Cranes"
+  },
+  "contact": {
+    "title": "CONTACT",
+    "formHeading": "Get in Touch / Book a Crane",
+    "officeHeading": "Headquarters — Heliopolis, Cairo",
+    "mobileLabel": "Mobile / WhatsApp",
+    "landlineLabel": "Landline",
+    "emailLabel": "Email",
+    "addressLabel": "Address",
+    "hoursLabel": "Support",
+    "hoursValue": "24/7 Operations"
+  },
+  "stats": {
+    "cranes": "100+ Cranes",
+    "projects": "250+ Projects",
+    "capacity": "800T Max Capacity",
+    "years": "35+ Years",
+    "availability": "24/7"
+  },
+  "common": {
+    "bookAction": "Book",
+    "learnMore": "Learn More",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "quote": "Quote",
+    "quotationSla": "Same-day quotation, and a maximum response time of 48 hours.",
+    "address": "41 El Nozha St., Heliopolis, Cairo",
+    "detailsPending": "Details to be added",
+    "viewAll": "View All",
+    "carousel": "Carousel",
+    "dismiss": "Dismiss"
+  },
+  "whatsapp": {
+    "prefill": "Hello Egypt Cranes, I would like to inquire about booking a crane."
+  },
+  "booking": {
+    "title": "Book a Crane",
+    "fullName": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "selectCrane": "Select Crane",
+    "selectCranePlaceholder": "Select crane model or capacity",
+    "projectLocation": "Project Location",
+    "startDate": "Start Date",
+    "rentalDuration": "Rental Duration",
+    "maxLiftWeight": "Max Lift Weight (tons)",
+    "maxLiftHeight": "Max Lift Height (m)",
+    "additionalDetails": "Additional Details",
+    "submit": "Submit Request",
+    "submitting": "Submitting...",
+    "success": "Request received. Same-day quotation, and a maximum response time of 48 hours.",
+    "error": "Could not submit your request. Please try again or reach us via phone/WhatsApp.",
+    "rateLimit": "Please wait one minute before sending another request.",
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "emailSubject": "Crane Booking & Quotation Request - Egypt Cranes",
+    "emailAutoReply": "Thank you for contacting Egypt Cranes. Your request has been logged for a same-day quotation and a maximum response time of 48 hours."
+  },
+  "map": {
+    "apiKeyNotice": "Interactive Google Map preview requires VITE_GOOGLE_MAPS_API_KEY.",
+    "quotaNotice": "Google Maps Platform quota reached. If you are the app owner, visit",
+    "switchKeyLink": "maps developer site",
+    "quotaSuffix": "for instructions to update your account."
+  },
+  "errors": {
+    "unexpected": "An unexpected error occurred.",
+    "reload": "Reload"
+  },
+  "admin": {
+    "title": "Egypt Cranes Admin",
+    "verifyingSession": "Verifying session...",
+    "pendingModule": "Admin authentication module will be built in the Admin phase.",
+    "livePreviewBtn": "Live Preview",
+    "livePreviewTitle": "Live Preview (Includes Unpublished Drafts)",
+    "livePreviewHint": "Preview includes draft translations and unpublished items before publishing.",
+    "nav": {
+      "overview": "Overview & Review Queue",
+      "bookings": "Booking Inbox",
+      "fleet": "Fleet & Categories",
+      "projects": "Projects & Sectors",
+      "media": "Gallery & Media Library",
+      "articles": "Articles (Blog)",
+      "content": "Site Sections & SEO",
+      "audit": "Change Log & Admins"
+    },
+    "auth": {
+      "loginSubtitle": "Sign in with your authorized administrator email and password.",
+      "resetSubtitle": "Enter your administrator email to receive a password reset link.",
+      "emailLabel": "Email Address",
+      "passwordLabel": "Password",
+      "forgotPassword": "Forgot password?",
+      "signInButton": "Sign In",
+      "backToLogin": "Back to Sign In",
+      "sendResetEmail": "Send Reset Link",
+      "resetEmailSent": "Password reset email sent. Check your inbox.",
+      "resetFailed": "Unable to send password reset email. Verify the email address.",
+      "enterEmailFirst": "Please enter your email address first.",
+      "invalidCredentials": "Invalid email or password, or account not authorized.",
+      "tooManyRequests": "Too many failed login attempts. Please try again later.",
+      "enableEmailProviderHint": "Email/Password sign-in is not yet enabled in Firebase Console (Authentication > Sign-in method).",
+      "throttledWait": "Too many failed attempts. Please wait {{seconds}}s before trying again.",
+      "googleSignIn": "Sign in with Google",
+      "emailProviderNote": "Admin accounts must be allowlisted in Firestore /admins/{uid} or verified in Firebase Console.",
+      "notAuthorizedTitle": "Access Denied",
+      "notAuthorizedBody": "Account {{email}} is not allowlisted as an administrator. Ask an existing admin to add your UID.",
+      "signOut": "Sign Out",
+      "idleWarning": "Session will auto-lock due to inactivity in {{seconds}}s.",
+      "staySignedIn": "Stay Signed In",
+      "sessionTimedOut": "Signed out automatically after 30 minutes of inactivity.",
+      "sessionTimer": "Inactivity auto-logout countdown"
+    },
+    "common": {
+      "all": "All",
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "order": "Order",
+      "image": "Image",
+      "coverImage": "Cover Image",
+      "draft": "Draft",
+      "published": "Published",
+      "preview": "Preview",
+      "emptyPreview": "Nothing to preview yet.",
+      "refresh": "Refresh",
+      "savedSuccess": "Saved and published to Firestore successfully.",
+      "loadingData": "Loading admin workspace..."
+    },
+    "overview": {
+      "kpiBookings": "New / Total Bookings",
+      "kpiFleet": "Fleet Cranes",
+      "kpiProjects": "Projects",
+      "kpiArticles": "Published Articles",
+      "kpiMedia": "Media & Gallery Items",
+      "kpiDrafts": "Draft Translation Fields",
+      "syncTitle": "Database Sync & Seed",
+      "syncDesc": "Populate any missing initial collections into Firestore without overwriting existing edits.",
+      "seedMissing": "Seed Missing Data",
+      "seedDone": "Seed complete: {{created}} created, {{skipped}} existing skipped.",
+      "openPublicSite": "Open Public Site"
+    },
+    "translations": {
+      "queueTitle": "Translation Review Queue",
+      "queueSubtitle": "AI-generated translations stay as Draft until reviewed and approved by a native speaker.",
+      "queueEmpty": "All trilingual fields are reviewed and published.",
+      "sourceLang": "Source language",
+      "translateAi": "Translate with AI (Draft)",
+      "draft": "Draft",
+      "reviewed": "Reviewed",
+      "markReviewed": "Mark Reviewed",
+      "approveAll": "Approve All 3",
+      "emptySourceError": "Enter text in the selected source language first.",
+      "aiError": "AI translation failed."
+    },
+    "fleet": {
+      "cranesTab": "Cranes",
+      "categoriesTab": "Categories",
+      "addCrane": "Add Crane",
+      "category": "Category",
+      "brand": "Brand",
+      "model": "Model",
+      "capacity": "Capacity",
+      "availability": "Availability",
+      "totalCount": "Total Units",
+      "capacityRange": "Capacity Range",
+      "categoryTitle": "Category Title"
+    },
+    "projects": {
+      "projectsTab": "Projects",
+      "sectorsTab": "Sectors",
+      "addProject": "Add Project",
+      "addSector": "Add Sector",
+      "sector": "Sector",
+      "sectorTitle": "Sector Title",
+      "name": "Project Name",
+      "location": "Project Location",
+      "summary": "Project Summary",
+      "galleryImages": "Project Gallery Images",
+      "addGalleryPhoto": "Add Photo",
+      "detailsPendingToggle": "Mark as 'Details to be added'",
+      "pendingBadge": "Details Pending"
+    },
+    "media": {
+      "galleryTab": "Gallery Items",
+      "libraryTab": "Media Library",
+      "uploadWebp": "Upload & Crop WebP",
+      "bulkUploadWebp": "Bulk Upload & Convert WebP",
+      "uploading": "Uploading",
+      "saveDragOrder": "Save Drag Order",
+      "altText": "Image Alt Text",
+      "chooseImage": "Choose / Upload Image",
+      "chooseCover": "Choose Cover Image",
+      "pickerTitle": "Media Library Picker",
+      "searchPlaceholder": "Search images by filename...",
+      "uploadedTag": "Uploaded WebP",
+      "seedTag": "Seed Asset",
+      "uploadCropTitle": "Upload, Crop & Convert to WebP",
+      "replaceTitle": "Replace Asset File (WebP)",
+      "selectFilePrompt": "Click to choose an image file (auto-converted to WebP)",
+      "aspectLabel": "Crop Aspect",
+      "qualityLabel": "Quality",
+      "maxWidthLabel": "Max Width",
+      "convertUploadWebp": "Crop & Upload WebP",
+      "uploadFailed": "Upload failed.",
+      "whereUsed": "Used In",
+      "unusedAsset": "Not referenced yet",
+      "replaceBtn": "Replace",
+      "noAssetsYet": "No uploaded WebP assets yet. Upload images via the button above."
+    },
+    "articles": {
+      "title": "Articles & Blog",
+      "addArticle": "New Article",
+      "livePreview": "Live Preview",
+      "readTime": "Read Time (min)",
+      "categoryField": "Article Category",
+      "titleField": "Article Title",
+      "excerptField": "Excerpt",
+      "bodyField": "Article Body (Rich Text)",
+      "seoFields": "Article SEO Metadata",
+      "publishedFlag": "Published (Visible Publicly)"
+    },
+    "content": {
+      "heroBgTab": "Hero & Page Backgrounds",
+      "servicesTab": "Services",
+      "sheqStatsTab": "Stats, Brands & SHEQ",
+      "testimonialsTab": "Testimonials",
+      "faqTab": "FAQ",
+      "careersTab": "Careers",
+      "contactTab": "Contact & Social",
+      "menuTab": "Menu Items",
+      "seoTab": "SEO per Page",
+      "heroSlides": "Home Hero Slides",
+      "addSlide": "Add Slide",
+      "pageBackgrounds": "Background Image per Page",
+      "addService": "Add Service",
+      "serviceTitle": "Service Title",
+      "serviceDescription": "Service Description",
+      "statsTitle": "Company Key Figures",
+      "certificationsLabel": "Certifications (comma-separated, ISO only)",
+      "brandsLabel": "Fleet Brands (comma-separated)",
+      "addTestimonial": "Add Testimonial",
+      "authorName": "Author / Organization",
+      "authorRole": "Author Role",
+      "quoteField": "Quote",
+      "addFaq": "Add FAQ",
+      "questionField": "Question",
+      "answerField": "Answer",
+      "careersHeading": "Careers Heading",
+      "careersBody": "Careers Intro Copy",
+      "openRoles": "Open Roles",
+      "addRole": "Add Role",
+      "menuHint": "Customize top-level navigation visibility, display order, and trilingual labels.",
+      "visibleInMenu": "Visible in Menu"
+    },
+    "bookings": {
+      "title": "Booking & Quote Inbox",
+      "exportCsv": "Export CSV",
+      "searchPlaceholder": "Search by name, company, email, phone, location, crane...",
+      "allLocales": "All Languages",
+      "colClient": "Client",
+      "colCraneLocation": "Crane & Location",
+      "colDates": "Start Date / Duration",
+      "colStatus": "Status",
+      "colActions": "Actions",
+      "empty": "No booking requests match your filters.",
+      "internalNotes": "Internal Follow-Up Notes",
+      "statuses": {
+        "all": "All Statuses",
+        "new": "New",
+        "contacted": "Contacted",
+        "closed": "Closed",
+        "quoted": "Quoted",
+        "archived": "Archived"
+      }
+    },
+    "audit": {
+      "logsTab": "Change Log",
+      "adminsTab": "Admin Users Allowlist",
+      "when": "When",
+      "who": "Who",
+      "action": "Action",
+      "what": "What",
+      "emptyLogs": "No recorded changes yet.",
+      "addAdmin": "Add Admin"
+    }
+  }
+}
