@@ -111,12 +111,19 @@ export const ServicesPage: React.FC = () => {
                     t('common.quotationSla')}
                 </p>
 
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center gap-3">
                   <Link
                     to={localizedPath('/contact#book')}
-                    className="inline-flex items-center gap-3 px-6 py-3 border border-[var(--white)] text-xs text-[var(--white)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors"
+                    className="inline-flex items-center gap-3 px-6 py-3 border border-[var(--white)] text-xs text-[var(--white)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap"
                   >
                     <span>{t('services.requestService')}</span>
+                    <ArrowIcon direction="end" isRtl={isRtl} size={14} />
+                  </Link>
+                  <Link
+                    to={localizedPath('/fleet#calculator')}
+                    className="inline-flex items-center gap-3 px-6 py-3 border border-[var(--line)]/70 text-xs text-neutral-200 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap"
+                  >
+                    <span>{t('services.openCalculator')}</span>
                     <ArrowIcon direction="end" isRtl={isRtl} size={14} />
                   </Link>
                 </div>

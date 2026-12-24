@@ -39,7 +39,14 @@
     "backToMenu": "العودة للقائمة",
     "sitemap": "خريطة الموقع",
     "submenu": "القائمة الفرعية",
-    "languageLabel": "تغيير اللغة"
+    "languageLabel": "تغيير اللغة",
+    "backToPrevious": "رجوع",
+    "closePage": "إغلاق الصفحة",
+    "themeLabel": "المظهر",
+    "themeLight": "أبيض",
+    "themeDark": "أسود",
+    "switchToLight": "التبديل إلى الوضع الأبيض",
+    "switchToDark": "التبديل إلى الوضع الأسود"
   },
   "seo": {
     "ogLocale": "ar_EG",
@@ -116,6 +123,7 @@
     "title": "الأسطول",
     "unitsLabel": "وحدة",
     "bookModel": "احجز",
+    "openCalculator": "حاسبة قدرات الرفع",
     "categoryEmptyNote": "قائمة الموديلات التفصيلية لهذه الفئة قيد الإضافة من بيانات الموقع.",
     "availability": {
       "available": "متاح",
@@ -123,9 +131,143 @@
       "maintenance": "في الصيانة"
     }
   },
+  "calculator": {
+    "title": "حاسبة قدرة الرفع واختيار الونش",
+    "subtitle": "أدخل وزن الحمولة، ونصف قطر العمل، وارتفاع الخطاف المطلوب للتعرف على موديل الونش الأنسب من أسطولنا.",
+    "presetsLabel": "سيناريوهات جاهزة:",
+    "reset": "إعادة ضبط القيم",
+    "presets": {
+      "steel-truss": "جمالون معدني",
+      "bridge-girder": "كمرة كوبري",
+      "wind-nacelle": "توربين رياح",
+      "refinery-vessel": "وعاء تكرير"
+    },
+    "inputs": {
+      "loadWeight": "الوزن الصافي للحمولة (طن)",
+      "radius": "نصف قطر العمل (متر)",
+      "boomHeight": "ارتفاع الذراع / الخطاف المطلوب (متر)",
+      "allowance": "هامش أدوات التصبين والأمان"
+    },
+    "allowanceOptions": {
+      "net": "0% وزن صافي",
+      "standard": "+10% قياسي",
+      "heavy": "+20% ثقيل / رياح"
+    },
+    "diagram": {
+      "radiusShort": "R",
+      "heightShort": "H",
+      "boomShort": "L",
+      "loadShort": "الحمولة",
+      "limitArc": "نطاق الذراع التقديري"
+    },
+    "metrics": {
+      "grossLoad": "الحمل الفعلي",
+      "minBoom": "أقل طول ذراع",
+      "boomAngle": "زاوية الذراع",
+      "estCapacityAtPoint": "القدرة التقديرية عند نقطة الرفع",
+      "utilization": "نسبة الاستغلال",
+      "headroom": "هامش الأمان"
+    },
+    "status": {
+      "optimal": "اختيار مثالي",
+      "high-utilization": "استغلال مرتفع",
+      "comfortable": "هامش أمان كبير",
+      "exceeds": "يتجاوز التقدير"
+    },
+    "issues": {
+      "capacity": "الحمولة تتجاوز القدرة",
+      "radius": "تجاوز نصف القطر",
+      "boom-length": "تجاوز ارتفاع الذراع",
+      "angle": "زاوية الذراع خارج النطاق"
+    },
+    "recommendedLabel": "الموديل الموصى به من الأسطول",
+    "maxRated": "أقصى قدرة {{cap}}",
+    "maxBoomSpec": "ذراع حتى {{len}}m",
+    "maxRadiusSpec": "نصف قطر حتى {{rad}}m",
+    "noSingleMatchTitle": "يتجاوز نطاق ونش منفرد",
+    "noSingleMatchBody": "يتجاوز هذا الرفع التقدير القياسي لونش منفرد. يُعرض أدناه أقرب موديل في أسطولنا — يرجى طلب دراسة هندسية للرفع المزدوج أو تكوين ذراع إضافي.",
+    "alternativesTitle": "موديلات بديلة مناسبة",
+    "requestRecommended": "طلب عرض سعر لهذا الرفع",
+    "requestCustomPlan": "طلب خطة تخطيط الرفع الهندسية",
+    "disclaimer": "أداة تقدير مبدئية تعتمد على منحنيات استرشادية لفئات الأوناش فقط. يتطلب الاختيار النهائي للونش وأدوات التصبين وضغط الأرض وحدود الرياح مراجعة جداول أحمال المصنّع المعتمدة وإعداد خطة تخطيط الرفع الخاصة بالموقع.",
+    "schematic": {
+      "heading": "عرض المخطط الهندسي للرفع",
+      "elevationTab": "مخطط الارتفاع",
+      "loadChartTab": "منحنى الأحمال",
+      "compareHint": "اختر للمعاينة على المخطط",
+      "previewingLabel": "معاينة موديل بديل",
+      "backToRecommended": "العودة للموديل الموصى به",
+      "radiusAxisLabel": "نصف قطر العمل (m)",
+      "capacityAxisLabel": "القدرة التقديرية (t)",
+      "legendBoom": "الذراع الشبكي",
+      "legendCurve": "المنحنى بعد التخفيض",
+      "legendBaseChart": "جدول الذراع الأساسي",
+      "legendTarget": "نقطة الرفع المستهدفة"
+    },
+    "saved": {
+      "title": "الإعدادات المحفوظة",
+      "count": "{{count}} محفوظ محلياً",
+      "saveTrigger": "حفظ الإعداد",
+      "nameLabel": "اسم الإعداد",
+      "namePlaceholder": "أدخل اسماً لإعداد الرفع",
+      "saveBtn": "حفظ",
+      "cancelBtn": "إلغاء",
+      "savedSuccess": "تم الحفظ في هذا المتصفح",
+      "filterAll": "الكل",
+      "filterFavorites": "المفضلة",
+      "favoriteCranesLabel": "موديلات الأوناش المفضلة",
+      "favoriteCrane": "إضافة {{model}} إلى المفضلة",
+      "unfavoriteCrane": "إزالة {{model}} من المفضلة",
+      "addFavorite": "إضافة إلى المفضلة",
+      "removeFavorite": "إزالة من المفضلة",
+      "delete": "حذف الإعداد المحفوظ",
+      "loadBtn": "تحميل الإعداد",
+      "loadedLabel": "محمّل حالياً",
+      "empty": "لا توجد إعدادات محفوظة بعد. اضغط \"حفظ الإعداد\" للاحتفاظ بقيم الحمولة ونصف القطر والارتفاع وموديل الونش في هذا المتصفح.",
+      "emptyFavorites": "لا توجد إعدادات مفضلة بعد. اضغط أيقونة النجمة لتثبيت أي إعداد هنا."
+    },
+    "ground": {
+      "title": "ضغط التحميل على الأرض ومقاس القواعد",
+      "subtitleCrawler": "تقدير أقصى ضغط تحت جنازير الونش الزاحف ومقاس ألواح التحميل الفولاذية أو الخشبية المناسبة حسب قدرة تحمل التربة.",
+      "subtitleOutrigger": "تقدير أقصى رد فعل على الركيزة الواحدة ومقاس قاعدة الركيزة المربعة المناسبة حسب قدرة تحمل التربة.",
+      "soils": {
+        "soft-clay": "طين رخو",
+        "medium-soil": "تربة متماسكة",
+        "dense-gravel": "زلط كثيف",
+        "reinforced-concrete": "خرسانة"
+      },
+      "allowableLabel": "قدرة التحمل المسموحة للتربة",
+      "factorLabel": "معامل الأمان",
+      "factoredSuffix": "معامل",
+      "perTrack": "لكل جنزير",
+      "perPad": "لكل قاعدة ركيزة",
+      "baseVsAllowable": "الضغط المباشر مقارنة بالحد المسموح للتربة",
+      "statusBareOk": "ضمن حد التربة",
+      "statusNeedsMats": "يلزم ألواح / قواعد",
+      "metrics": {
+        "peakTrackLoad": "أقصى حمل للجنزير",
+        "peakCornerLoad": "أقصى حمل للركيزة",
+        "barePressure": "الضغط المباشر",
+        "minPadArea": "أقل مساحة مطلوبة",
+        "recommendedMat": "مقاس اللوح الموصى به",
+        "recommendedPad": "مقاس القاعدة الموصى به"
+      },
+      "standardMatsTitle": "فحص مقاسات ألواح التحميل القياسية",
+      "standardPadsTitle": "فحص مقاسات قواعد الركائز القياسية",
+      "equivCornerLabel": "مكافئ 4 أركان",
+      "passLabel": "مناسب",
+      "failLabel": "يلزم تكبير المقاس",
+      "footprintTitle": "مخطط التوزيع على الأرض (مسقط أفقي)",
+      "totalMassShort": "كتلة إجمالية",
+      "matLabel": "لوح تحميل",
+      "recommendedPressureLabel": "مع المقاس الموصى به",
+      "disclaimer": "تقدير مبدئي يعتمد على أوزان تشغيل استرشادية للونش. يتطلب التحقق النهائي من ضغط التربة استخدام برامج حساب ردود الأفعال من المصنّع وفحص المرافق الأرضية وتقارير الجسات المعتمدة."
+    }
+  },
   "services": {
     "title": "الخدمات",
-    "requestService": "طلب عرض سعر"
+    "requestService": "طلب عرض سعر",
+    "openCalculator": "فتح حاسبة قدرات الرفع"
   },
   "projects": {
     "title": "المشاريع",
@@ -272,6 +414,7 @@
       "media": "معرض الصور ومكتبة الوسائط",
       "articles": "المقالات والمدونة",
       "content": "أقسام الموقع والـ SEO",
+      "sanitySync": "مراقب مزامنة Sanity",
       "audit": "سجل التغييرات والمديرين"
     },
     "auth": {
@@ -472,6 +615,74 @@
       "what": "التفاصيل",
       "emptyLogs": "لا توجد تغييرات مسجلة بعد.",
       "addAdmin": "إضافة مدير"
+    },
+    "sanitySync": {
+      "title": "مراقب مزامنة Sanity",
+      "subtitle": "تتبّع أحداث الـ Webhook الواردة من Sanity Studio ومزامنة المشاريع وعناصر الأسطول مع Firestore.",
+      "lastUpdated": "آخر تحديث",
+      "liveOn": "تحديث تلقائي (5ث)",
+      "liveOff": "التحديث متوقف",
+      "refresh": "تحديث",
+      "stats": {
+        "total": "إجمالي الأحداث",
+        "pending": "بانتظار المزامنة",
+        "synced": "تمت المزامنة",
+        "failed": "فشلت"
+      },
+      "configTitle": "إعدادات نقطة استقبال Webhook",
+      "secretConfigured": "تم ضبط SANITY_WEBHOOK_SECRET",
+      "secretMissing": "المفتاح SANITY_WEBHOOK_SECRET غير مضبوط",
+      "endpointLabel": "رابط Webhook (POST)",
+      "filterLabel": "فلتر GROQ في Sanity",
+      "copy": "نسخ",
+      "copyFailed": "تعذّر النسخ إلى الحافظة.",
+      "projectId": "معرّف المشروع",
+      "dataset": "مجموعة البيانات",
+      "signatureHeader": "ترويسة التوقيع",
+      "queueNote": "يتم التحقق من الأحداث الواردة عبر HMAC-SHA256 وحفظها في قائمة انتظار مؤقتة على الخادم (حتى 200 حدث) إلى أن تعتمدها وتزامنها مع Firestore عبر جلستك كمدير.",
+      "filters": {
+        "all": "الكل",
+        "pending": "قيد الانتظار",
+        "synced": "مُزامَن",
+        "failed": "فاشل",
+        "dismissed": "متجاهل"
+      },
+      "entities": {
+        "all": "كل الأنواع",
+        "project": "مشروع",
+        "fleet": "عنصر أسطول"
+      },
+      "simulateProject": "اختبار مشروع",
+      "simulateFleet": "اختبار أسطول",
+      "syncAll": "مزامنة الكل",
+      "clearResolved": "مسح المكتمل",
+      "emptyTitle": "لا توجد أحداث مزامنة بعد",
+      "emptyHint": "اضبط Webhook في Sanity Studio لإرسال التحديثات إلى الرابط أعلاه، أو استخدم أزرار الاختبار للتحقق من تدفق المزامنة.",
+      "columns": {
+        "time": "وقت الاستلام",
+        "entity": "النوع / العملية",
+        "document": "المستند",
+        "source": "التحقق",
+        "status": "الحالة",
+        "actions": "إجراءات"
+      },
+      "status": {
+        "pending": "قيد الانتظار",
+        "synced": "تمت المزامنة",
+        "failed": "فشل",
+        "dismissed": "متجاهل"
+      },
+      "sourceWebhook": "Webhook موثّق",
+      "sourceTest": "اختبار إداري",
+      "approveSync": "اعتماد ومزامنة",
+      "retry": "إعادة المحاولة",
+      "inspect": "معاينة البيانات",
+      "remove": "حذف الحدث",
+      "inspectorTitle": "البيانات الموحّدة للمزامنة",
+      "syncSuccess": "تمت مزامنة {{id}} مع Firestore.",
+      "bulkSyncDone": "اكتملت المزامنة: {{synced}} ناجحة، {{failed}} فاشلة.",
+      "testQueued": "تمت إضافة حدث تجريبي إلى قائمة الانتظار.",
+      "clearedResolved": "تم مسح الأحداث المكتملة والمتجاهلة."
     }
   }
 }

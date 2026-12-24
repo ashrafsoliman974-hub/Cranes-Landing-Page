@@ -14,6 +14,7 @@ import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '../i18n';
 import { ArrowIcon, ChevronIcon, CloseIcon } from './Icons';
 import { InteractiveContactLink, SocialMediaBar } from './InteractiveIcons';
 import { useLanguageSwitch } from './LanguageRouter';
+import { ThemeToggle } from './ThemeToggle';
 
 interface OffCanvasMenuProps {
   open: boolean;
@@ -459,33 +460,36 @@ export const OffCanvasMenu: React.FC<OffCanvasMenuProps> = ({
 
             {/* Bottom Menu Bar: Language Switcher + Contact Channels */}
             <div className="border-t border-[var(--line)]/60 px-6 lg:ps-[60px] lg:pe-8 py-4 space-y-3 bg-[var(--black)]">
-              <div
-                role="group"
-                aria-label={t('nav.languageLabel')}
-                dir="ltr"
-                className="flex items-center gap-3 text-xs w-fit"
-              >
-                {SUPPORTED_LANGUAGES.map((code, idx) => (
-                  <React.Fragment key={code}>
-                    {idx > 0 && (
-                      <span className="text-[var(--line)]" aria-hidden="true">
-                        |
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => switchLanguage(code)}
-                      aria-pressed={code === currentLang}
-                      className={`px-1.5 py-1 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)] ${
-                        code === currentLang
-                          ? 'text-[var(--accent-gold)] underline underline-offset-4 font-semibold'
-                          : 'text-[var(--white)]/80 hover:text-[var(--white)]'
-                      }`}
-                    >
-                      {LANG_SHORT[code]}
-                    </button>
-                  </React.Fragment>
-                ))}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div
+                  role="group"
+                  aria-label={t('nav.languageLabel')}
+                  dir="ltr"
+                  className="flex items-center gap-3 text-xs w-fit"
+                >
+                  {SUPPORTED_LANGUAGES.map((code, idx) => (
+                    <React.Fragment key={code}>
+                      {idx > 0 && (
+                        <span className="text-[var(--line)]" aria-hidden="true">
+                          |
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => switchLanguage(code)}
+                        aria-pressed={code === currentLang}
+                        className={`px-1.5 py-1 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)] ${
+                          code === currentLang
+                            ? 'text-[var(--accent-gold)] underline underline-offset-4 font-semibold'
+                            : 'text-[var(--white)]/80 hover:text-[var(--white)]'
+                        }`}
+                      >
+                        {LANG_SHORT[code]}
+                      </button>
+                    </React.Fragment>
+                  ))}
+                </div>
+                <ThemeToggle variant="compact" />
               </div>
 
               <div className="flex flex-wrap gap-2">

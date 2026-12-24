@@ -5,16 +5,46 @@
    ========================================================================== */
 
 :root {
-  /* Core Palette */
+  /* Core Palette (Dark / Black Mode — default) */
   --black: #000000;
   --white: #FFFFFF;
   --panel-dark: #1A1A15;
   --panel-dark-alpha: rgba(0, 0, 0, 0.85);
   --strip-light: #F0F0F0;
-  --accent-gold: #DCAC3F; /* [VERIFY] Estimated from FlowTex reference; swappable here */
+  --accent-gold: #DCAC3F;
   --line: #737373;
   --frame: rgba(255, 255, 255, 0.50);
   --overlay: rgba(0, 0, 0, 0.40);
+
+  /* Theme-aware glass, scrim, fallback & CAD schematic tokens */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --scrim-top: rgba(0, 0, 0, 0.65);
+  --scrim-mid: rgba(0, 0, 0, 0.45);
+  --scrim-bottom: rgba(0, 0, 0, 0.88);
+  --surface-fallback-a: #141410;
+  --surface-fallback-b: #0c0c0a;
+  --surface-fallback-c: #000000;
+  --surface-cad: #10100D;
+  --surface-cad-elev: #1E1E19;
+  --surface-cad-track: #24241E;
+  --surface-cad-counterweight: #3B3B38;
+  --cad-ink: #FFFFFF;
+  --cad-muted: #D4D4D4;
+  --cad-dim: #A3A3A3;
+  --cad-grid: #737373;
+  --cad-accent: #DCAC3F;
+  --cad-danger: #F87171;
+  --logo-filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.65));
+
+  /* Transparent Red Glass Header Crane Strip (matches brand red #9A3034) */
+  --crane-strip-bg: linear-gradient(135deg, rgba(132, 22, 29, 0.56) 0%, rgba(74, 12, 16, 0.62) 50%, rgba(154, 48, 52, 0.52) 100%);
+  --crane-strip-border: rgba(248, 113, 113, 0.56);
+  --crane-strip-glow: 0 0 22px rgba(220, 38, 38, 0.30), inset 0 0 18px rgba(248, 113, 113, 0.22);
+  --crane-strip-ink: #FEE2E2;
+  --crane-strip-muted: rgba(254, 202, 202, 0.58);
+  --crane-strip-frost: rgba(254, 226, 226, 0.34);
+  --crane-strip-floor: rgba(248, 113, 113, 0.38);
 
   /* Egypt Cranes Original Brand Colors (preserved for light backgrounds / accents) */
   --brand-charcoal: #3B3B38;
@@ -83,6 +113,91 @@
   --z-curtain: 55;
   --z-menu: 60;
   --z-lightbox: 80;
+}
+
+/* Optional White / Light Mode Palette */
+html[data-theme="light"] {
+  --black: #FFFFFF;
+  --white: #141410;
+  --panel-dark: #F7F7F3;
+  --panel-dark-alpha: rgba(247, 247, 243, 0.94);
+  --strip-light: #E4E4DC;
+  --accent-gold: #8C6711; /* Burnished gold — WCAG AA >= 5:1 on white/alabaster */
+  --line: #737370;
+  --frame: rgba(20, 20, 16, 0.35);
+  --overlay: rgba(20, 20, 16, 0.45);
+
+  --glass-bg: rgba(20, 20, 16, 0.045);
+  --glass-border: rgba(20, 20, 16, 0.16);
+  --scrim-top: rgba(255, 255, 255, 0.84);
+  --scrim-mid: rgba(255, 255, 255, 0.68);
+  --scrim-bottom: rgba(255, 255, 255, 0.96);
+  --surface-fallback-a: #F4F4EE;
+  --surface-fallback-b: #EBEBE4;
+  --surface-fallback-c: #FFFFFF;
+  --surface-cad: #FAFAF6;
+  --surface-cad-elev: #E6E6DE;
+  --surface-cad-track: #D8D8CE;
+  --surface-cad-counterweight: #B8B8AD;
+  --cad-ink: #141410;
+  --cad-muted: #40403B;
+  --cad-dim: #575752;
+  --cad-grid: #8C8C85;
+  --cad-accent: #8C6711;
+  --cad-danger: #B91C1C;
+  --logo-filter: none;
+
+  /* Transparent Red Glass Header Crane Strip (Light / White Mode) */
+  --crane-strip-bg: linear-gradient(135deg, rgba(154, 48, 52, 0.52) 0%, rgba(112, 24, 29, 0.58) 50%, rgba(185, 28, 28, 0.46) 100%);
+  --crane-strip-border: rgba(185, 28, 28, 0.52);
+  --crane-strip-glow: 0 4px 18px rgba(154, 48, 52, 0.22), inset 0 0 16px rgba(254, 226, 226, 0.28);
+  --crane-strip-ink: #FFF1F2;
+  --crane-strip-muted: rgba(254, 226, 226, 0.65);
+  --crane-strip-frost: rgba(255, 241, 242, 0.48);
+  --crane-strip-floor: rgba(220, 38, 38, 0.38);
+}
+
+/* Smooth theme-aware adaptation for existing neutral & glass utility classes in White Mode */
+html[data-theme="light"] .text-neutral-200,
+html[data-theme="light"] .text-neutral-300 {
+  color: #3A3A35;
+}
+
+html[data-theme="light"] .text-neutral-400 {
+  color: #575752;
+}
+
+html[data-theme="light"] .text-neutral-500 {
+  color: #6B6B65;
+}
+
+html[data-theme="light"] .text-red-300 {
+  color: #B91C1C;
+}
+
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/15 {
+  border-color: rgba(20, 20, 16, 0.14);
+}
+
+html[data-theme="light"] .border-white\/40,
+html[data-theme="light"] .border-white\/50 {
+  border-color: rgba(20, 20, 16, 0.35);
+}
+
+html[data-theme="light"] .bg-white\/\[0\.04\] {
+  background-color: rgba(20, 20, 16, 0.045);
+}
+
+html[data-theme="light"] .hover\:text-white:hover {
+  color: #141410;
+}
+
+/* Keep photo overlays crisp white even in White Mode */
+html[data-theme="light"] [data-photo-overlay] .border-white\/60,
+html[data-theme="light"] [data-photo-overlay] .text-white {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #FFFFFF;
 }
 
 /* Language-specific font and tracking overrides */

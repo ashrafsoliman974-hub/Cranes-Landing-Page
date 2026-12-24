@@ -39,7 +39,14 @@
     "backToMenu": "Back",
     "sitemap": "Sitemap",
     "submenu": "submenu",
-    "languageLabel": "Switch language"
+    "languageLabel": "Switch language",
+    "backToPrevious": "Back",
+    "closePage": "Close page",
+    "themeLabel": "Color theme",
+    "themeLight": "White",
+    "themeDark": "Black",
+    "switchToLight": "Switch to white mode",
+    "switchToDark": "Switch to black mode"
   },
   "seo": {
     "ogLocale": "en_US",
@@ -116,6 +123,7 @@
     "title": "OUR FLEET",
     "unitsLabel": "Units",
     "bookModel": "Book",
+    "openCalculator": "Capacity Calculator",
     "categoryEmptyNote": "Detailed model specifications for this category are to be added.",
     "availability": {
       "available": "Available",
@@ -123,9 +131,143 @@
       "maintenance": "In Maintenance"
     }
   },
+  "calculator": {
+    "title": "Lifting Capacity Calculator",
+    "subtitle": "Enter your target load weight, working radius, and required hook height to identify the most suitable crane model from our fleet.",
+    "presetsLabel": "Presets:",
+    "reset": "Reset inputs",
+    "presets": {
+      "steel-truss": "Steel Truss",
+      "bridge-girder": "Bridge Girder",
+      "wind-nacelle": "Wind Nacelle",
+      "refinery-vessel": "Refinery Vessel"
+    },
+    "inputs": {
+      "loadWeight": "Net Load Weight (tonnes)",
+      "radius": "Working Radius (meters)",
+      "boomHeight": "Required Hook / Boom Height (meters)",
+      "allowance": "Rigging & Safety Margin"
+    },
+    "allowanceOptions": {
+      "net": "0% Net Load",
+      "standard": "+10% Standard",
+      "heavy": "+20% Heavy / Wind"
+    },
+    "diagram": {
+      "radiusShort": "R",
+      "heightShort": "H",
+      "boomShort": "L",
+      "loadShort": "Load",
+      "limitArc": "Est. boom envelope"
+    },
+    "metrics": {
+      "grossLoad": "Effective Load",
+      "minBoom": "Min. Boom Length",
+      "boomAngle": "Boom Angle",
+      "estCapacityAtPoint": "Est. Rated Capacity at Lift Point",
+      "utilization": "Utilization",
+      "headroom": "Margin"
+    },
+    "status": {
+      "optimal": "Optimal Fit",
+      "high-utilization": "High Utilization",
+      "comfortable": "Heavy Margin",
+      "exceeds": "Exceeds Estimate"
+    },
+    "issues": {
+      "capacity": "Load exceeds capacity",
+      "radius": "Radius exceeded",
+      "boom-length": "Boom height exceeded",
+      "angle": "Boom angle out of range"
+    },
+    "recommendedLabel": "Recommended Fleet Model",
+    "maxRated": "Max {{cap}}",
+    "maxBoomSpec": "Boom up to {{len}}m",
+    "maxRadiusSpec": "Radius up to {{rad}}m",
+    "noSingleMatchTitle": "Exceeds Single-Crane Envelope",
+    "noSingleMatchBody": "This lift exceeds our standard single-crane estimate. Shown below is the closest model in our fleet — request an engineered tandem lift or jib configuration study.",
+    "alternativesTitle": "Alternative Suitable Models",
+    "requestRecommended": "Request Quote for This Lift",
+    "requestCustomPlan": "Request Engineered Lift Plan",
+    "disclaimer": "Preliminary sizing tool based on indicative class-envelope curves only. Final crane selection, rigging, ground bearing pressure, and wind limits require certified OEM load charts and a site-specific engineered lift plan.",
+    "schematic": {
+      "heading": "Lift schematic view",
+      "elevationTab": "Elevation Schematic",
+      "loadChartTab": "Load Chart",
+      "compareHint": "Select to preview schematic",
+      "previewingLabel": "Previewing Alternative Model",
+      "backToRecommended": "Back to recommended model",
+      "radiusAxisLabel": "Working Radius (m)",
+      "capacityAxisLabel": "Rated Capacity (t)",
+      "legendBoom": "Lattice boom",
+      "legendCurve": "Est. derated curve",
+      "legendBaseChart": "Base boom chart",
+      "legendTarget": "Target lift point"
+    },
+    "saved": {
+      "title": "Saved Configurations",
+      "count": "{{count}} saved locally",
+      "saveTrigger": "Save Setup",
+      "nameLabel": "Configuration name",
+      "namePlaceholder": "Name this lift configuration",
+      "saveBtn": "Save",
+      "cancelBtn": "Cancel",
+      "savedSuccess": "Saved to this browser",
+      "filterAll": "All",
+      "filterFavorites": "Favorites",
+      "favoriteCranesLabel": "Favorite Crane Models",
+      "favoriteCrane": "Add {{model}} to favorites",
+      "unfavoriteCrane": "Remove {{model}} from favorites",
+      "addFavorite": "Mark as favorite",
+      "removeFavorite": "Remove from favorites",
+      "delete": "Delete saved configuration",
+      "loadBtn": "Load Configuration",
+      "loadedLabel": "Currently Loaded",
+      "empty": "No saved configurations yet. Use \"Save Setup\" to store your current load, radius, height, and crane pairing in this browser.",
+      "emptyFavorites": "No favorite configurations yet. Star a saved item to pin it here."
+    },
+    "ground": {
+      "title": "Ground Bearing Pressure & Pad Sizing",
+      "subtitleCrawler": "Estimates peak crawler track ground pressure and recommended steel or timber crane mat dimensions based on soil bearing capacity.",
+      "subtitleOutrigger": "Estimates peak single-outrigger corner reaction and recommended square outrigger pad dimensions based on soil bearing capacity.",
+      "soils": {
+        "soft-clay": "Soft Clay",
+        "medium-soil": "Firm Soil",
+        "dense-gravel": "Dense Gravel",
+        "reinforced-concrete": "Concrete"
+      },
+      "allowableLabel": "Allowable Soil Pressure",
+      "factorLabel": "Load Factor",
+      "factoredSuffix": "factored",
+      "perTrack": "per track",
+      "perPad": "per outrigger pad",
+      "baseVsAllowable": "Unmatted pressure vs. allowable soil limit",
+      "statusBareOk": "Within soil limit",
+      "statusNeedsMats": "Mats / pads required",
+      "metrics": {
+        "peakTrackLoad": "Peak Track Load",
+        "peakCornerLoad": "Peak Corner Load",
+        "barePressure": "Bare Bearing Pressure",
+        "minPadArea": "Min. Required Area",
+        "recommendedMat": "Recommended Mat",
+        "recommendedPad": "Recommended Pad"
+      },
+      "standardMatsTitle": "Standard Crane Mat Size Check",
+      "standardPadsTitle": "Standard Outrigger Pad Size Check",
+      "equivCornerLabel": "4-corner equiv.",
+      "passLabel": "Suitable",
+      "failLabel": "Increase size",
+      "footprintTitle": "Support Footprint (Plan View)",
+      "totalMassShort": "total mass",
+      "matLabel": "Crane mat",
+      "recommendedPressureLabel": "With recommended size",
+      "disclaimer": "Preliminary bearing estimate based on indicative machine operating weights. Actual ground bearing checks require OEM outrigger/track reaction software, underground void checks, and certified geotechnical verification."
+    }
+  },
   "services": {
     "title": "SERVICES",
-    "requestService": "Request Quotation"
+    "requestService": "Request Quotation",
+    "openCalculator": "Open Capacity Calculator"
   },
   "projects": {
     "title": "PROJECTS",
@@ -272,6 +414,7 @@
       "media": "Gallery & Media Library",
       "articles": "Articles (Blog)",
       "content": "Site Sections & SEO",
+      "sanitySync": "Sanity Sync Monitor",
       "audit": "Change Log & Admins"
     },
     "auth": {
@@ -472,6 +615,74 @@
       "what": "What",
       "emptyLogs": "No recorded changes yet.",
       "addAdmin": "Add Admin"
+    },
+    "sanitySync": {
+      "title": "Sanity Sync Monitor",
+      "subtitle": "Track incoming webhook events from Sanity Studio and sync projects or fleet items into Firestore.",
+      "lastUpdated": "Updated",
+      "liveOn": "Live Polling (5s)",
+      "liveOff": "Polling Paused",
+      "refresh": "Refresh",
+      "stats": {
+        "total": "Total Events",
+        "pending": "Pending Sync",
+        "synced": "Synced",
+        "failed": "Failed"
+      },
+      "configTitle": "Webhook Endpoint Configuration",
+      "secretConfigured": "SANITY_WEBHOOK_SECRET configured",
+      "secretMissing": "SANITY_WEBHOOK_SECRET not set",
+      "endpointLabel": "Webhook URL (POST)",
+      "filterLabel": "Sanity GROQ Filter",
+      "copy": "Copy",
+      "copyFailed": "Could not copy to clipboard.",
+      "projectId": "Project ID",
+      "dataset": "Dataset",
+      "signatureHeader": "Signature Header",
+      "queueNote": "Incoming webhooks are verified using HMAC-SHA256 and buffered in a temporary server queue (up to 200 events) until you approve and sync them to Firestore using your admin session.",
+      "filters": {
+        "all": "All",
+        "pending": "Pending",
+        "synced": "Synced",
+        "failed": "Failed",
+        "dismissed": "Dismissed"
+      },
+      "entities": {
+        "all": "All Types",
+        "project": "Project",
+        "fleet": "Fleet Item"
+      },
+      "simulateProject": "Test Project",
+      "simulateFleet": "Test Fleet",
+      "syncAll": "Sync All Pending",
+      "clearResolved": "Clear Synced",
+      "emptyTitle": "No sync events yet",
+      "emptyHint": "Configure your Sanity Studio webhook to send updates to the endpoint above, or use the test buttons to verify the sync workflow.",
+      "columns": {
+        "time": "Received",
+        "entity": "Type / Op",
+        "document": "Document",
+        "source": "Verification",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "pending": "Pending",
+        "synced": "Synced",
+        "failed": "Failed",
+        "dismissed": "Dismissed"
+      },
+      "sourceWebhook": "Verified Webhook",
+      "sourceTest": "Admin Test",
+      "approveSync": "Approve & Sync",
+      "retry": "Retry",
+      "inspect": "Inspect Payload",
+      "remove": "Delete Event",
+      "inspectorTitle": "Normalized Sync Payload",
+      "syncSuccess": "Synced {{id}} to Firestore.",
+      "bulkSyncDone": "Sync complete: {{synced}} synced, {{failed}} failed.",
+      "testQueued": "Sample event added to the sync queue.",
+      "clearedResolved": "Cleared synced and dismissed events."
     }
   }
 }

@@ -10,6 +10,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    transition: background-color 260ms ease, color 260ms ease;
   }
 
   /* Respect user motion preferences globally */
@@ -24,3 +25,302 @@
     }
   }
 }
+
+/* Header Frosted Crane Strip Animations */
+@keyframes ecHoistSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ecCableStretch {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes ecTrolleyGlide {
+  0%, 100% {
+    transform: translateX(-26px);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+}
+
+@keyframes ecHoistMid {
+  0%, 100% {
+    transform: translateY(-2px);
+  }
+  25% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+  75% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes ecBoomPitch {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes ecLoadSway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes ecBeaconPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ecFrostSweep {
+  0% {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  42% {
+    opacity: 0;
+    transform: translateX(260%) skewX(-22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes ecParticleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.9;
+  }
+}
+
+/* Brand Logo 360-degree Circular Selection Orbit */
+@keyframes ecLogoOrbitSpin {
+  0% {
+    transform: rotate(-90deg) scale(0.92);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(270deg) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes ecLogoPulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ec-hoist-slow {
+  animation: ecHoistSlow 4.8s ease-in-out infinite;
+}
+
+.ec-cable-stretch {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ecCableStretch 4.8s ease-in-out infinite;
+}
+
+.ec-trolley-glide {
+  animation: ecTrolleyGlide 7.4s ease-in-out infinite;
+}
+
+.ec-hoist-mid {
+  animation: ecHoistMid 7.4s ease-in-out infinite;
+}
+
+.ec-boom-pitch {
+  transform-box: view-box;
+  transform-origin: 323px 27px;
+  animation: ecBoomPitch 5.6s ease-in-out infinite;
+}
+
+.ec-load-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ecLoadSway 3.1s ease-in-out infinite;
+}
+
+.ec-beacon-pulse {
+  animation: ecBeaconPulse 1.6s ease-in-out infinite;
+}
+
+.ec-frost-sweep {
+  animation: ecFrostSweep 6.8s ease-in-out infinite;
+}
+
+.ec-particle-float {
+  animation: ecParticleFloat 3.6s ease-in-out infinite;
+}
+
+.ec-logo-orbit {
+  animation: ecLogoOrbitSpin 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-logo-pulse {
+  animation: ecLogoPulse 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D Crane Working Motions & Circular Open Reveal */
+@keyframes ecCraneWorkCrawler {
+  0%, 100% {
+    transform: translateX(-3px) translateY(0px) rotate(-0.8deg) scale(1.07);
+  }
+  35% {
+    transform: translateX(3px) translateY(-2.5px) rotate(1.1deg) scale(1.1);
+  }
+  70% {
+    transform: translateX(0px) translateY(1px) rotate(-0.4deg) scale(1.06);
+  }
+}
+
+@keyframes ecCraneWorkTelescopic {
+  0%, 100% {
+    transform: translateY(1px) rotate(0.9deg) scale(1.06);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-1.4deg) scale(1.11);
+  }
+}
+
+@keyframes ecCraneWorkAllTerrain {
+  0%, 100% {
+    transform: translateX(2.5px) translateY(0px) rotate(0.6deg) scale(1.07);
+  }
+  45% {
+    transform: translateX(-3px) translateY(-2.5px) rotate(-1.2deg) scale(1.11);
+  }
+  80% {
+    transform: translateX(0px) translateY(0.8px) rotate(0.3deg) scale(1.06);
+  }
+}
+
+@keyframes ecHoistTravel {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-14px);
+    opacity: 1;
+  }
+}
+
+@keyframes ecRoundOpenRing {
+  0% {
+    transform: scale(0.35) rotate(-90deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  65% {
+    transform: scale(1.08) rotate(220deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.38) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ecTrackSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes ecStripIrisOpen {
+  0% {
+    clip-path: circle(14% at 50% 50%);
+    opacity: 0.55;
+  }
+  100% {
+    clip-path: circle(125% at 50% 50%);
+    opacity: 1;
+  }
+}
+
+.ec-strip-iris-open {
+  animation: ecStripIrisOpen 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-crane-work-crawler {
+  animation: ecCraneWorkCrawler 4.6s ease-in-out infinite;
+}
+
+.ec-crane-work-telescopic {
+  animation: ecCraneWorkTelescopic 5.2s ease-in-out infinite;
+}
+
+.ec-crane-work-allterrain {
+  animation: ecCraneWorkAllTerrain 4.9s ease-in-out infinite;
+}
+
+.ec-hoist-travel {
+  animation: ecHoistTravel 2.8s ease-in-out infinite;
+}
+
+.ec-round-open-ring {
+  animation: ecRoundOpenRing 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-track-sweep {
+  animation: ecTrackSweep 4.2s linear infinite;
+}
+
+.group:hover .ec-crane-work-crawler,
+.group:hover .ec-crane-work-telescopic,
+.group:hover .ec-crane-work-allterrain {
+  animation-play-state: paused;
+}
+
+
+

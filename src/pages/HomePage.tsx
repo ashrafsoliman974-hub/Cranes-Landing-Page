@@ -133,7 +133,11 @@ export const HomePage: React.FC = () => {
             />
           </AnimatePresence>
           <div
-            className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-[var(--black)]"
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, var(--scrim-top) 0%, var(--scrim-mid) 50%, var(--black) 100%)',
+            }}
             aria-hidden="true"
           />
         </div>

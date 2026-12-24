@@ -38,7 +38,8 @@ export const FramedImage: React.FC<FramedImageProps> = ({
 
   return (
     <div
-      className={`group relative overflow-hidden bg-[#121210] ${aspectClass} ${className}`}
+      data-photo-overlay
+      className={`group relative overflow-hidden bg-[var(--surface-cad)] ${aspectClass} ${className}`}
     >
       {src && !failed ? (
         <img
@@ -53,7 +54,13 @@ export const FramedImage: React.FC<FramedImageProps> = ({
           className="w-full h-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1f1f1a] to-[#0a0a08] p-6 text-center">
+        <div
+          className="w-full h-full flex items-center justify-center p-6 text-center"
+          style={{
+            background:
+              'linear-gradient(135deg, var(--surface-fallback-a), var(--surface-fallback-c))',
+          }}
+        >
           <span className="text-xs text-neutral-400">{alt || 'Egypt Cranes'}</span>
         </div>
       )}
@@ -67,7 +74,7 @@ export const FramedImage: React.FC<FramedImageProps> = ({
       {/* Top-Start L Bracket (inset ~15px start, ~30px top; arms ~200px x 70px) */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-[30px] start-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-t border-s border-[var(--frame)] transition-transform duration-500 ease-out ${
+        className={`pointer-events-none absolute top-[30px] start-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-t border-s border-white/60 transition-transform duration-500 ease-out ${
           isRtl
             ? 'group-hover:translate-x-[6px] group-hover:-translate-y-[6px]'
             : 'group-hover:-translate-x-[6px] group-hover:-translate-y-[6px]'
@@ -77,7 +84,7 @@ export const FramedImage: React.FC<FramedImageProps> = ({
       {/* Bottom-End Mirrored L Bracket (inset ~15px end, ~30px bottom) */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-[30px] end-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-b border-e border-[var(--frame)] transition-transform duration-500 ease-out ${
+        className={`pointer-events-none absolute bottom-[30px] end-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-b border-e border-white/60 transition-transform duration-500 ease-out ${
           isRtl
             ? 'group-hover:-translate-x-[6px] group-hover:translate-y-[6px]'
             : 'group-hover:translate-x-[6px] group-hover:translate-y-[6px]'
@@ -90,7 +97,7 @@ export const FramedImage: React.FC<FramedImageProps> = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         >
-          <span className="w-11 h-11 flex items-center justify-center border border-[var(--white)]/70 bg-black/60 text-[var(--white)]">
+          <span className="w-11 h-11 flex items-center justify-center border border-white/60 bg-black/60 text-white">
             <ZoomIcon size={18} />
           </span>
         </span>

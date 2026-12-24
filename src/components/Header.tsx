@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '../i18n';
 import { useSiteSettings } from '../lib/usePublicData';
 import { BrandLogo } from './BrandLogo';
+import { HeaderCraneStrip } from './HeaderCraneStrip';
 import { HamburgerIcon, PhoneIcon, WhatsAppIcon } from './Icons';
 import {
   InteractiveContactLink,
@@ -11,6 +12,7 @@ import {
   SocialMediaBar,
 } from './InteractiveIcons';
 import { useLanguageSwitch } from './LanguageRouter';
+import { ThemeToggle } from './ThemeToggle';
 
 interface HeaderProps {
   menuOpen: boolean;
@@ -56,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-gradient-to-b from-[var(--black)]/75 to-transparent'
       }`}
     >
-      <div className="w-full px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-3">
+      <div className="w-full px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-3 overflow-visible">
         {/* Start Edge (Right in AR, Left in EN/ZH): Sidebar Trigger + Brand Logo */}
         <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <button
@@ -66,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label={t('nav.openMenu')}
             aria-expanded={menuOpen}
             aria-controls="off-canvas-menu"
-            className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/15 bg-white/[0.04] backdrop-blur-md text-[var(--white)] hover:border-[var(--accent-gold)]/80 hover:bg-[var(--accent-gold)]/10 hover:text-[var(--accent-gold)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
+            className="w-11 h-11 rounded-xl flex items-center justify-center border border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-md text-[var(--white)] hover:border-[var(--accent-gold)]/80 hover:bg-[var(--accent-gold)]/10 hover:text-[var(--accent-gold)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
           >
             <HamburgerIcon size={22} />
           </button>
@@ -74,11 +76,14 @@ export const Header: React.FC<HeaderProps> = ({
           <Link
             to={localizedPath('/')}
             aria-label={t('brand.name')}
-            className="focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)] focus-visible:outline-offset-4 shrink-0"
+            className="focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)] focus-visible:outline-offset-4 shrink-0 overflow-visible"
           >
-            <BrandLogo className="h-12 sm:h-14 lg:h-16" />
+            <BrandLogo animateOnSelect className="h-12 sm:h-14 lg:h-16" />
           </Link>
         </div>
+
+        {/* Center Strip (between Brand Logo and LinkedIn / Contact icons) */}
+        <HeaderCraneStrip className="hidden md:flex flex-1 min-w-[240px] max-w-[490px] mx-1 lg:mx-3" />
 
         {/* End Edge (Left in AR, Right in EN/ZH): Direct Contact, Social Media, Language, Book CTA */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 shrink-0">
@@ -121,12 +126,15 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Animated Modern Social Media Cluster */}
           <SocialMediaBar size="sm" className="hidden sm:flex" />
 
+          {/* Theme Toggle (White / Black Mode) */}
+          <ThemeToggle />
+
           {/* Compact Header Language Switcher (AR | EN | 中文) */}
           <div
             role="group"
             aria-label={t('nav.languageLabel')}
             dir="ltr"
-            className="flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md text-[11px] shrink-0"
+            className="flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-md text-[11px] shrink-0"
           >
             {SUPPORTED_LANGUAGES.map((code, idx) => (
               <React.Fragment key={code}>

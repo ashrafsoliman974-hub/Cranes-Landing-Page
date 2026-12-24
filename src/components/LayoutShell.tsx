@@ -103,10 +103,20 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
             className="w-full h-full object-cover object-center"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#141410] via-[#0c0c0a] to-[#000000]" />
+          <div
+            className="w-full h-full"
+            style={{
+              background:
+                'linear-gradient(135deg, var(--surface-fallback-a), var(--surface-fallback-b), var(--surface-fallback-c))',
+            }}
+          />
         )}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/85"
+          className="absolute inset-0 transition-colors duration-300"
+          style={{
+            background:
+              'linear-gradient(180deg, var(--scrim-top) 0%, var(--scrim-mid) 50%, var(--scrim-bottom) 100%)',
+          }}
           aria-hidden="true"
         />
       </div>

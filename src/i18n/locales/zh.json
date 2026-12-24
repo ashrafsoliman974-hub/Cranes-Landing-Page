@@ -39,7 +39,14 @@
     "backToMenu": "返回",
     "sitemap": "网站地图",
     "submenu": "子菜单",
-    "languageLabel": "切换语言"
+    "languageLabel": "切换语言",
+    "backToPrevious": "返回",
+    "closePage": "关闭页面",
+    "themeLabel": "主题模式",
+    "themeLight": "白色",
+    "themeDark": "黑色",
+    "switchToLight": "切换为白色模式",
+    "switchToDark": "切换为黑色模式"
   },
   "seo": {
     "ogLocale": "zh_CN",
@@ -116,6 +123,7 @@
     "title": "设备车队",
     "unitsLabel": "台",
     "bookModel": "预订",
+    "openCalculator": "起重量计算器",
     "categoryEmptyNote": "该类别的详细设备型号参数待补充。",
     "availability": {
       "available": "可租用",
@@ -123,9 +131,143 @@
       "maintenance": "维护保养中"
     }
   },
+  "calculator": {
+    "title": "起重机起重量计算器",
+    "subtitle": "输入目标吊物重量、作业半径与所需吊钩高度，从车队中推荐最合适的起重机型号。",
+    "presetsLabel": "工况预设：",
+    "reset": "重置参数",
+    "presets": {
+      "steel-truss": "钢桁架",
+      "bridge-girder": "桥梁箱梁",
+      "wind-nacelle": "风机机舱",
+      "refinery-vessel": "石化塔器"
+    },
+    "inputs": {
+      "loadWeight": "吊物净重（吨）",
+      "radius": "作业半径（米）",
+      "boomHeight": "所需吊钩/臂长高度（米）",
+      "allowance": "索具与安全裕量"
+    },
+    "allowanceOptions": {
+      "net": "0% 净重",
+      "standard": "+10% 标准",
+      "heavy": "+20% 重载/风载"
+    },
+    "diagram": {
+      "radiusShort": "R",
+      "heightShort": "H",
+      "boomShort": "L",
+      "loadShort": "载荷",
+      "limitArc": "估算臂长包络线"
+    },
+    "metrics": {
+      "grossLoad": "计算总载荷",
+      "minBoom": "最小所需臂长",
+      "boomAngle": "仰角",
+      "estCapacityAtPoint": "该工况估算额定起重量",
+      "utilization": "载荷利用率",
+      "headroom": "余量"
+    },
+    "status": {
+      "optimal": "最佳匹配",
+      "high-utilization": "高负荷运行",
+      "comfortable": "余量充裕",
+      "exceeds": "超出估算范围"
+    },
+    "issues": {
+      "capacity": "超额定起重量",
+      "radius": "超作业半径",
+      "boom-length": "超臂高范围",
+      "angle": "仰角超出范围"
+    },
+    "recommendedLabel": "推荐车队型号",
+    "maxRated": "最大 {{cap}}",
+    "maxBoomSpec": "最大臂长 {{len}}m",
+    "maxRadiusSpec": "最大半径 {{rad}}m",
+    "noSingleMatchTitle": "超出单机估算包络范围",
+    "noSingleMatchBody": "该吊装需求超出标准单机估算能力。以下展示车队中最接近的型号——建议申请双机抬吊或副臂配置专项吊装方案。",
+    "alternativesTitle": "其他可选型号",
+    "requestRecommended": "就该工况申请报价",
+    "requestCustomPlan": "申请专项吊装方案",
+    "disclaimer": "本工具仅基于同级别参考包络曲线提供初步选型估算。最终起重机选型、索具配置、地基承载力及风速限制须以原厂认证载荷表及现场吊装方案为准。",
+    "schematic": {
+      "heading": "吊装示意图",
+      "elevationTab": "立面示意图",
+      "loadChartTab": "载荷曲线",
+      "compareHint": "点击预览示意图",
+      "previewingLabel": "正在预览备选型号",
+      "backToRecommended": "返回推荐型号",
+      "radiusAxisLabel": "作业半径 (m)",
+      "capacityAxisLabel": "额定起重量 (t)",
+      "legendBoom": "格构臂",
+      "legendCurve": "折减后曲线",
+      "legendBaseChart": "基准臂长曲线",
+      "legendTarget": "目标吊装点"
+    },
+    "saved": {
+      "title": "已保存配置",
+      "count": "本地已保存 {{count}} 项",
+      "saveTrigger": "保存配置",
+      "nameLabel": "配置名称",
+      "namePlaceholder": "为当前吊装工况命名",
+      "saveBtn": "保存",
+      "cancelBtn": "取消",
+      "savedSuccess": "已保存到当前浏览器",
+      "filterAll": "全部",
+      "filterFavorites": "收藏",
+      "favoriteCranesLabel": "收藏的起重机型号",
+      "favoriteCrane": "将 {{model}} 加入收藏",
+      "unfavoriteCrane": "将 {{model}} 移出收藏",
+      "addFavorite": "设为收藏",
+      "removeFavorite": "取消收藏",
+      "delete": "删除已保存配置",
+      "loadBtn": "加载配置",
+      "loadedLabel": "当前已加载",
+      "empty": "暂无保存的配置。点击“保存配置”，即可将当前的载荷、半径、臂高及匹配型号保存在本地浏览器中。",
+      "emptyFavorites": "暂无收藏的配置。点击星标即可将常用工况置顶至此。"
+    },
+    "ground": {
+      "title": "接地比压与垫板/路基箱选型",
+      "subtitleCrawler": "根据地基允许承载力，估算履带式起重机单侧履带最大接地比压及推荐的钢制/木质路基箱尺寸。",
+      "subtitleOutrigger": "根据地基允许承载力，估算单支腿最大反力及推荐的方形支腿垫板尺寸。",
+      "soils": {
+        "soft-clay": "软黏土",
+        "medium-soil": "中密土层",
+        "dense-gravel": "密实砂砾",
+        "reinforced-concrete": "混凝土"
+      },
+      "allowableLabel": "地基允许承载力",
+      "factorLabel": "安全系数",
+      "factoredSuffix": "计入系数",
+      "perTrack": "单侧履带",
+      "perPad": "单个垫板",
+      "baseVsAllowable": "直接接地比压与地基允许值对比",
+      "statusBareOk": "处于地基限值内",
+      "statusNeedsMats": "需铺设垫板/路基箱",
+      "metrics": {
+        "peakTrackLoad": "单侧履带最大载荷",
+        "peakCornerLoad": "单支腿最大载荷",
+        "barePressure": "直接接地比压",
+        "minPadArea": "最小所需面积",
+        "recommendedMat": "推荐路基箱",
+        "recommendedPad": "推荐垫板"
+      },
+      "standardMatsTitle": "常用路基箱尺寸校核",
+      "standardPadsTitle": "常用支腿垫板尺寸校核",
+      "equivCornerLabel": "四角等效反力",
+      "passLabel": "满足",
+      "failLabel": "需增大尺寸",
+      "footprintTitle": "支撑受力平面示意图",
+      "totalMassShort": "总重",
+      "matLabel": "路基箱",
+      "recommendedPressureLabel": "采用推荐尺寸后",
+      "disclaimer": "本模块基于参考整机工作重量进行初步估算。实际地基承载力验算须以原厂支腿/履带反力计算软件、地下管线勘查及岩土工程报告为准。"
+    }
+  },
   "services": {
     "title": "服务项目",
-    "requestService": "申请报价"
+    "requestService": "申请报价",
+    "openCalculator": "打开起重量计算器"
   },
   "projects": {
     "title": "工程项目",
@@ -272,6 +414,7 @@
       "media": "图库与媒体库",
       "articles": "文章博客",
       "content": "页面模块与 SEO",
+      "sanitySync": "Sanity 同步监控",
       "audit": "变更日志与管理员"
     },
     "auth": {
@@ -472,6 +615,74 @@
       "what": "内容",
       "emptyLogs": "暂无操作记录。",
       "addAdmin": "添加管理员"
+    },
+    "sanitySync": {
+      "title": "Sanity 同步监控",
+      "subtitle": "跟踪来自 Sanity Studio 的 Webhook 事件，并将项目或设备车队条目同步到 Firestore。",
+      "lastUpdated": "更新于",
+      "liveOn": "自动轮询 (5s)",
+      "liveOff": "已暂停轮询",
+      "refresh": "刷新",
+      "stats": {
+        "total": "总事件数",
+        "pending": "待同步",
+        "synced": "已同步",
+        "failed": "失败"
+      },
+      "configTitle": "Webhook 端点配置",
+      "secretConfigured": "SANITY_WEBHOOK_SECRET 已配置",
+      "secretMissing": "未设置 SANITY_WEBHOOK_SECRET",
+      "endpointLabel": "Webhook URL (POST)",
+      "filterLabel": "Sanity GROQ 过滤条件",
+      "copy": "复制",
+      "copyFailed": "无法复制到剪贴板。",
+      "projectId": "项目 ID",
+      "dataset": "数据集",
+      "signatureHeader": "签名请求头",
+      "queueNote": "传入的 Webhook 会通过 HMAC-SHA256 验证，并缓存在服务器临时队列中（最多 200 条），待您使用管理员会话审批并同步至 Firestore。",
+      "filters": {
+        "all": "全部",
+        "pending": "待同步",
+        "synced": "已同步",
+        "failed": "失败",
+        "dismissed": "已忽略"
+      },
+      "entities": {
+        "all": "全部类型",
+        "project": "项目",
+        "fleet": "设备车队"
+      },
+      "simulateProject": "测试项目",
+      "simulateFleet": "测试设备",
+      "syncAll": "同步全部待处理",
+      "clearResolved": "清理已同步",
+      "emptyTitle": "暂无同步事件",
+      "emptyHint": "请在 Sanity Studio 中配置 Webhook 指向上述地址，或点击测试按钮验证同步流程。",
+      "columns": {
+        "time": "接收时间",
+        "entity": "类型 / 操作",
+        "document": "文档",
+        "source": "验证状态",
+        "status": "状态",
+        "actions": "操作"
+      },
+      "status": {
+        "pending": "待同步",
+        "synced": "已同步",
+        "failed": "失败",
+        "dismissed": "已忽略"
+      },
+      "sourceWebhook": "已验证 Webhook",
+      "sourceTest": "管理员测试",
+      "approveSync": "审批并同步",
+      "retry": "重试",
+      "inspect": "查看数据",
+      "remove": "删除事件",
+      "inspectorTitle": "标准化同步数据",
+      "syncSuccess": "已将 {{id}} 同步至 Firestore。",
+      "bulkSyncDone": "同步完成：成功 {{synced}} 条，失败 {{failed}} 条。",
+      "testQueued": "已将测试事件加入同步队列。",
+      "clearedResolved": "已清理已同步和已忽略的事件。"
     }
   }
 }

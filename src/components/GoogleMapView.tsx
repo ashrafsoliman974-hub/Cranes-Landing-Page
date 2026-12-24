@@ -79,7 +79,7 @@ export const GoogleMapView: React.FC<GoogleMapViewProps> = ({
   if (!apiKey) {
     return (
       <div
-        className={`w-full ${heightClass} bg-[#11110e] border border-[var(--line)] p-6 flex flex-col justify-between`}
+        className={`w-full ${heightClass} bg-[var(--surface-cad)] border border-[var(--line)] p-6 flex flex-col justify-between`}
       >
         <div className="text-xs text-neutral-400">{t('map.apiKeyNotice')}</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto py-4">

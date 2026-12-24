@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowIcon } from '../components/Icons';
 import { useLanguageSwitch } from '../components/LanguageRouter';
 import { LayoutShell } from '../components/LayoutShell';
+import { LiftCalculator } from '../components/LiftCalculator';
 import { SeoHead } from '../components/SeoHead';
 import { CardCarousel } from '../components/template/CardCarousel';
 import { DarkPanel } from '../components/template/DarkPanel';
@@ -43,6 +44,14 @@ export const FleetPage: React.FC = () => {
   );
 
   useEffect(() => {
+    if (location.hash === '#calculator') {
+      requestAnimationFrame(() => {
+        document
+          .getElementById('calculator')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
     setActiveCategory(resolveCategory(location.hash));
   }, [location.hash]);
 
@@ -111,13 +120,27 @@ export const FleetPage: React.FC = () => {
                 </div>
               </div>
 
-              <Link
-                to={localizedPath(`/contact?crane=${currentMeta.id}#book`)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--white)] text-xs text-[var(--white)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors"
-              >
-                <span>{t('fleet.bookModel')}</span>
-                <ArrowIcon direction="end" isRtl={isRtl} size={14} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate(`${location.pathname}#calculator`, { replace: true });
+                    document
+                      .getElementById('calculator')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--line)]/70 text-xs text-neutral-200 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>{t('fleet.openCalculator')}</span>
+                </button>
+                <Link
+                  to={localizedPath(`/contact?crane=${currentMeta.id}#book`)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--white)] text-xs text-[var(--white)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap"
+                >
+                  <span>{t('fleet.bookModel')}</span>
+                  <ArrowIcon direction="end" isRtl={isRtl} size={14} />
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -215,6 +238,9 @@ export const FleetPage: React.FC = () => {
                 </motion.div>
               </AnimatePresence>
             </div>
+          </div>
+          <div className="mt-12 border-t border-[var(--line)]/40">
+            <LiftCalculator fleetItems={items} />
           </div>
         </DarkPanel>
       </div>

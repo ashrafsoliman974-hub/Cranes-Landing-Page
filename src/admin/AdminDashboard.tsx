@@ -13,6 +13,7 @@ import {
   Menu,
   Sliders,
   Truck,
+  Webhook,
   X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -46,6 +47,7 @@ import { FleetModule } from './modules/FleetModule';
 import { MediaAndGalleryModule } from './modules/MediaAndGalleryModule';
 import { OverviewAndQueueModule } from './modules/OverviewAndQueueModule';
 import { ProjectsModule } from './modules/ProjectsModule';
+import { SanitySyncModule } from './modules/SanitySyncModule';
 
 type AdminTab =
   | 'overview'
@@ -55,6 +57,7 @@ type AdminTab =
   | 'media'
   | 'articles'
   | 'content'
+  | 'sanitySync'
   | 'audit';
 
 export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) => {
@@ -82,6 +85,7 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
   const [mediaAssets, setMediaAssets] = useState<MediaAssetItem[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
   const [adminUsers, setAdminUsers] = useState<AdminUserRecord[]>([]);
+  const [sanityPendingCount, setSanityPendingCount] = useState<number>(0);
 
   const loadAll = useCallback(async () => {
     setLoadError(null);
@@ -186,6 +190,12 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
       id: 'content',
       label: t('admin.nav.content'),
       icon: <Sliders size={15} />,
+    },
+    {
+      id: 'sanitySync',
+      label: t('admin.nav.sanitySync'),
+      icon: <Webhook size={15} />,
+      badge: sanityPendingCount || undefined,
     },
     {
       id: 'audit',
@@ -407,6 +417,13 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
                   mediaAssets={mediaAssets}
                   onMediaAssetAdded={handleMediaAdded}
                   onRefresh={loadAll}
+                />
+              )}
+
+              {activeTab === 'sanitySync' && (
+                <SanitySyncModule
+                  onRefreshAll={loadAll}
+                  onPendingCountChange={setSanityPendingCount}
                 />
               )}
 

@@ -30,45 +30,45 @@ const ACCENT_CLASSES: Record<
   }
 > = {
   gold: {
-    base: 'border-white/15 bg-white/[0.04] text-[var(--white)]/90',
+    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/90',
     hover:
-      'hover:border-[var(--accent-gold)]/80 hover:bg-[var(--accent-gold)]/15 hover:text-[var(--accent-gold)] hover:shadow-[0_6px_20px_-4px_rgba(220,172,63,0.35)]',
+      'hover:border-[var(--accent-gold)]/80 hover:bg-[var(--accent-gold)]/15 hover:text-[var(--accent-gold)] hover:shadow-[0_6px_20px_-4px_rgba(220,172,63,0.3)]',
     ring: 'border-[var(--accent-gold)]',
     icon: 'text-[var(--accent-gold)]',
   },
   whatsapp: {
-    base: 'border-[#25D366]/45 bg-[#25D366]/10 text-[#25D366]',
+    base: 'border-[#25D366]/45 bg-[#25D366]/10 text-[#1DA851]',
     hover:
-      'hover:border-[#25D366] hover:bg-[#25D366]/20 hover:shadow-[0_6px_22px_-4px_rgba(37,211,102,0.45)]',
+      'hover:border-[#25D366] hover:bg-[#25D366]/20 hover:shadow-[0_6px_22px_-4px_rgba(37,211,102,0.4)]',
     ring: 'border-[#25D366]',
-    icon: 'text-[#25D366]',
+    icon: 'text-[#1DA851]',
   },
   linkedin: {
-    base: 'border-white/15 bg-white/[0.04] text-[var(--white)]/85',
+    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
     hover:
-      'hover:border-[#0A66C2]/80 hover:bg-[#0A66C2]/15 hover:text-[#60A5FA] hover:shadow-[0_6px_20px_-4px_rgba(10,102,194,0.45)]',
-    ring: 'border-[#60A5FA]',
+      'hover:border-[#0A66C2]/80 hover:bg-[#0A66C2]/15 hover:text-[#0A66C2] hover:shadow-[0_6px_20px_-4px_rgba(10,102,194,0.35)]',
+    ring: 'border-[#0A66C2]',
     icon: 'text-current',
   },
   youtube: {
-    base: 'border-white/15 bg-white/[0.04] text-[var(--white)]/85',
+    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
     hover:
-      'hover:border-[#FF0033]/80 hover:bg-[#FF0033]/15 hover:text-[#FF4D6D] hover:shadow-[0_6px_20px_-4px_rgba(255,0,51,0.4)]',
-    ring: 'border-[#FF4D6D]',
+      'hover:border-[#FF0033]/80 hover:bg-[#FF0033]/15 hover:text-[#E11D48] hover:shadow-[0_6px_20px_-4px_rgba(255,0,51,0.3)]',
+    ring: 'border-[#E11D48]',
     icon: 'text-current',
   },
   facebook: {
-    base: 'border-white/15 bg-white/[0.04] text-[var(--white)]/85',
+    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
     hover:
-      'hover:border-[#1877F2]/80 hover:bg-[#1877F2]/15 hover:text-[#60A5FA] hover:shadow-[0_6px_20px_-4px_rgba(24,119,242,0.45)]',
-    ring: 'border-[#60A5FA]',
+      'hover:border-[#1877F2]/80 hover:bg-[#1877F2]/15 hover:text-[#1877F2] hover:shadow-[0_6px_20px_-4px_rgba(24,119,242,0.35)]',
+    ring: 'border-[#1877F2]',
     icon: 'text-current',
   },
   instagram: {
-    base: 'border-white/15 bg-white/[0.04] text-[var(--white)]/85',
+    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
     hover:
-      'hover:border-[#E1306C]/80 hover:bg-gradient-to-tr hover:from-[#F58529]/20 hover:via-[#DD2A7B]/20 hover:to-[#8134AF]/20 hover:text-[#F472B6] hover:shadow-[0_6px_20px_-4px_rgba(225,48,108,0.4)]',
-    ring: 'border-[#F472B6]',
+      'hover:border-[#E1306C]/80 hover:bg-gradient-to-tr hover:from-[#F58529]/15 hover:via-[#DD2A7B]/15 hover:to-[#8134AF]/15 hover:text-[#DB2777] hover:shadow-[0_6px_20px_-4px_rgba(225,48,108,0.3)]',
+    ring: 'border-[#DB2777]',
     icon: 'text-current',
   },
 };

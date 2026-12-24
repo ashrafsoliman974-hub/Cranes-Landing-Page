@@ -10,6 +10,7 @@ import {
 } from './components/LanguageRouter';
 import './i18n';
 import { testConnection } from './lib/firebase';
+import { ThemeProvider } from './lib/theme';
 import { AboutPage } from './pages/AboutPage';
 import { BlogArticlePage } from './pages/BlogArticlePage';
 import { BlogPage } from './pages/BlogPage';
@@ -38,6 +39,7 @@ export default function App() {
   }, []);
 
   return (
+    <ThemeProvider>
     <ErrorBoundary>
       {mapsQuotaExceeded && (
         <div
@@ -95,5 +97,6 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </ErrorBoundary>
+    </ThemeProvider>
   );
 }

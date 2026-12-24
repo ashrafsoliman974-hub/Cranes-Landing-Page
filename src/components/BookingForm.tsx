@@ -23,6 +23,9 @@ export const BookingForm: React.FC<BookingFormProps> = ({
   const isRtl = currentLang === 'ar';
 
   const initialCrane = searchParams.get('crane') || defaultCraneId;
+  const initialWeight = searchParams.get('weight') || '';
+  const initialHeight = searchParams.get('height') || '';
+  const initialRadius = searchParams.get('radius') || '';
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -32,9 +35,11 @@ export const BookingForm: React.FC<BookingFormProps> = ({
   const [projectLocation, setProjectLocation] = useState('');
   const [startDate, setStartDate] = useState('');
   const [rentalDuration, setRentalDuration] = useState('');
-  const [maxLiftWeight, setMaxLiftWeight] = useState('');
-  const [maxLiftHeight, setMaxLiftHeight] = useState('');
-  const [additionalDetails, setAdditionalDetails] = useState('');
+  const [maxLiftWeight, setMaxLiftWeight] = useState(initialWeight);
+  const [maxLiftHeight, setMaxLiftHeight] = useState(initialHeight);
+  const [additionalDetails, setAdditionalDetails] = useState(
+    initialRadius ? `Working radius: ${initialRadius} m` : ''
+  );
   const [honeypot, setHoneypot] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
@@ -45,7 +50,17 @@ export const BookingForm: React.FC<BookingFormProps> = ({
 
   useEffect(() => {
     const paramCrane = searchParams.get('crane');
+    const paramWeight = searchParams.get('weight');
+    const paramHeight = searchParams.get('height');
+    const paramRadius = searchParams.get('radius');
     if (paramCrane) setCraneId(paramCrane);
+    if (paramWeight) setMaxLiftWeight(paramWeight);
+    if (paramHeight) setMaxLiftHeight(paramHeight);
+    if (paramRadius) {
+      setAdditionalDetails((prev) =>
+        prev.trim() ? prev : `Working radius: ${paramRadius} m`
+      );
+    }
   }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {

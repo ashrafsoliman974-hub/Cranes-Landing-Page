@@ -7,6 +7,20 @@ import nodemailer from 'nodemailer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
+import {
+  addSyncEvent,
+  clearResolvedSyncEvents,
+  createSampleTestEvent,
+  deleteSyncEvent,
+  getSyncStats,
+  listSyncEvents,
+  mapSanityPayloadToSyncEvent,
+  updateSyncEventStatus,
+  verifySanitySignature,
+  type SanitySyncEntity,
+  type SanitySyncOperation,
+  type SanitySyncStatus,
+} from './src/server/sanityWebhook.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -161,6 +175,21 @@ const rateBuckets = new Map<string, number[]>();
 const TRANSLATE_WINDOW_MS = 5 * 60 * 1000;
 const TRANSLATE_MAX_REQUESTS = 40;
 const translateBuckets = new Map<string, number[]>();
+
+const SANITY_WEBHOOK_WINDOW_MS = 60 * 1000;
+const SANITY_WEBHOOK_MAX_REQUESTS = 60;
+const sanityWebhookBuckets = new Map<string, number[]>();
+
+const SANITY_ADMIN_WINDOW_MS = 60 * 1000;
+const SANITY_ADMIN_MAX_REQUESTS = 120;
+const sanityAdminBuckets = new Map<string, number[]>();
+
+const SANITY_PROJECT_ID =
+  process.env.SANITY_PROJECT_ID?.trim() || '3l3n1035';
+const SANITY_DATASET =
+  process.env.SANITY_DATASET?.trim() || 'production';
+
+type RawBodyRequest = Request & { rawBody?: Buffer };
 
 function isRateLimited(
   ip: string,
@@ -396,7 +425,16 @@ async function startServer(): Promise<void> {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
   });
-  app.use(express.json({ limit: '128kb' }));
+  app.use(
+    express.json({
+      limit: '128kb',
+      verify: (req, _res, buf) => {
+        if (req.url && req.url.startsWith('/api/webhooks/sanity')) {
+          (req as RawBodyRequest).rawBody = Buffer.from(buf);
+        }
+      },
+    })
+  );
 
   app.get('/robots.txt', (req: Request, res: Response) => {
     const baseUrl =
@@ -689,6 +727,215 @@ async function startServer(): Promise<void> {
       });
     }
   });
+
+  async function requireAdmin(
+    req: Request,
+    res: Response
+  ): Promise<{ verified: VerifiedFirebaseToken } | null> {
+    const authHeader = req.headers.authorization ?? '';
+    const token = authHeader.startsWith('Bearer ')
+      ? authHeader.slice(7).trim()
+      : '';
+    if (!token) {
+      res.status(401).json({ ok: false, error: 'missing_auth_token' });
+      return null;
+    }
+
+    let verified: VerifiedFirebaseToken | null = null;
+    try {
+      verified = await verifyFirebaseIdToken(token);
+    } catch {
+      res.status(503).json({ ok: false, error: 'auth_verification_unavailable' });
+      return null;
+    }
+    if (!verified) {
+      res.status(401).json({ ok: false, error: 'invalid_auth_token' });
+      return null;
+    }
+
+    const isAdmin = await isCallerAllowlistedAdmin(token, verified);
+    if (!isAdmin) {
+      res.status(403).json({ ok: false, error: 'forbidden' });
+      return null;
+    }
+
+    const rateKey = `${verified.uid}:${req.ip || 'unknown'}`;
+    if (
+      isRateLimited(
+        rateKey,
+        sanityAdminBuckets,
+        SANITY_ADMIN_WINDOW_MS,
+        SANITY_ADMIN_MAX_REQUESTS
+      )
+    ) {
+      res.status(429).json({ ok: false, error: 'rate_limited' });
+      return null;
+    }
+
+    return { verified };
+  }
+
+  app.post('/api/webhooks/sanity', (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (
+      isRateLimited(
+        clientIp,
+        sanityWebhookBuckets,
+        SANITY_WEBHOOK_WINDOW_MS,
+        SANITY_WEBHOOK_MAX_REQUESTS
+      )
+    ) {
+      res.status(429).json({ ok: false, error: 'rate_limited' });
+      return;
+    }
+
+    const webhookSecret = process.env.SANITY_WEBHOOK_SECRET?.trim() ?? '';
+    if (!webhookSecret) {
+      res
+        .status(503)
+        .json({ ok: false, error: 'sanity_webhook_secret_not_configured' });
+      return;
+    }
+
+    const rawBody = (req as RawBodyRequest).rawBody;
+    if (!rawBody || rawBody.length === 0) {
+      res.status(400).json({ ok: false, error: 'missing_raw_body' });
+      return;
+    }
+
+    const sigHeader = req.header('sanity-webhook-signature');
+    const verification = verifySanitySignature(rawBody, sigHeader, webhookSecret);
+    if (!verification.valid) {
+      res.status(401).json({
+        ok: false,
+        error: verification.reason || 'invalid_signature',
+      });
+      return;
+    }
+
+    const mapped = mapSanityPayloadToSyncEvent({
+      body: req.body,
+      operationHeader: req.header('sanity-operation'),
+      signatureVerified: true,
+      source: 'webhook',
+    });
+    if (!mapped.ok) {
+      res.status(400).json({ ok: false, error: mapped.error });
+      return;
+    }
+
+    const saved = addSyncEvent(mapped.event);
+    res.status(202).json({
+      ok: true,
+      eventId: saved.id,
+      entity: saved.entity,
+      operation: saved.operation,
+      targetDocId: saved.targetDocId,
+      status: saved.status,
+    });
+  });
+
+  app.get('/api/admin/sanity-sync/events', async (req: Request, res: Response) => {
+    const authCtx = await requireAdmin(req, res);
+    if (!authCtx) return;
+
+    const configured = Boolean(process.env.SANITY_WEBHOOK_SECRET?.trim());
+    res.json({
+      ok: true,
+      configured,
+      projectId: SANITY_PROJECT_ID,
+      dataset: SANITY_DATASET,
+      webhookPath: '/api/webhooks/sanity',
+      events: listSyncEvents(),
+      stats: getSyncStats(),
+    });
+  });
+
+  app.post(
+    '/api/admin/sanity-sync/events/:id/status',
+    async (req: Request, res: Response) => {
+      const authCtx = await requireAdmin(req, res);
+      if (!authCtx) return;
+
+      const id = safeStr(req.params.id, 80);
+      if (!/^syn_[a-zA-Z0-9_]+$/.test(id)) {
+        res.status(400).json({ ok: false, error: 'invalid_event_id' });
+        return;
+      }
+
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const rawStatus = safeStr(body.status, 20);
+      if (
+        rawStatus !== 'pending' &&
+        rawStatus !== 'synced' &&
+        rawStatus !== 'failed' &&
+        rawStatus !== 'dismissed'
+      ) {
+        res.status(400).json({ ok: false, error: 'invalid_status' });
+        return;
+      }
+
+      const updated = updateSyncEventStatus(id, {
+        status: rawStatus as SanitySyncStatus,
+        error: safeStr(body.error, 400),
+        syncedByEmail: authCtx.verified.email ?? '',
+      });
+      if (!updated) {
+        res.status(404).json({ ok: false, error: 'event_not_found' });
+        return;
+      }
+
+      res.json({ ok: true, event: updated, stats: getSyncStats() });
+    }
+  );
+
+  app.post('/api/admin/sanity-sync/test', async (req: Request, res: Response) => {
+    const authCtx = await requireAdmin(req, res);
+    if (!authCtx) return;
+
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const entity: SanitySyncEntity =
+      body.entity === 'fleet' ? 'fleet' : 'project';
+    const rawOp = safeStr(body.operation, 20).toLowerCase();
+    const operation: SanitySyncOperation =
+      rawOp === 'update' || rawOp === 'delete' ? rawOp : 'create';
+
+    const event = createSampleTestEvent(entity, operation);
+    res.status(201).json({ ok: true, event, stats: getSyncStats() });
+  });
+
+  app.post(
+    '/api/admin/sanity-sync/clear-resolved',
+    async (req: Request, res: Response) => {
+      const authCtx = await requireAdmin(req, res);
+      if (!authCtx) return;
+
+      const removed = clearResolvedSyncEvents();
+      res.json({ ok: true, removed, stats: getSyncStats() });
+    }
+  );
+
+  app.delete(
+    '/api/admin/sanity-sync/events/:id',
+    async (req: Request, res: Response) => {
+      const authCtx = await requireAdmin(req, res);
+      if (!authCtx) return;
+
+      const id = safeStr(req.params.id, 80);
+      if (!/^syn_[a-zA-Z0-9_]+$/.test(id)) {
+        res.status(400).json({ ok: false, error: 'invalid_event_id' });
+        return;
+      }
+
+      const deleted = deleteSyncEvent(id);
+      if (!deleted) {
+        res.status(404).json({ ok: false, error: 'event_not_found' });
+        return;
+      }
+
+      res.json({ ok: true, stats: getSyncStats() });
+    }
+  );
 
   if (!IS_PROD) {
     const vite = await createViteServer({
