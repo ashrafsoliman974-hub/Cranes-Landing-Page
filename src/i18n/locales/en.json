@@ -682,7 +682,16 @@
       "syncSuccess": "Synced {{id}} to Firestore.",
       "bulkSyncDone": "Sync complete: {{synced}} synced, {{failed}} failed.",
       "testQueued": "Sample event added to the sync queue.",
-      "clearedResolved": "Cleared synced and dismissed events."
+      "clearedResolved": "Cleared synced and dismissed events.",
+      "widget": {
+        "title": "Sanity Sync Status",
+        "live": "Live (8s)",
+        "paused": "Paused",
+        "openMonitor": "Open Monitor",
+        "empty": "No webhook events received yet. Open the monitor to configure or send a test event.",
+        "quickSync": "Sync",
+        "showingRecent": "Showing latest 4 sync events"
+      }
     }
   }
 }

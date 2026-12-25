@@ -359,6 +359,7 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
                   mediaAssets={mediaAssets}
                   onRefreshAll={loadAll}
                   onNavigateTab={(tabName) => setActiveTab(tabName as AdminTab)}
+                  onSanityPendingChange={setSanityPendingCount}
                 />
               )}
 

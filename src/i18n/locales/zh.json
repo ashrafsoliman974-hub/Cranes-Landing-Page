@@ -682,7 +682,16 @@
       "syncSuccess": "已将 {{id}} 同步至 Firestore。",
       "bulkSyncDone": "同步完成：成功 {{synced}} 条，失败 {{failed}} 条。",
       "testQueued": "已将测试事件加入同步队列。",
-      "clearedResolved": "已清理已同步和已忽略的事件。"
+      "clearedResolved": "已清理已同步和已忽略的事件。",
+      "widget": {
+        "title": "Sanity 同步状态",
+        "live": "实时 (8s)",
+        "paused": "已暂停",
+        "openMonitor": "打开监控",
+        "empty": "暂未收到 Webhook 事件。点击打开监控进行配置或发送测试事件。",
+        "quickSync": "同步",
+        "showingRecent": "显示最近 4 条同步事件"
+      }
     }
   }
 }

@@ -308,6 +308,10 @@
   animation: ecHoistTravel 2.8s ease-in-out infinite;
 }
 
+.ec-hoist-travel-fast {
+  animation: ecHoistTravel 1.15s ease-in-out infinite;
+}
+
 .ec-round-open-ring {
   animation: ecRoundOpenRing 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

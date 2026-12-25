@@ -41,6 +41,7 @@ import {
   saveService,
   saveTestimonial,
 } from '../adminService';
+import { SanitySyncWidget } from './SanitySyncWidget';
 
 export interface OverviewAndQueueProps {
   settings: PublicSiteSettings;
@@ -57,6 +58,7 @@ export interface OverviewAndQueueProps {
   mediaAssets: MediaAssetItem[];
   onRefreshAll: () => Promise<void>;
   onNavigateTab: (tab: string) => void;
+  onSanityPendingChange?: (count: number) => void;
 }
 
 interface DraftQueueEntry {
@@ -92,6 +94,7 @@ export const OverviewAndQueueModule: React.FC<OverviewAndQueueProps> = ({
   mediaAssets,
   onRefreshAll,
   onNavigateTab,
+  onSanityPendingChange,
 }) => {
   const { t } = useTranslation();
   const [seeding, setSeeding] = useState(false);
@@ -479,6 +482,13 @@ export const OverviewAndQueueModule: React.FC<OverviewAndQueueProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Real-Time Sanity Sync Status Widget */}
+      <SanitySyncWidget
+        onOpenMonitor={() => onNavigateTab('sanitySync')}
+        onRefreshAll={onRefreshAll}
+        onPendingCountChange={onSanityPendingChange}
+      />
 
       {/* Sync / Seed Toolbar */}
       <div className="border border-[var(--line)]/50 bg-[var(--panel-dark)] p-5 flex flex-wrap items-center justify-between gap-4">

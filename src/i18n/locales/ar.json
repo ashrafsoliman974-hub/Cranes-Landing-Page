@@ -682,7 +682,16 @@
       "syncSuccess": "تمت مزامنة {{id}} مع Firestore.",
       "bulkSyncDone": "اكتملت المزامنة: {{synced}} ناجحة، {{failed}} فاشلة.",
       "testQueued": "تمت إضافة حدث تجريبي إلى قائمة الانتظار.",
-      "clearedResolved": "تم مسح الأحداث المكتملة والمتجاهلة."
+      "clearedResolved": "تم مسح الأحداث المكتملة والمتجاهلة.",
+      "widget": {
+        "title": "حالة مزامنة Sanity",
+        "live": "مباشر (8ث)",
+        "paused": "متوقف",
+        "openMonitor": "فتح المراقب",
+        "empty": "لا توجد أحداث Webhook بعد. افتح المراقب للإعداد أو إرسال حدث اختباري.",
+        "quickSync": "مزامنة",
+        "showingRecent": "عرض أحدث 4 أحداث مزامنة"
+      }
     }
   }
 }

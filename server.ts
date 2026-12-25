@@ -21,6 +21,11 @@ import {
   type SanitySyncOperation,
   type SanitySyncStatus,
 } from './src/server/sanityWebhook.ts';
+import {
+  getCloudSqlCounts,
+  getOrCreateUser,
+  migrateSeedDataToPostgres,
+} from './src/db/repository.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -936,6 +941,39 @@ async function startServer(): Promise<void> {
       res.json({ ok: true, stats: getSyncStats() });
     }
   );
+
+  app.get('/api/admin/cloudsql/status', async (req: Request, res: Response) => {
+    const authCtx = await requireAdmin(req, res);
+    if (!authCtx) return;
+
+    try {
+      await getOrCreateUser(authCtx.verified.uid, authCtx.verified.email ?? '');
+      const counts = await getCloudSqlCounts();
+      res.json({ ok: true, counts });
+    } catch (error: unknown) {
+      console.error('Failed to read Cloud SQL status:', error);
+      const message =
+        error instanceof Error ? error.message : 'Database query failed.';
+      res.status(500).json({ ok: false, error: message });
+    }
+  });
+
+  app.post('/api/admin/cloudsql/migrate', async (req: Request, res: Response) => {
+    const authCtx = await requireAdmin(req, res);
+    if (!authCtx) return;
+
+    try {
+      await getOrCreateUser(authCtx.verified.uid, authCtx.verified.email ?? '');
+      const migrated = await migrateSeedDataToPostgres();
+      const counts = await getCloudSqlCounts();
+      res.json({ ok: true, migrated, counts });
+    } catch (error: unknown) {
+      console.error('Failed to migrate data to Cloud SQL:', error);
+      const message =
+        error instanceof Error ? error.message : 'Database migration failed.';
+      res.status(500).json({ ok: false, error: message });
+    }
+  });
 
   if (!IS_PROD) {
     const vite = await createViteServer({
