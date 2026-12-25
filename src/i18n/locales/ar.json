@@ -124,6 +124,34 @@
     "unitsLabel": "وحدة",
     "bookModel": "احجز",
     "openCalculator": "حاسبة قدرات الرفع",
+    "inspect3d": "معاينة ثلاثية الأبعاد",
+    "viewer3d": {
+      "title": "عارض الونش ثلاثي الأبعاد",
+      "boomExtension": "تمدد البوم التلسكوبي",
+      "boomAngle": "زاوية البوم",
+      "slewAngle": "دوران الصينية",
+      "outriggers": "الركائز (الأوت ريجر)",
+      "outriggerPresets": {
+        "retracted": "مغلقة",
+        "half": "نصف 50%",
+        "full": "كاملة 100%"
+      },
+      "views": {
+        "hero": "زاوية 3/4",
+        "side": "جانبي",
+        "top": "علوي",
+        "outriggers": "الركائز"
+      },
+      "metrics": {
+        "boom": "البوم",
+        "radius": "نصف القطر",
+        "height": "الارتفاع",
+        "span": "اتساع الركائز"
+      },
+      "hideControls": "إخفاء الأدوات",
+      "showControls": "إظهار الأدوات",
+      "hint": "اسحب للدوران · مرّر للتكبير · H لإخفاء الأدوات · Esc للإغلاق"
+    },
     "categoryEmptyNote": "قائمة الموديلات التفصيلية لهذه الفئة قيد الإضافة من بيانات الموقع.",
     "availability": {
       "available": "متاح",

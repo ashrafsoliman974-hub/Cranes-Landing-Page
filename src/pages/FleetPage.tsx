@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Box } from 'lucide-react';
+import { Crane3DViewerOverlay } from '../components/crane3d/Crane3DViewerOverlay';
 import { ArrowIcon } from '../components/Icons';
 import { useLanguageSwitch } from '../components/LanguageRouter';
 import { LayoutShell } from '../components/LayoutShell';
@@ -42,6 +44,12 @@ export const FleetPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<FleetCategoryId>(() =>
     resolveCategory(location.hash)
   );
+  const [viewerTarget, setViewerTarget] = useState<{
+    category: FleetCategoryId;
+    title: string;
+    capacityLabel?: string;
+    bookingHref?: string;
+  } | null>(null);
 
   useEffect(() => {
     if (location.hash === '#calculator') {
@@ -121,6 +129,23 @@ export const FleetPage: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setViewerTarget({
+                      category: currentMeta.id,
+                      title: currentMetaTitle,
+                      capacityLabel: currentMeta.capacityRange || undefined,
+                      bookingHref: localizedPath(
+                        `/contact?crane=${currentMeta.id}#book`
+                      ),
+                    })
+                  }
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--accent-gold)]/75 text-xs text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-[#0D0D0B] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Box size={14} aria-hidden="true" />
+                  <span>{t('fleet.inspect3d')}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -210,13 +235,32 @@ export const FleetPage: React.FC = () => {
                             </div>
                           )}
 
-                          <Link
-                            to={localizedPath(`/contact?crane=${item.id}#book`)}
-                            className="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-[var(--accent-gold)] transition-colors pt-1"
-                          >
-                            <span>{t('fleet.bookModel')}</span>
-                            <ArrowIcon direction="end" isRtl={isRtl} size={14} />
-                          </Link>
+                          <div className="flex flex-wrap items-center gap-4 pt-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setViewerTarget({
+                                  category: item.category,
+                                  title: `${item.brand} ${item.model}`,
+                                  capacityLabel: item.capacity,
+                                  bookingHref: localizedPath(
+                                    `/contact?crane=${item.id}#book`
+                                  ),
+                                })
+                              }
+                              className="inline-flex items-center gap-1.5 text-xs text-[var(--accent-gold)] hover:text-[var(--white)] transition-colors cursor-pointer"
+                            >
+                              <Box size={13} aria-hidden="true" />
+                              <span>{t('fleet.inspect3d')}</span>
+                            </button>
+                            <Link
+                              to={localizedPath(`/contact?crane=${item.id}#book`)}
+                              className="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-[var(--accent-gold)] transition-colors"
+                            >
+                              <span>{t('fleet.bookModel')}</span>
+                              <ArrowIcon direction="end" isRtl={isRtl} size={14} />
+                            </Link>
+                          </div>
                         </div>
                       </motion.div>
                     ))}
@@ -244,6 +288,15 @@ export const FleetPage: React.FC = () => {
           </div>
         </DarkPanel>
       </div>
+
+      <Crane3DViewerOverlay
+        open={viewerTarget !== null}
+        onClose={() => setViewerTarget(null)}
+        category={viewerTarget?.category ?? activeCategory}
+        title={viewerTarget?.title ?? currentMetaTitle}
+        capacityLabel={viewerTarget?.capacityLabel}
+        bookingHref={viewerTarget?.bookingHref}
+      />
     </LayoutShell>
   );
 };

@@ -4,14 +4,21 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { db } from './index.ts';
 import {
+  articles,
+  bookings,
+  faqs,
   fleetCategories,
   fleetItems,
+  galleryItems,
   projects,
   projectSectors,
   sanitySyncEvents,
+  services,
   siteSettings,
+  testimonials,
   users,
 } from './schema.ts';
+import { MEDIA_GALLERY_ITEMS } from '../data/media.seed.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -58,12 +65,56 @@ interface ProjectSeed {
   order?: number;
 }
 
+interface ServiceSeed {
+  id: string;
+  title?: TrilingualSeed;
+  description?: TrilingualSeed;
+}
+
+interface ArticleSeed {
+  slug: string;
+  category?: TrilingualSeed;
+  readTimeMinutes?: number;
+  imageUrl?: string;
+  title?: TrilingualSeed;
+  excerpt?: TrilingualSeed;
+  body?: TrilingualSeed;
+  seoTitle?: TrilingualSeed;
+  seoDescription?: TrilingualSeed;
+  published?: boolean;
+}
+
+interface TestimonialSeed {
+  id: string;
+  author: string;
+  role?: TrilingualSeed;
+  quote?: TrilingualSeed;
+}
+
+interface FaqSeed {
+  id: string;
+  question?: TrilingualSeed;
+  answer?: TrilingualSeed;
+}
+
+interface ContentSeedFile {
+  services?: ServiceSeed[];
+  articles?: ArticleSeed[];
+  testimonials?: TestimonialSeed[];
+  faqs?: FaqSeed[];
+}
+
 export interface MigrationSummary {
   settings: number;
   fleetCategories: number;
   fleetItems: number;
   projectSectors: number;
   projects: number;
+  services: number;
+  galleryItems: number;
+  articles: number;
+  testimonials: number;
+  faqs: number;
 }
 
 export interface DatabaseTableCounts {
@@ -73,6 +124,12 @@ export interface DatabaseTableCounts {
   fleetItems: number;
   projectSectors: number;
   projects: number;
+  services: number;
+  galleryItems: number;
+  articles: number;
+  testimonials: number;
+  faqs: number;
+  bookings: number;
   sanitySyncEvents: number;
 }
 
@@ -109,6 +166,12 @@ export async function getCloudSqlCounts(): Promise<DatabaseTableCounts> {
       fleetRow,
       sectorsRow,
       projectsRow,
+      servicesRow,
+      galleryRow,
+      articlesRow,
+      testimonialsRow,
+      faqsRow,
+      bookingsRow,
       syncRow,
     ] = await Promise.all([
       db.select({ count: sql<number>`count(*)::int` }).from(users),
@@ -117,6 +180,12 @@ export async function getCloudSqlCounts(): Promise<DatabaseTableCounts> {
       db.select({ count: sql<number>`count(*)::int` }).from(fleetItems),
       db.select({ count: sql<number>`count(*)::int` }).from(projectSectors),
       db.select({ count: sql<number>`count(*)::int` }).from(projects),
+      db.select({ count: sql<number>`count(*)::int` }).from(services),
+      db.select({ count: sql<number>`count(*)::int` }).from(galleryItems),
+      db.select({ count: sql<number>`count(*)::int` }).from(articles),
+      db.select({ count: sql<number>`count(*)::int` }).from(testimonials),
+      db.select({ count: sql<number>`count(*)::int` }).from(faqs),
+      db.select({ count: sql<number>`count(*)::int` }).from(bookings),
       db.select({ count: sql<number>`count(*)::int` }).from(sanitySyncEvents),
     ]);
 
@@ -127,6 +196,12 @@ export async function getCloudSqlCounts(): Promise<DatabaseTableCounts> {
       fleetItems: fleetRow[0]?.count ?? 0,
       projectSectors: sectorsRow[0]?.count ?? 0,
       projects: projectsRow[0]?.count ?? 0,
+      services: servicesRow[0]?.count ?? 0,
+      galleryItems: galleryRow[0]?.count ?? 0,
+      articles: articlesRow[0]?.count ?? 0,
+      testimonials: testimonialsRow[0]?.count ?? 0,
+      faqs: faqsRow[0]?.count ?? 0,
+      bookings: bookingsRow[0]?.count ?? 0,
       sanitySyncEvents: syncRow[0]?.count ?? 0,
     };
   } catch (error) {
@@ -148,6 +223,7 @@ export async function migrateSeedDataToPostgres(): Promise<MigrationSummary> {
       sectors: ProjectSectorSeed[];
       projects: ProjectSeed[];
     }>('../data/projects.seed.json');
+    const contentSeed = readJsonSeed<ContentSeedFile>('../data/content.seed.json');
 
     await db
       .insert(siteSettings)
@@ -298,12 +374,210 @@ export async function migrateSeedDataToPostgres(): Promise<MigrationSummary> {
         });
     }
 
+    const serviceSeeds = contentSeed.services ?? [];
+    for (let i = 0; i < serviceSeeds.length; i += 1) {
+      const svc = serviceSeeds[i];
+      await db
+        .insert(services)
+        .values({
+          id: svc.id,
+          titleAr: svc.title?.ar ?? '',
+          titleEn: svc.title?.en ?? '',
+          titleZh: svc.title?.zh ?? '',
+          descriptionAr: svc.description?.ar ?? '',
+          descriptionEn: svc.description?.en ?? '',
+          descriptionZh: svc.description?.zh ?? '',
+          displayOrder: i + 1,
+          translationStatus: 'reviewed',
+          updatedAt: new Date(),
+        })
+        .onConflictDoUpdate({
+          target: services.id,
+          set: {
+            titleAr: svc.title?.ar ?? '',
+            titleEn: svc.title?.en ?? '',
+            titleZh: svc.title?.zh ?? '',
+            descriptionAr: svc.description?.ar ?? '',
+            descriptionEn: svc.description?.en ?? '',
+            descriptionZh: svc.description?.zh ?? '',
+            displayOrder: i + 1,
+            updatedAt: new Date(),
+          },
+        });
+    }
+
+    for (let i = 0; i < MEDIA_GALLERY_ITEMS.length; i += 1) {
+      const item = MEDIA_GALLERY_ITEMS[i];
+      await db
+        .insert(galleryItems)
+        .values({
+          id: item.id,
+          category: item.category,
+          imageUrl: item.imageUrl,
+          aspectClass: item.aspectClass,
+          widthPx: Number(item.widthPx) || 288,
+          altAr: item.alt.ar ?? '',
+          altEn: item.alt.en ?? '',
+          altZh: item.alt.zh ?? '',
+          displayOrder: i + 1,
+          translationStatus: 'reviewed',
+          updatedAt: new Date(),
+        })
+        .onConflictDoUpdate({
+          target: galleryItems.id,
+          set: {
+            category: item.category,
+            imageUrl: item.imageUrl,
+            aspectClass: item.aspectClass,
+            widthPx: Number(item.widthPx) || 288,
+            altAr: item.alt.ar ?? '',
+            altEn: item.alt.en ?? '',
+            altZh: item.alt.zh ?? '',
+            displayOrder: i + 1,
+            updatedAt: new Date(),
+          },
+        });
+    }
+
+    const articleSeeds = contentSeed.articles ?? [];
+    for (let i = 0; i < articleSeeds.length; i += 1) {
+      const art = articleSeeds[i];
+      const hasBody = Boolean(art.body?.en?.trim());
+      await db
+        .insert(articles)
+        .values({
+          slug: art.slug,
+          categoryAr: art.category?.ar ?? '',
+          categoryEn: art.category?.en ?? '',
+          categoryZh: art.category?.zh ?? '',
+          readTimeMinutes: Number(art.readTimeMinutes) || 5,
+          imageUrl: art.imageUrl ?? '',
+          titleAr: art.title?.ar ?? '',
+          titleEn: art.title?.en ?? '',
+          titleZh: art.title?.zh ?? '',
+          excerptAr: art.excerpt?.ar ?? '',
+          excerptEn: art.excerpt?.en ?? '',
+          excerptZh: art.excerpt?.zh ?? '',
+          bodyAr: art.body?.ar ?? '',
+          bodyEn: art.body?.en ?? '',
+          bodyZh: art.body?.zh ?? '',
+          seoTitleAr: art.seoTitle?.ar ?? '',
+          seoTitleEn: art.seoTitle?.en ?? '',
+          seoTitleZh: art.seoTitle?.zh ?? '',
+          seoDescriptionAr: art.seoDescription?.ar ?? '',
+          seoDescriptionEn: art.seoDescription?.en ?? '',
+          seoDescriptionZh: art.seoDescription?.zh ?? '',
+          published: Boolean(art.published ?? hasBody),
+          displayOrder: i + 1,
+          translationStatus: hasBody ? 'reviewed' : 'draft',
+          updatedAt: new Date(),
+        })
+        .onConflictDoUpdate({
+          target: articles.slug,
+          set: {
+            categoryAr: art.category?.ar ?? '',
+            categoryEn: art.category?.en ?? '',
+            categoryZh: art.category?.zh ?? '',
+            readTimeMinutes: Number(art.readTimeMinutes) || 5,
+            imageUrl: art.imageUrl ?? '',
+            titleAr: art.title?.ar ?? '',
+            titleEn: art.title?.en ?? '',
+            titleZh: art.title?.zh ?? '',
+            excerptAr: art.excerpt?.ar ?? '',
+            excerptEn: art.excerpt?.en ?? '',
+            excerptZh: art.excerpt?.zh ?? '',
+            bodyAr: art.body?.ar ?? '',
+            bodyEn: art.body?.en ?? '',
+            bodyZh: art.body?.zh ?? '',
+            seoTitleAr: art.seoTitle?.ar ?? '',
+            seoTitleEn: art.seoTitle?.en ?? '',
+            seoTitleZh: art.seoTitle?.zh ?? '',
+            seoDescriptionAr: art.seoDescription?.ar ?? '',
+            seoDescriptionEn: art.seoDescription?.en ?? '',
+            seoDescriptionZh: art.seoDescription?.zh ?? '',
+            displayOrder: i + 1,
+            updatedAt: new Date(),
+          },
+        });
+    }
+
+    const testimonialSeeds = contentSeed.testimonials ?? [];
+    for (let i = 0; i < testimonialSeeds.length; i += 1) {
+      const tm = testimonialSeeds[i];
+      await db
+        .insert(testimonials)
+        .values({
+          id: tm.id,
+          author: tm.author,
+          roleAr: tm.role?.ar ?? '',
+          roleEn: tm.role?.en ?? '',
+          roleZh: tm.role?.zh ?? '',
+          quoteAr: tm.quote?.ar ?? '',
+          quoteEn: tm.quote?.en ?? '',
+          quoteZh: tm.quote?.zh ?? '',
+          displayOrder: i + 1,
+          translationStatus: 'reviewed',
+          updatedAt: new Date(),
+        })
+        .onConflictDoUpdate({
+          target: testimonials.id,
+          set: {
+            author: tm.author,
+            roleAr: tm.role?.ar ?? '',
+            roleEn: tm.role?.en ?? '',
+            roleZh: tm.role?.zh ?? '',
+            quoteAr: tm.quote?.ar ?? '',
+            quoteEn: tm.quote?.en ?? '',
+            quoteZh: tm.quote?.zh ?? '',
+            displayOrder: i + 1,
+            updatedAt: new Date(),
+          },
+        });
+    }
+
+    const faqSeeds = contentSeed.faqs ?? [];
+    for (let i = 0; i < faqSeeds.length; i += 1) {
+      const fq = faqSeeds[i];
+      await db
+        .insert(faqs)
+        .values({
+          id: fq.id,
+          questionAr: fq.question?.ar ?? '',
+          questionEn: fq.question?.en ?? '',
+          questionZh: fq.question?.zh ?? '',
+          answerAr: fq.answer?.ar ?? '',
+          answerEn: fq.answer?.en ?? '',
+          answerZh: fq.answer?.zh ?? '',
+          displayOrder: i + 1,
+          translationStatus: 'reviewed',
+          updatedAt: new Date(),
+        })
+        .onConflictDoUpdate({
+          target: faqs.id,
+          set: {
+            questionAr: fq.question?.ar ?? '',
+            questionEn: fq.question?.en ?? '',
+            questionZh: fq.question?.zh ?? '',
+            answerAr: fq.answer?.ar ?? '',
+            answerEn: fq.answer?.en ?? '',
+            answerZh: fq.answer?.zh ?? '',
+            displayOrder: i + 1,
+            updatedAt: new Date(),
+          },
+        });
+    }
+
     return {
       settings: 1,
       fleetCategories: fleetSeed.categories.length,
       fleetItems: fleetSeed.items.length,
       projectSectors: projectsSeed.sectors.length,
       projects: projectsSeed.projects.length,
+      services: serviceSeeds.length,
+      galleryItems: MEDIA_GALLERY_ITEMS.length,
+      articles: articleSeeds.length,
+      testimonials: testimonialSeeds.length,
+      faqs: faqSeeds.length,
     };
   } catch (error) {
     console.error('Cloud SQL seed migration failed:', error);

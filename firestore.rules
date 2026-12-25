@@ -38,6 +38,33 @@ service cloud.firestore {
       );
     }
 
+    function isSuperAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'super_admin'
+      );
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 200
+        && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isSafeUrl(u, maxLen) {
+      return u is string
+        && u.size() >= 1
+        && u.size() <= maxLen
+        && u.matches('^(https?://|/).*');
+    }
+
+    function isSafeOptionalUrl(u, maxLen) {
+      return u is string
+        && (u == '' || (u.size() <= maxLen && u.matches('^(https?://|/).*')));
+    }
+
     function isValidLangStatusMap(m) {
       return m is map
         && m.keys().hasAll(['ar', 'en', 'zh'])
@@ -52,7 +79,7 @@ service cloud.firestore {
       return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
         && data.keys().hasOnly(['uid', 'email', 'role', 'displayName', 'createdAt', 'updatedAt'])
         && isValidId(data.uid)
-        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && isValidEmail(data.email)
         && data.role in ['admin', 'editor', 'super_admin']
         && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
         && data.createdAt is timestamp
@@ -63,13 +90,13 @@ service cloud.firestore {
       return data.keys().hasAll(['id', 'totalCount', 'titleEn', 'order', 'translationStatus', 'updatedAt'])
         && data.keys().hasOnly(['id', 'totalCount', 'capacityRange', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt'])
         && isValidId(data.id)
-        && data.totalCount is number && data.totalCount >= 0
+        && data.totalCount is number && data.totalCount >= 0 && data.totalCount <= 100000
         && (!('capacityRange' in data) || (data.capacityRange is string && data.capacityRange.size() <= 80))
         && (!('titleAr' in data) || (data.titleAr is string && data.titleAr.size() <= 150))
         && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 150
         && (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 150))
         && (!('titleStatus' in data) || isValidLangStatusMap(data.titleStatus))
-        && data.order is number
+        && data.order is number && data.order >= 0 && data.order <= 100000
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -82,10 +109,10 @@ service cloud.firestore {
         && data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 80
         && data.model is string && data.model.size() >= 1 && data.model.size() <= 120
         && data.capacity is string && data.capacity.size() >= 1 && data.capacity.size() <= 40
-        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
+        && (!('imageUrl' in data) || isSafeOptionalUrl(data.imageUrl, 1000))
         && (!('availability' in data) || data.availability in ['available', 'on-project', 'maintenance'])
         && (!('status' in data) || isValidLangStatusMap(data.status))
-        && data.order is number
+        && data.order is number && data.order >= 0 && data.order <= 100000
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -98,7 +125,7 @@ service cloud.firestore {
         && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 200
         && (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 200))
         && (!('titleStatus' in data) || isValidLangStatusMap(data.titleStatus))
-        && data.order is number
+        && data.order is number && data.order >= 0 && data.order <= 100000
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -120,12 +147,12 @@ service cloud.firestore {
         && (!('locationEn' in data) || (data.locationEn is string && data.locationEn.size() <= 200))
         && (!('locationZh' in data) || (data.locationZh is string && data.locationZh.size() <= 200))
         && (!('locationStatus' in data) || isValidLangStatusMap(data.locationStatus))
-        && (!('lat' in data) || data.lat is number)
-        && (!('lng' in data) || data.lng is number)
-        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
-        && (!('galleryUrls' in data) || (data.galleryUrls is list && data.galleryUrls.size() <= 12 && (data.galleryUrls.size() == 0 || data.galleryUrls[0] is string)))
+        && (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90))
+        && (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180))
+        && (!('imageUrl' in data) || isSafeOptionalUrl(data.imageUrl, 1000))
+        && (!('galleryUrls' in data) || (data.galleryUrls is list && data.galleryUrls.size() <= 12 && (data.galleryUrls.size() == 0 || isSafeUrl(data.galleryUrls[0], 1000))))
         && (!('detailsPending' in data) || data.detailsPending is bool)
-        && (!('order' in data) || data.order is number)
+        && (!('order' in data) || (data.order is number && data.order >= 0 && data.order <= 100000))
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -142,7 +169,7 @@ service cloud.firestore {
         && (!('descriptionEn' in data) || (data.descriptionEn is string && data.descriptionEn.size() <= 2000))
         && (!('descriptionZh' in data) || (data.descriptionZh is string && data.descriptionZh.size() <= 2000))
         && (!('descriptionStatus' in data) || isValidLangStatusMap(data.descriptionStatus))
-        && data.order is number
+        && data.order is number && data.order >= 0 && data.order <= 100000
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -152,14 +179,14 @@ service cloud.firestore {
         && data.keys().hasOnly(['id', 'category', 'imageUrl', 'aspectClass', 'widthPx', 'altAr', 'altEn', 'altZh', 'altStatus', 'order', 'translationStatus', 'updatedAt'])
         && isValidId(data.id)
         && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
-        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 1000
+        && isSafeUrl(data.imageUrl, 1000)
         && (!('aspectClass' in data) || (data.aspectClass is string && data.aspectClass.size() <= 60))
-        && (!('widthPx' in data) || data.widthPx is number)
+        && (!('widthPx' in data) || (data.widthPx is number && data.widthPx >= 1 && data.widthPx <= 8000))
         && (!('altAr' in data) || (data.altAr is string && data.altAr.size() <= 300))
         && (!('altEn' in data) || (data.altEn is string && data.altEn.size() <= 300))
         && (!('altZh' in data) || (data.altZh is string && data.altZh.size() <= 300))
         && (!('altStatus' in data) || isValidLangStatusMap(data.altStatus))
-        && data.order is number
+        && data.order is number && data.order >= 0 && data.order <= 100000
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -172,8 +199,8 @@ service cloud.firestore {
         && (!('categoryEn' in data) || (data.categoryEn is string && data.categoryEn.size() <= 150))
         && (!('categoryZh' in data) || (data.categoryZh is string && data.categoryZh.size() <= 150))
         && (!('categoryStatus' in data) || isValidLangStatusMap(data.categoryStatus))
-        && (!('readTimeMinutes' in data) || data.readTimeMinutes is number)
-        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
+        && (!('readTimeMinutes' in data) || (data.readTimeMinutes is number && data.readTimeMinutes >= 1 && data.readTimeMinutes <= 180))
+        && (!('imageUrl' in data) || isSafeOptionalUrl(data.imageUrl, 1000))
         && (!('titleAr' in data) || (data.titleAr is string && data.titleAr.size() <= 250))
         && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 250
         && (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 250))
@@ -194,7 +221,7 @@ service cloud.firestore {
         && (!('seoDescriptionEn' in data) || (data.seoDescriptionEn is string && data.seoDescriptionEn.size() <= 500))
         && (!('seoDescriptionZh' in data) || (data.seoDescriptionZh is string && data.seoDescriptionZh.size() <= 500))
         && (!('seoDescriptionStatus' in data) || isValidLangStatusMap(data.seoDescriptionStatus))
-        && (!('order' in data) || data.order is number)
+        && (!('order' in data) || (data.order is number && data.order >= 0 && data.order <= 100000))
         && data.translationStatus in ['draft', 'reviewed']
         && data.published is bool
         && data.updatedAt is timestamp;
@@ -213,7 +240,7 @@ service cloud.firestore {
         && data.quoteEn is string && data.quoteEn.size() >= 1 && data.quoteEn.size() <= 2000
         && (!('quoteZh' in data) || (data.quoteZh is string && data.quoteZh.size() <= 2000))
         && (!('quoteStatus' in data) || isValidLangStatusMap(data.quoteStatus))
-        && data.order is number
+        && data.order is number && data.order >= 0 && data.order <= 100000
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -230,7 +257,7 @@ service cloud.firestore {
         && data.answerEn is string && data.answerEn.size() >= 1 && data.answerEn.size() <= 3000
         && (!('answerZh' in data) || (data.answerZh is string && data.answerZh.size() <= 3000))
         && (!('answerStatus' in data) || isValidLangStatusMap(data.answerStatus))
-        && data.order is number
+        && data.order is number && data.order >= 0 && data.order <= 100000
         && data.translationStatus in ['draft', 'reviewed']
         && data.updatedAt is timestamp;
     }
@@ -239,7 +266,7 @@ service cloud.firestore {
       return data.keys().hasAll(['fullName', 'email', 'phone', 'craneId', 'projectLocation', 'startDate', 'locale', 'status', 'createdAt'])
         && data.keys().hasOnly(['fullName', 'email', 'phone', 'company', 'craneId', 'projectLocation', 'startDate', 'rentalDuration', 'maxLiftWeight', 'maxLiftHeight', 'additionalDetails', 'locale', 'status', 'notes', 'createdAt', 'updatedAt'])
         && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 150
-        && data.email is string && data.email.size() >= 5 && data.email.size() <= 200
+        && isValidEmail(data.email)
         && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 40
         && (!('company' in data) || (data.company is string && data.company.size() <= 150))
         && isValidId(data.craneId)
@@ -261,23 +288,23 @@ service cloud.firestore {
         && data.keys().hasOnly(['key', 'isPublic', 'name', 'legalName', 'companyType', 'quotationSla', 'foundedYear', 'stats', 'contact', 'social', 'brands', 'certifications', 'heroSlides', 'backgrounds', 'sheq', 'careers', 'menuItems', 'seoPages', 'siteIdentity', 'updatedAt'])
         && isValidId(data.key)
         && (!('isPublic' in data) || data.isPublic is bool)
-        && (!('name' in data) || data.name is map)
-        && (!('legalName' in data) || data.legalName is map)
-        && (!('companyType' in data) || data.companyType is map)
-        && (!('quotationSla' in data) || data.quotationSla is map)
-        && (!('foundedYear' in data) || data.foundedYear is number)
-        && (!('stats' in data) || data.stats is map)
-        && (!('contact' in data) || data.contact is map)
-        && (!('social' in data) || data.social is map)
-        && (!('brands' in data) || (data.brands is list && data.brands.size() <= 30 && (data.brands.size() == 0 || data.brands[0] is string)))
-        && (!('certifications' in data) || (data.certifications is list && data.certifications.size() <= 20 && (data.certifications.size() == 0 || data.certifications[0] is string)))
+        && (!('name' in data) || (data.name is map && data.name.size() <= 10))
+        && (!('legalName' in data) || (data.legalName is map && data.legalName.size() <= 10))
+        && (!('companyType' in data) || (data.companyType is map && data.companyType.size() <= 10))
+        && (!('quotationSla' in data) || (data.quotationSla is map && data.quotationSla.size() <= 10))
+        && (!('foundedYear' in data) || (data.foundedYear is number && data.foundedYear >= 1900 && data.foundedYear <= 2100))
+        && (!('stats' in data) || (data.stats is map && data.stats.size() <= 20))
+        && (!('contact' in data) || (data.contact is map && data.contact.size() <= 20))
+        && (!('social' in data) || (data.social is map && data.social.size() <= 15))
+        && (!('brands' in data) || (data.brands is list && data.brands.size() <= 30 && (data.brands.size() == 0 || (data.brands[0] is string && data.brands[0].size() <= 100))))
+        && (!('certifications' in data) || (data.certifications is list && data.certifications.size() <= 20 && (data.certifications.size() == 0 || (data.certifications[0] is string && data.certifications[0].size() <= 120))))
         && (!('heroSlides' in data) || (data.heroSlides is list && data.heroSlides.size() <= 20 && (data.heroSlides.size() == 0 || data.heroSlides[0] is map)))
-        && (!('backgrounds' in data) || data.backgrounds is map)
-        && (!('sheq' in data) || data.sheq is map)
-        && (!('careers' in data) || data.careers is map)
+        && (!('backgrounds' in data) || (data.backgrounds is map && data.backgrounds.size() <= 30))
+        && (!('sheq' in data) || (data.sheq is map && data.sheq.size() <= 20))
+        && (!('careers' in data) || (data.careers is map && data.careers.size() <= 20))
         && (!('menuItems' in data) || (data.menuItems is list && data.menuItems.size() <= 20 && (data.menuItems.size() == 0 || data.menuItems[0] is map)))
-        && (!('seoPages' in data) || data.seoPages is map)
-        && (!('siteIdentity' in data) || data.siteIdentity is map)
+        && (!('seoPages' in data) || (data.seoPages is map && data.seoPages.size() <= 30))
+        && (!('siteIdentity' in data) || (data.siteIdentity is map && data.siteIdentity.size() <= 20))
         && data.updatedAt is timestamp;
     }
 
@@ -286,12 +313,12 @@ service cloud.firestore {
         && data.keys().hasOnly(['id', 'fileName', 'url', 'storagePath', 'mimeType', 'sizeBytes', 'width', 'height', 'uploadedByEmail', 'createdAt', 'updatedAt'])
         && isValidId(data.id)
         && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
-        && data.url is string && data.url.size() >= 1 && data.url.size() <= 1200
+        && isSafeUrl(data.url, 1200)
         && (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 500))
         && (!('mimeType' in data) || (data.mimeType is string && data.mimeType.size() <= 100))
-        && (!('sizeBytes' in data) || data.sizeBytes is number)
-        && (!('width' in data) || data.width is number)
-        && (!('height' in data) || data.height is number)
+        && (!('sizeBytes' in data) || (data.sizeBytes is number && data.sizeBytes >= 0 && data.sizeBytes <= 50000000))
+        && (!('width' in data) || (data.width is number && data.width >= 0 && data.width <= 16000))
+        && (!('height' in data) || (data.height is number && data.height >= 0 && data.height <= 16000))
         && (!('uploadedByEmail' in data) || (data.uploadedByEmail is string && data.uploadedByEmail.size() <= 200))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -302,7 +329,7 @@ service cloud.firestore {
         && data.keys().hasOnly(['id', 'actorUid', 'actorEmail', 'action', 'module', 'targetId', 'summary', 'createdAt'])
         && isValidId(data.id)
         && data.actorUid is string && data.actorUid == request.auth.uid && data.actorUid.size() <= 128
-        && data.actorEmail is string && data.actorEmail.size() >= 3 && data.actorEmail.size() <= 200
+        && data.actorEmail is string && data.actorEmail == request.auth.token.email && data.actorEmail.size() <= 200
         && data.action in ['create', 'update', 'delete', 'review', 'publish', 'translate', 'status', 'seed']
         && data.module is string && data.module.size() >= 1 && data.module.size() <= 80
         && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 150
@@ -311,89 +338,102 @@ service cloud.firestore {
     }
 
     // --- Collections ---
+    // Only super admins (bootstrapped owner or role == 'super_admin') can manage allowlisted admins
     match /admins/{adminId} {
       allow get: if isValidId(adminId) && (isAdmin() || (isVerifiedEmail() && request.auth.uid == adminId));
-      allow list: if isBootstrappedAdmin();
-      allow create: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
-      allow update: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == existing().createdAt && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time) && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role', 'displayName', 'updatedAt']);
-      allow delete: if isValidId(adminId) && isAdmin();
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(adminId)
+        && isSuperAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().uid == adminId
+        && incoming().createdAt == request.time
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
+      allow update: if isValidId(adminId)
+        && isSuperAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role', 'displayName', 'updatedAt']);
+      allow delete: if isValidId(adminId) && isSuperAdmin() && adminId != request.auth.uid;
     }
 
     match /fleet_categories/{categoryId} {
       allow get: if isValidId(categoryId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(categoryId) && isAdmin() && isValidFleetCategory(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(categoryId) && isAdmin() && isValidFleetCategory(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['totalCount', 'capacityRange', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(categoryId) && isAdmin() && isValidFleetCategory(incoming()) && incoming().id == categoryId && incoming().updatedAt == request.time;
+      allow update: if isValidId(categoryId) && isAdmin() && isValidFleetCategory(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['totalCount', 'capacityRange', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(categoryId) && isAdmin();
     }
 
     match /fleet/{fleetId} {
       allow get: if isValidId(fleetId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(fleetId) && isAdmin() && isValidFleetItem(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(fleetId) && isAdmin() && isValidFleetItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'brand', 'model', 'capacity', 'imageUrl', 'availability', 'order', 'status', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(fleetId) && isAdmin() && isValidFleetItem(incoming()) && incoming().id == fleetId && incoming().updatedAt == request.time;
+      allow update: if isValidId(fleetId) && isAdmin() && isValidFleetItem(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'brand', 'model', 'capacity', 'imageUrl', 'availability', 'order', 'status', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(fleetId) && isAdmin();
     }
 
     match /sectors/{sectorId} {
       allow get: if isValidId(sectorId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(sectorId) && isAdmin() && isValidProjectSector(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(sectorId) && isAdmin() && isValidProjectSector(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(sectorId) && isAdmin() && isValidProjectSector(incoming()) && incoming().id == sectorId && incoming().updatedAt == request.time;
+      allow update: if isValidId(sectorId) && isAdmin() && isValidProjectSector(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['titleAr', 'titleEn', 'titleZh', 'titleStatus', 'order', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(sectorId) && isAdmin();
     }
 
     match /projects/{projectId} {
       allow get: if isValidId(projectId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(projectId) && isAdmin() && isValidProjectItem(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(projectId) && isAdmin() && isValidProjectItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['sector', 'nameAr', 'nameEn', 'nameZh', 'nameStatus', 'summaryAr', 'summaryEn', 'summaryZh', 'summaryStatus', 'locationAr', 'locationEn', 'locationZh', 'locationStatus', 'lat', 'lng', 'imageUrl', 'galleryUrls', 'detailsPending', 'order', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(projectId) && isAdmin() && isValidProjectItem(incoming()) && incoming().id == projectId && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) && isAdmin() && isValidProjectItem(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['sector', 'nameAr', 'nameEn', 'nameZh', 'nameStatus', 'summaryAr', 'summaryEn', 'summaryZh', 'summaryStatus', 'locationAr', 'locationEn', 'locationZh', 'locationStatus', 'lat', 'lng', 'imageUrl', 'galleryUrls', 'detailsPending', 'order', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(projectId) && isAdmin();
     }
 
     match /services/{serviceId} {
       allow get: if isValidId(serviceId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(serviceId) && isAdmin() && isValidServiceItem(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(serviceId) && isAdmin() && isValidServiceItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['titleAr', 'titleEn', 'titleZh', 'titleStatus', 'descriptionAr', 'descriptionEn', 'descriptionZh', 'descriptionStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(serviceId) && isAdmin() && isValidServiceItem(incoming()) && incoming().id == serviceId && incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceId) && isAdmin() && isValidServiceItem(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['titleAr', 'titleEn', 'titleZh', 'titleStatus', 'descriptionAr', 'descriptionEn', 'descriptionZh', 'descriptionStatus', 'order', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(serviceId) && isAdmin();
     }
 
     match /gallery/{galleryId} {
       allow get: if isValidId(galleryId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(galleryId) && isAdmin() && isValidGalleryItem(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(galleryId) && isAdmin() && isValidGalleryItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'imageUrl', 'aspectClass', 'widthPx', 'altAr', 'altEn', 'altZh', 'altStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(galleryId) && isAdmin() && isValidGalleryItem(incoming()) && incoming().id == galleryId && incoming().updatedAt == request.time;
+      allow update: if isValidId(galleryId) && isAdmin() && isValidGalleryItem(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'imageUrl', 'aspectClass', 'widthPx', 'altAr', 'altEn', 'altZh', 'altStatus', 'order', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(galleryId) && isAdmin();
     }
 
     match /articles/{articleId} {
       allow get: if isValidId(articleId) && ((existing().translationStatus == 'reviewed' && existing().published == true) || isAdmin());
-      allow list: if (existing().translationStatus == 'reviewed' && existing().published == true) || isBootstrappedAdmin();
-      allow create: if isValidId(articleId) && isAdmin() && isValidArticleItem(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(articleId) && isAdmin() && isValidArticleItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['categoryAr', 'categoryEn', 'categoryZh', 'categoryStatus', 'readTimeMinutes', 'imageUrl', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'excerptAr', 'excerptEn', 'excerptZh', 'excerptStatus', 'bodyAr', 'bodyEn', 'bodyZh', 'bodyStatus', 'seoTitleAr', 'seoTitleEn', 'seoTitleZh', 'seoTitleStatus', 'seoDescriptionAr', 'seoDescriptionEn', 'seoDescriptionZh', 'seoDescriptionStatus', 'order', 'translationStatus', 'published', 'updatedAt']);
+      allow list: if (existing().translationStatus == 'reviewed' && existing().published == true) || isAdmin();
+      allow create: if isValidId(articleId) && isAdmin() && isValidArticleItem(incoming()) && incoming().slug == articleId && incoming().updatedAt == request.time;
+      allow update: if isValidId(articleId) && isAdmin() && isValidArticleItem(incoming()) && incoming().slug == existing().slug && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['categoryAr', 'categoryEn', 'categoryZh', 'categoryStatus', 'readTimeMinutes', 'imageUrl', 'titleAr', 'titleEn', 'titleZh', 'titleStatus', 'excerptAr', 'excerptEn', 'excerptZh', 'excerptStatus', 'bodyAr', 'bodyEn', 'bodyZh', 'bodyStatus', 'seoTitleAr', 'seoTitleEn', 'seoTitleZh', 'seoTitleStatus', 'seoDescriptionAr', 'seoDescriptionEn', 'seoDescriptionZh', 'seoDescriptionStatus', 'order', 'translationStatus', 'published', 'updatedAt']);
       allow delete: if isValidId(articleId) && isAdmin();
     }
 
     match /testimonials/{testimonialId} {
       allow get: if isValidId(testimonialId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(testimonialId) && isAdmin() && isValidTestimonialItem(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(testimonialId) && isAdmin() && isValidTestimonialItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['author', 'roleAr', 'roleEn', 'roleZh', 'roleStatus', 'quoteAr', 'quoteEn', 'quoteZh', 'quoteStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(testimonialId) && isAdmin() && isValidTestimonialItem(incoming()) && incoming().id == testimonialId && incoming().updatedAt == request.time;
+      allow update: if isValidId(testimonialId) && isAdmin() && isValidTestimonialItem(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['author', 'roleAr', 'roleEn', 'roleZh', 'roleStatus', 'quoteAr', 'quoteEn', 'quoteZh', 'quoteStatus', 'order', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(testimonialId) && isAdmin();
     }
 
     match /faqs/{faqId} {
       allow get: if isValidId(faqId) && (existing().translationStatus == 'reviewed' || isAdmin());
-      allow list: if existing().translationStatus == 'reviewed' || isBootstrappedAdmin();
-      allow create: if isValidId(faqId) && isAdmin() && isValidFaqItem(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(faqId) && isAdmin() && isValidFaqItem(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['questionAr', 'questionEn', 'questionZh', 'questionStatus', 'answerAr', 'answerEn', 'answerZh', 'answerStatus', 'order', 'translationStatus', 'updatedAt']);
+      allow list: if existing().translationStatus == 'reviewed' || isAdmin();
+      allow create: if isValidId(faqId) && isAdmin() && isValidFaqItem(incoming()) && incoming().id == faqId && incoming().updatedAt == request.time;
+      allow update: if isValidId(faqId) && isAdmin() && isValidFaqItem(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['questionAr', 'questionEn', 'questionZh', 'questionStatus', 'answerAr', 'answerEn', 'answerZh', 'answerStatus', 'order', 'translationStatus', 'updatedAt']);
       allow delete: if isValidId(faqId) && isAdmin();
     }
 
+    // Bookings contain customer PII: write-only for public, read/update/delete strictly for admins
     match /bookings/{bookingId} {
       allow get: if isValidId(bookingId) && isAdmin();
-      allow list: if isBootstrappedAdmin();
+      allow list: if isAdmin();
       allow create: if isValidId(bookingId)
         && isValidBooking(incoming())
         && incoming().status == 'new'
@@ -404,31 +444,32 @@ service cloud.firestore {
         && isAdmin()
         && isValidBooking(incoming())
         && incoming().createdAt == existing().createdAt
-        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
+        && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
       allow delete: if isValidId(bookingId) && isAdmin();
     }
 
     match /settings/{settingId} {
       allow get: if isValidId(settingId) && (existing().isPublic == true || isAdmin());
-      allow list: if isBootstrappedAdmin();
-      allow create: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['isPublic', 'name', 'legalName', 'companyType', 'quotationSla', 'foundedYear', 'stats', 'contact', 'social', 'brands', 'certifications', 'heroSlides', 'backgrounds', 'sheq', 'careers', 'menuItems', 'seoPages', 'siteIdentity', 'updatedAt']);
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().key == settingId && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().key == existing().key && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['isPublic', 'name', 'legalName', 'companyType', 'quotationSla', 'foundedYear', 'stats', 'contact', 'social', 'brands', 'certifications', 'heroSlides', 'backgrounds', 'sheq', 'careers', 'menuItems', 'seoPages', 'siteIdentity', 'updatedAt']);
       allow delete: if isValidId(settingId) && isAdmin();
     }
 
     match /media_assets/{mediaId} {
       allow get: if isValidId(mediaId) && isAdmin();
-      allow list: if isBootstrappedAdmin();
-      allow create: if isValidId(mediaId) && isAdmin() && isValidMediaAsset(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
-      allow update: if isValidId(mediaId) && isAdmin() && isValidMediaAsset(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['fileName', 'url', 'storagePath', 'mimeType', 'sizeBytes', 'width', 'height', 'uploadedByEmail', 'updatedAt']);
+      allow list: if isAdmin();
+      allow create: if isValidId(mediaId) && isAdmin() && isValidMediaAsset(incoming()) && incoming().id == mediaId && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(mediaId) && isAdmin() && isValidMediaAsset(incoming()) && incoming().id == existing().id && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['fileName', 'url', 'storagePath', 'mimeType', 'sizeBytes', 'width', 'height', 'uploadedByEmail', 'updatedAt']);
       allow delete: if isValidId(mediaId) && isAdmin();
     }
 
+    // Immutable audit trail: actorUid & actorEmail strictly bound to request.auth
     match /audit_logs/{logId} {
       allow get: if isValidId(logId) && isAdmin();
-      allow list: if isBootstrappedAdmin();
-      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) && incoming().createdAt == request.time;
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) && incoming().id == logId && incoming().createdAt == request.time;
       allow update: if false;
       allow delete: if false;
     }

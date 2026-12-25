@@ -124,6 +124,34 @@
     "unitsLabel": "Units",
     "bookModel": "Book",
     "openCalculator": "Capacity Calculator",
+    "inspect3d": "Inspect 3D",
+    "viewer3d": {
+      "title": "3D Crane Model Inspector",
+      "boomExtension": "Boom Extension",
+      "boomAngle": "Boom Angle",
+      "slewAngle": "Slew Rotation",
+      "outriggers": "Outriggers",
+      "outriggerPresets": {
+        "retracted": "Retracted",
+        "half": "Half 50%",
+        "full": "Full 100%"
+      },
+      "views": {
+        "hero": "3/4 View",
+        "side": "Side",
+        "top": "Top",
+        "outriggers": "Outriggers"
+      },
+      "metrics": {
+        "boom": "Boom",
+        "radius": "Radius",
+        "height": "Tip Height",
+        "span": "Span"
+      },
+      "hideControls": "Hide Controls",
+      "showControls": "Show Controls",
+      "hint": "Drag to orbit · Scroll to zoom · H to toggle controls · Esc to close"
+    },
     "categoryEmptyNote": "Detailed model specifications for this category are to be added.",
     "availability": {
       "available": "Available",

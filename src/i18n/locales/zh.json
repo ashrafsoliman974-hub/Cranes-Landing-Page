@@ -124,6 +124,34 @@
     "unitsLabel": "台",
     "bookModel": "预订",
     "openCalculator": "起重量计算器",
+    "inspect3d": "3D 检查",
+    "viewer3d": {
+      "title": "3D 起重机模型检查器",
+      "boomExtension": "主臂伸缩",
+      "boomAngle": "主臂仰角",
+      "slewAngle": "回转角度",
+      "outriggers": "支腿配置",
+      "outriggerPresets": {
+        "retracted": "收回",
+        "half": "半伸 50%",
+        "full": "全伸 100%"
+      },
+      "views": {
+        "hero": "3/4 视角",
+        "side": "侧视",
+        "top": "俯视",
+        "outriggers": "支腿视角"
+      },
+      "metrics": {
+        "boom": "臂长",
+        "radius": "幅度",
+        "height": "臂头高度",
+        "span": "支腿跨距"
+      },
+      "hideControls": "隐藏控制栏",
+      "showControls": "显示控制栏",
+      "hint": "拖拽旋转 · 滚轮缩放 · H 切换控制栏 · Esc 关闭"
+    },
     "categoryEmptyNote": "该类别的详细设备型号参数待补充。",
     "availability": {
       "available": "可租用",
