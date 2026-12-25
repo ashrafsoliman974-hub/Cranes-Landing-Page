@@ -153,6 +153,19 @@
       "hint": "拖拽旋转 · 滚轮缩放 · H 切换控制栏 · Esc 关闭"
     },
     "categoryEmptyNote": "该类别的详细设备型号参数待补充。",
+    "capacityFilter": {
+      "title": "吨位筛选",
+      "minLabel": "最小吨位",
+      "maxLabel": "最大吨位",
+      "showingCount": "显示 {{matched}} / {{total}} 款型号",
+      "scopeCategory": "当前类别",
+      "scopeAll": "全部车队",
+      "reset": "重置",
+      "noMatch": "当前视图下没有符合 {{min}}T – {{max}}T 的起重机型号。",
+      "presets": {
+        "all": "全部"
+      }
+    },
     "availability": {
       "available": "可租用",
       "on-project": "项目施工中",

@@ -145,48 +145,10 @@ export const PlusIcon: React.FC<IconProps> = ({ className = '', size = 16 }) => 
   <Plus size={size} strokeWidth={STROKE} aria-hidden="true" className={className} />
 );
 
-/* Modern clean social icons */
+/* Modern bold social icons with subtle brand depth */
 export const LinkedInIcon: React.FC<IconProps> = ({
   className = '',
-  size = 16,
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
-    className={className}
-  >
-    <rect
-      x="2.5"
-      y="2.5"
-      width="19"
-      height="19"
-      rx="5"
-      stroke="currentColor"
-      strokeWidth={1.6}
-    />
-    <path
-      d="M8.1 10.6v5.9"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-    />
-    <circle cx="8.1" cy="7.7" r="1.05" fill="currentColor" />
-    <path
-      d="M11.9 16.5v-5.9m0 2.4c0-1.45 1.1-2.45 2.45-2.45 1.4 0 2.35 1 2.35 2.55v3.4"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-export const YouTubeIcon: React.FC<IconProps> = ({
-  className = '',
-  size = 16,
+  size = 18,
 }) => (
   <svg
     width={size}
@@ -198,23 +160,35 @@ export const YouTubeIcon: React.FC<IconProps> = ({
   >
     <rect
       x="2"
-      y="4.5"
+      y="2"
       width="20"
-      height="15"
+      height="20"
       rx="5"
+      fill="currentColor"
+      fillOpacity={0.16}
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.8}
     />
     <path
-      d="M10.4 9.15a.6.6 0 0 1 .9-.51l4.75 2.85a.6.6 0 0 1 0 1.02l-4.75 2.85a.6.6 0 0 1-.9-.51V9.15Z"
-      fill="currentColor"
+      d="M7.8 10.6v6.2"
+      stroke="currentColor"
+      strokeWidth={2.05}
+      strokeLinecap="round"
+    />
+    <circle cx="7.8" cy="7.45" r="1.2" fill="currentColor" />
+    <path
+      d="M11.7 16.8v-6.2m0 2.55c0-1.55 1.15-2.6 2.55-2.6 1.45 0 2.45 1.05 2.45 2.65v3.6"
+      stroke="currentColor"
+      strokeWidth={2.05}
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );
 
-export const FacebookIcon: React.FC<IconProps> = ({
+export const YouTubeIcon: React.FC<IconProps> = ({
   className = '',
-  size = 16,
+  size = 18,
 }) => (
   <svg
     width={size}
@@ -225,18 +199,50 @@ export const FacebookIcon: React.FC<IconProps> = ({
     className={className}
   >
     <rect
-      x="2.5"
-      y="2.5"
-      width="19"
-      height="19"
-      rx="5"
+      x="1.75"
+      y="4.25"
+      width="20.5"
+      height="15.5"
+      rx="5.2"
+      fill="currentColor"
+      fillOpacity={0.16}
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.8}
     />
     <path
-      d="M15.4 7.75h-1.6a1.8 1.8 0 0 0-1.8 1.8v9.95M9.5 13h5.4"
+      d="M10.1 8.85a.65.65 0 0 1 .98-.55l5.1 3.15a.65.65 0 0 1 0 1.1l-5.1 3.15a.65.65 0 0 1-.98-.55V8.85Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+export const FacebookIcon: React.FC<IconProps> = ({
+  className = '',
+  size = 18,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+    className={className}
+  >
+    <rect
+      x="2"
+      y="2"
+      width="20"
+      height="20"
+      rx="5"
+      fill="currentColor"
+      fillOpacity={0.16}
       stroke="currentColor"
-      strokeWidth={1.75}
+      strokeWidth={1.8}
+    />
+    <path
+      d="M15.7 7.5h-1.7a2 2 0 0 0-2 2v10.5M9.4 13.1h5.8"
+      stroke="currentColor"
+      strokeWidth={2.05}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -245,7 +251,7 @@ export const FacebookIcon: React.FC<IconProps> = ({
 
 export const InstagramIcon: React.FC<IconProps> = ({
   className = '',
-  size = 16,
+  size = 18,
 }) => (
   <svg
     width={size}
@@ -255,22 +261,32 @@ export const InstagramIcon: React.FC<IconProps> = ({
     aria-hidden="true"
     className={className}
   >
+    <defs>
+      <linearGradient id="ec-ig-brand-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#F58529" />
+        <stop offset="48%" stopColor="#DD2A7B" />
+        <stop offset="100%" stopColor="#8134AF" />
+      </linearGradient>
+    </defs>
     <rect
-      x="2.5"
-      y="2.5"
-      width="19"
-      height="19"
-      rx="5.5"
-      stroke="currentColor"
-      strokeWidth={1.6}
+      x="2"
+      y="2"
+      width="20"
+      height="20"
+      rx="5.8"
+      fill="url(#ec-ig-brand-grad)"
+      fillOpacity={0.18}
+      stroke="url(#ec-ig-brand-grad)"
+      strokeWidth={1.85}
     />
     <circle
       cx="12"
       cy="12"
-      r="4.1"
-      stroke="currentColor"
-      strokeWidth={1.65}
+      r="4.3"
+      stroke="url(#ec-ig-brand-grad)"
+      strokeWidth={1.9}
     />
-    <circle cx="17.25" cy="6.75" r="1.05" fill="currentColor" />
+    <circle cx="17.5" cy="6.5" r="1.25" fill="#F58529" />
   </svg>
 );
+

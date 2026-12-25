@@ -41,6 +41,7 @@ const FIREBASE_CONFIG = fs.existsSync(firebaseAppletConfigPath)
   ? (JSON.parse(fs.readFileSync(firebaseAppletConfigPath, 'utf8')) as {
       projectId?: string;
       firestoreDatabaseId?: string;
+      apiKey?: string;
     })
   : {};
 
@@ -52,6 +53,10 @@ const FIREBASE_DB_ID =
   process.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID?.trim() ||
   FIREBASE_CONFIG.firestoreDatabaseId ||
   '(default)';
+const FIREBASE_API_KEY =
+  process.env.VITE_FIREBASE_API_KEY?.trim() ||
+  FIREBASE_CONFIG.apiKey ||
+  '';
 const BOOTSTRAP_ADMIN_EMAIL = 'ashraf.soliman974@gmail.com';
 
 const GOOGLE_CERTS_URL =
@@ -188,6 +193,10 @@ const sanityWebhookBuckets = new Map<string, number[]>();
 const SANITY_ADMIN_WINDOW_MS = 60 * 1000;
 const SANITY_ADMIN_MAX_REQUESTS = 120;
 const sanityAdminBuckets = new Map<string, number[]>();
+
+const FIREBASE_HEALTH_WINDOW_MS = 60 * 1000;
+const FIREBASE_HEALTH_MAX_REQUESTS = 30;
+const firebaseHealthBuckets = new Map<string, number[]>();
 
 const SANITY_PROJECT_ID =
   process.env.SANITY_PROJECT_ID?.trim() || '3l3n1035';
@@ -535,6 +544,78 @@ async function startServer(): Promise<void> {
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });
+  });
+
+  app.get('/api/firebase/health', async (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (
+      isRateLimited(
+        clientIp,
+        firebaseHealthBuckets,
+        FIREBASE_HEALTH_WINDOW_MS,
+        FIREBASE_HEALTH_MAX_REQUESTS
+      )
+    ) {
+      res.status(429).json({ ok: false, error: 'rate_limited' });
+      return;
+    }
+
+    if (!FIREBASE_PROJECT_ID || !FIREBASE_API_KEY) {
+      res.status(500).json({ ok: false, configError: true });
+      return;
+    }
+
+    const targetDb = FIREBASE_DB_ID || '(default)';
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      FIREBASE_PROJECT_ID
+    )}/databases/${encodeURIComponent(
+      targetDb
+    )}/documents:runQuery?key=${encodeURIComponent(FIREBASE_API_KEY)}`;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          structuredQuery: {
+            from: [{ collectionId: 'fleet' }],
+            where: {
+              fieldFilter: {
+                field: { fieldPath: 'translationStatus' },
+                op: 'EQUAL',
+                value: { stringValue: 'reviewed' },
+              },
+            },
+            limit: 1,
+          },
+        }),
+        signal: controller.signal,
+      });
+
+      if (response.ok) {
+        res.json({ ok: true, reachable: true });
+        return;
+      }
+
+      const text = await response.text().catch(() => '');
+      if (
+        response.status === 403 &&
+        text.includes('PERMISSION_DENIED') &&
+        !text.includes('API_KEY_INVALID')
+      ) {
+        res.json({ ok: true, reachable: true });
+        return;
+      }
+
+      res.json({ ok: false, configError: true, status: response.status });
+    } catch {
+      res.json({ ok: false, unreachable: true });
+    } finally {
+      clearTimeout(timer);
+    }
   });
 
   app.post('/api/admin/translate', async (req: Request, res: Response) => {

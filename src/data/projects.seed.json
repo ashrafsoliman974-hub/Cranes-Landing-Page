@@ -81,7 +81,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 31.0442, "lng": 28.4979 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_el_dabaa_1798206269550.jpg",
       "detailsPending": true
     },
     {
@@ -100,7 +100,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.1066, "lng": 31.2244 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_rod_el_farag_1798206271698.jpg",
       "detailsPending": true
     },
     {
@@ -119,7 +119,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.0085, "lng": 31.1965 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_el_zomor_1798206270712.jpg",
       "detailsPending": true
     },
     {
@@ -138,7 +138,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.9781, "lng": 32.3338 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_bahr_el_baqar_1798206272731.jpg",
       "detailsPending": true
     },
     {
@@ -157,7 +157,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.3064, "lng": 31.7414 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_10th_ramadan_1798206289499.jpg",
       "detailsPending": true
     },
     {
@@ -176,7 +176,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.1684, "lng": 31.0692 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_north_giza_1798206288712.jpg",
       "detailsPending": true
     },
     {
@@ -195,7 +195,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 29.5931, "lng": 32.3414 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_el_sokhna_1798206289777.jpg",
       "detailsPending": true
     },
     {
@@ -214,7 +214,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 29.1167, "lng": 32.65 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_zafarana_1798206291005.jpg",
       "detailsPending": true
     },
     {
@@ -233,7 +233,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 31.2816, "lng": 32.1642 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_zohr_1798206309679.jpg",
       "detailsPending": true
     },
     {
@@ -252,7 +252,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.1456, "lng": 31.2947 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_mostorod_v2_1798206330850.jpg",
       "detailsPending": true
     },
     {
@@ -271,7 +271,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 29.9945, "lng": 31.1194 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_grand_egyptian_museum_1798206309468.jpg",
       "detailsPending": true
     },
     {
@@ -290,7 +290,7 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 24.9489, "lng": 34.7114 },
-      "imageUrl": "",
+      "imageUrl": "/src/assets/images/proj_sukari_1798206311471.jpg",
       "detailsPending": true
     }
   ]

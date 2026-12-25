@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Center Strip (between Brand Logo and LinkedIn / Contact icons) */}
-        <HeaderCraneStrip className="hidden md:flex flex-1 min-w-[240px] max-w-[490px] mx-1 lg:mx-3" />
+        <HeaderCraneStrip className="hidden md:flex flex-1 min-w-[260px] max-w-[560px] mx-1 lg:mx-3" />
 
         {/* End Edge (Left in AR, Right in EN/ZH): Direct Contact, Social Media, Language, Book CTA */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 shrink-0">

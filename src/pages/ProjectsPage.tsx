@@ -7,7 +7,6 @@ import { useLanguageSwitch } from '../components/LanguageRouter';
 import { LayoutShell } from '../components/LayoutShell';
 import { SeoHead } from '../components/SeoHead';
 import { DarkPanel } from '../components/template/DarkPanel';
-import { FramedImage } from '../components/template/FramedImage';
 import { PageHero } from '../components/template/PageHero';
 import { VerticalTabs, type TabItem } from '../components/template/VerticalTabs';
 import { MOTION_DURATION } from '../design-tokens/motion';
@@ -166,16 +165,62 @@ export const ProjectsPage: React.FC = () => {
                   return (
                     <article
                       key={project.id}
-                      className="border border-[var(--line)]/50 p-6 flex flex-col justify-between gap-4"
+                      className="group relative overflow-hidden border border-[var(--line)]/60 hover:border-[#DCAC3F]/80 transition-colors min-h-[310px] sm:min-h-[330px] flex flex-col justify-between p-5 sm:p-6 bg-[#0d0d0b]"
                     >
-                      <div className="space-y-3">
-                        {project.imageUrl && (
-                          <FramedImage
+                      {/* Full-bleed project image as the card background */}
+                      {project.imageUrl && (
+                        <>
+                          <img
                             src={project.imageUrl}
                             alt={title}
-                            aspectClass="aspect-[16/10]"
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                           />
+                          {/* Balanced scrim: keeps upper/center crane & CRANES logo vivid while ensuring crisp text contrast below */}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0"
+                            style={{
+                              background:
+                                'linear-gradient(180deg, rgba(8,10,12,0.52) 0%, rgba(8,10,12,0.16) 36%, rgba(8,10,12,0.72) 66%, rgba(8,10,12,0.94) 100%)',
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {/* Top index & sector bar */}
+                      <div className="relative z-10 flex items-center justify-between gap-2 text-xs text-neutral-100 tabular-nums">
+                        <div className="flex items-center gap-2 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                          <span className="text-[#FDE047] font-bold">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span aria-hidden="true" className="text-white/60">·</span>
+                          <span className="font-medium text-white/95">
+                            {sectorTitleMap[project.sector]}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Bottom content overlay: title, location, description, gallery & coordinates */}
+                      <div className="relative z-10 mt-auto pt-20 space-y-2.5">
+                        <h2 className="text-base sm:text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] leading-snug">
+                          {title}
+                        </h2>
+
+                        {locationText && (
+                          <p className="text-xs font-medium text-[#FDE047] drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+                            {locationText}
+                          </p>
                         )}
+
+                        {summary && (
+                          <p className="text-xs text-neutral-100/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+                            {summary}
+                          </p>
+                        )}
+
                         {project.galleryUrls && project.galleryUrls.length > 0 && (
                           <div className="grid grid-cols-4 gap-1.5 pt-1">
                             {project.galleryUrls.slice(0, 4).map((url, gIdx) => (
@@ -188,42 +233,19 @@ export const ProjectsPage: React.FC = () => {
                                 loading="lazy"
                                 decoding="async"
                                 referrerPolicy="no-referrer"
-                                className="w-full h-11 object-cover border border-[var(--line)]/40"
+                                className="w-full h-11 object-cover border border-white/25"
                               />
                             ))}
                           </div>
                         )}
-                        <div className="flex items-center gap-2 text-xs text-neutral-400 tabular-nums">
-                          <span className="text-[var(--accent-gold)] font-medium">
-                            {String(idx + 1).padStart(2, '0')}
+
+                        <div className="pt-3 border-t border-white/20 flex items-center justify-between gap-2 text-[11px] text-neutral-200 tabular-nums">
+                          <span>{t('projects.coordinatesLabel')}</span>
+                          <span dir="ltr" className="font-mono text-white/90">
+                            {project.coordinates.lat.toFixed(3)},{' '}
+                            {project.coordinates.lng.toFixed(3)}
                           </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{sectorTitleMap[project.sector]}</span>
                         </div>
-
-                        <h2 className="text-base font-bold text-[var(--white)]">
-                          {title}
-                        </h2>
-
-                        {locationText && (
-                          <p className="text-xs text-[var(--accent-gold)]">
-                            {locationText}
-                          </p>
-                        )}
-
-                        {summary && (
-                          <p className="text-xs text-neutral-300 leading-relaxed">
-                            {summary}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="pt-3 border-t border-[var(--line)]/30 flex items-center justify-between gap-2 text-[11px] text-neutral-400 tabular-nums">
-                        <span>{t('projects.coordinatesLabel')}</span>
-                        <span dir="ltr" className="font-mono">
-                          {project.coordinates.lat.toFixed(3)},{' '}
-                          {project.coordinates.lng.toFixed(3)}
-                        </span>
                       </div>
                     </article>
                   );

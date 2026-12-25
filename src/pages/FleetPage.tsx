@@ -4,6 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Box } from 'lucide-react';
 import { Crane3DViewerOverlay } from '../components/crane3d/Crane3DViewerOverlay';
+import {
+  FleetCapacityFilter,
+  matchesTonnageRange,
+  parseCraneTonnage,
+} from '../components/FleetCapacityFilter';
 import { ArrowIcon } from '../components/Icons';
 import { useLanguageSwitch } from '../components/LanguageRouter';
 import { LayoutShell } from '../components/LayoutShell';
@@ -50,6 +55,8 @@ export const FleetPage: React.FC = () => {
     capacityLabel?: string;
     bookingHref?: string;
   } | null>(null);
+  const [capacityRange, setCapacityRange] = useState<[number, number] | null>(null);
+  const [scopeAllFleet, setScopeAllFleet] = useState(false);
 
   useEffect(() => {
     if (location.hash === '#calculator') {
@@ -68,6 +75,7 @@ export const FleetPage: React.FC = () => {
       ? (id as FleetCategoryId)
       : 'crawler';
     setActiveCategory(next);
+    setScopeAllFleet(false);
     navigate(`${location.pathname}#${next}`, { replace: true });
   };
 
@@ -83,12 +91,46 @@ export const FleetPage: React.FC = () => {
 
   const currentMetaTitle = resolvePublicText(currentMeta.title, currentLang);
 
-  const categoryItems = useMemo(
+  const tonnageBounds = useMemo(() => {
+    let min = Infinity;
+    let max = -Infinity;
+    for (const item of items) {
+      const parsed = parseCraneTonnage(item.capacity);
+      if (!parsed) continue;
+      if (parsed.min < min) min = parsed.min;
+      if (parsed.max > max) max = parsed.max;
+    }
+    if (!Number.isFinite(min) || !Number.isFinite(max)) {
+      return { min: 0, max: 800 };
+    }
+    return {
+      min: Math.max(0, Math.floor(min / 50) * 50),
+      max: Math.max(50, Math.ceil(max / 50) * 50),
+    };
+  }, [items]);
+
+  const filterMin = capacityRange
+    ? Math.max(tonnageBounds.min, Math.min(capacityRange[0], tonnageBounds.max))
+    : tonnageBounds.min;
+  const filterMax = capacityRange
+    ? Math.min(tonnageBounds.max, Math.max(capacityRange[1], tonnageBounds.min))
+    : tonnageBounds.max;
+
+  const baseItems = useMemo(
     () =>
-      items
-        .filter((item) => item.category === activeCategory)
-        .sort((a, b) => a.order - b.order),
-    [items, activeCategory]
+      (scopeAllFleet
+        ? [...items]
+        : items.filter((item) => item.category === activeCategory)
+      ).sort((a, b) => a.order - b.order),
+    [items, activeCategory, scopeAllFleet]
+  );
+
+  const filteredItems = useMemo(
+    () =>
+      baseItems.filter((item) =>
+        matchesTonnageRange(item.capacity, filterMin, filterMax)
+      ),
+    [baseItems, filterMin, filterMax]
   );
 
   return (
@@ -167,6 +209,21 @@ export const FleetPage: React.FC = () => {
                 </Link>
               </div>
             </div>
+
+            <div className="mt-6">
+              <FleetCapacityFilter
+                boundsMin={tonnageBounds.min}
+                boundsMax={tonnageBounds.max}
+                valueMin={filterMin}
+                valueMax={filterMax}
+                onChange={(nextMin, nextMax) => setCapacityRange([nextMin, nextMax])}
+                onReset={() => setCapacityRange(null)}
+                scopeAll={scopeAllFleet}
+                onToggleScopeAll={setScopeAllFleet}
+                matchedCount={filteredItems.length}
+                totalInScope={baseItems.length}
+              />
+            </div>
           </div>
 
           <div className="relative pt-6">
@@ -174,15 +231,19 @@ export const FleetPage: React.FC = () => {
             <div className="relative z-10 px-6 sm:px-10 lg:px-14">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeCategory}
+                  key={scopeAllFleet ? 'all' : activeCategory}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: MOTION_DURATION.tabCrossfade }}
                 >
-                {categoryItems.length > 0 ? (
-                  <CardCarousel ariaLabel={currentMetaTitle}>
-                    {categoryItems.map((item, idx) => (
+                {filteredItems.length > 0 ? (
+                  <CardCarousel
+                    ariaLabel={
+                      scopeAllFleet ? t('fleet.capacityFilter.scopeAll') : currentMetaTitle
+                    }
+                  >
+                    {filteredItems.map((item, idx) => (
                       <motion.div
                         key={item.id}
                         initial={{ opacity: 0, y: 18 }}
@@ -265,6 +326,22 @@ export const FleetPage: React.FC = () => {
                       </motion.div>
                     ))}
                   </CardCarousel>
+                ) : baseItems.length > 0 ? (
+                  <div className="border border-[var(--line)]/50 p-8 bg-[var(--black)]/40 max-w-xl space-y-4">
+                    <p className="text-sm text-neutral-300 leading-relaxed">
+                      {t('fleet.capacityFilter.noMatch', {
+                        min: filterMin,
+                        max: filterMax,
+                      })}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setCapacityRange(null)}
+                      className="inline-flex items-center gap-2 text-xs text-[var(--accent-gold)] border-b border-[var(--accent-gold)] pb-1 hover:text-[var(--white)] hover:border-[var(--white)] transition-colors cursor-pointer"
+                    >
+                      <span>{t('fleet.capacityFilter.reset')}</span>
+                    </button>
+                  </div>
                 ) : (
                   <div className="border border-[var(--line)]/50 p-8 bg-[var(--black)]/40 max-w-xl space-y-4">
                     <p className="text-sm text-neutral-300 leading-relaxed">

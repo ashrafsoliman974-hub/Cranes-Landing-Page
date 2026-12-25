@@ -44,32 +44,32 @@ const ACCENT_CLASSES: Record<
     icon: 'text-[#1DA851]',
   },
   linkedin: {
-    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
+    base: 'border-[#2E90FA]/60 bg-[#0A66C2]/20 text-[#2E90FA]',
     hover:
-      'hover:border-[#0A66C2]/80 hover:bg-[#0A66C2]/15 hover:text-[#0A66C2] hover:shadow-[0_6px_20px_-4px_rgba(10,102,194,0.35)]',
-    ring: 'border-[#0A66C2]',
-    icon: 'text-current',
+      'hover:border-[#2E90FA] hover:bg-[#0A66C2]/32 hover:shadow-[0_8px_24px_-4px_rgba(46,144,250,0.55)]',
+    ring: 'border-[#2E90FA]',
+    icon: 'text-[#2E90FA]',
   },
   youtube: {
-    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
+    base: 'border-[#FF3B5C]/60 bg-[#FF0033]/18 text-[#FF3B5C]',
     hover:
-      'hover:border-[#FF0033]/80 hover:bg-[#FF0033]/15 hover:text-[#E11D48] hover:shadow-[0_6px_20px_-4px_rgba(255,0,51,0.3)]',
-    ring: 'border-[#E11D48]',
-    icon: 'text-current',
+      'hover:border-[#FF3B5C] hover:bg-[#FF0033]/30 hover:shadow-[0_8px_24px_-4px_rgba(255,59,92,0.55)]',
+    ring: 'border-[#FF3B5C]',
+    icon: 'text-[#FF3B5C]',
   },
   facebook: {
-    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
+    base: 'border-[#3B82F6]/60 bg-[#1877F2]/20 text-[#3B82F6]',
     hover:
-      'hover:border-[#1877F2]/80 hover:bg-[#1877F2]/15 hover:text-[#1877F2] hover:shadow-[0_6px_20px_-4px_rgba(24,119,242,0.35)]',
-    ring: 'border-[#1877F2]',
-    icon: 'text-current',
+      'hover:border-[#3B82F6] hover:bg-[#1877F2]/32 hover:shadow-[0_8px_24px_-4px_rgba(59,130,246,0.55)]',
+    ring: 'border-[#3B82F6]',
+    icon: 'text-[#3B82F6]',
   },
   instagram: {
-    base: 'border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--white)]/85',
+    base: 'border-[#E1306C]/60 bg-gradient-to-tr from-[#F58529]/20 via-[#DD2A7B]/20 to-[#8134AF]/20 text-[#F472B6]',
     hover:
-      'hover:border-[#E1306C]/80 hover:bg-gradient-to-tr hover:from-[#F58529]/15 hover:via-[#DD2A7B]/15 hover:to-[#8134AF]/15 hover:text-[#DB2777] hover:shadow-[0_6px_20px_-4px_rgba(225,48,108,0.3)]',
-    ring: 'border-[#DB2777]',
-    icon: 'text-current',
+      'hover:border-[#E1306C] hover:from-[#F58529]/34 hover:via-[#DD2A7B]/34 hover:to-[#8134AF]/34 hover:shadow-[0_8px_24px_-4px_rgba(225,48,108,0.55)]',
+    ring: 'border-[#E1306C]',
+    icon: 'text-[#E1306C]',
   },
 };
 
@@ -85,8 +85,8 @@ interface InteractiveIconLinkProps {
 }
 
 const SIZE_CLASSES = {
-  sm: 'w-8 h-8 rounded-lg',
-  md: 'w-9 h-9 rounded-xl',
+  sm: 'w-9 h-9 rounded-xl',
+  md: 'w-11 h-11 rounded-xl',
   lg: 'w-12 h-12 rounded-2xl',
 };
 
@@ -261,10 +261,10 @@ export const SocialMediaBar: React.FC<SocialMediaBarProps> = ({
     t('whatsapp.prefill')
   )}`;
 
-  const iconSize = size === 'sm' ? 15 : 16;
+  const iconSize = size === 'sm' ? 18 : 21;
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-2 sm:gap-2.5 ${className}`}>
       {showDirectContacts && (
         <>
           <InteractiveIconLink

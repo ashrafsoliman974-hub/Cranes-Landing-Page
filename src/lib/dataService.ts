@@ -480,6 +480,10 @@ export async function fetchReviewedProjects(): Promise<ProjectItem[]> {
               data.galleryUrls.map((u: unknown) => resolveMediaUrl(String(u ?? '')))
             )
           : [];
+        const seedMatch = (projectsSeed.projects as ProjectItem[]).find(
+          (p) => p.id === d.id
+        );
+        const rawImageUrl = String(data.imageUrl ?? '').trim();
         return {
           id: d.id,
           sector: String(data.sector ?? ''),
@@ -508,7 +512,9 @@ export async function fetchReviewedProjects(): Promise<ProjectItem[]> {
             lat: Number(data.lat ?? 30.0444),
             lng: Number(data.lng ?? 31.2357),
           },
-          imageUrl: await resolveMediaUrl(String(data.imageUrl ?? '')),
+          imageUrl: rawImageUrl
+            ? await resolveMediaUrl(rawImageUrl)
+            : seedMatch?.imageUrl ?? '',
           galleryUrls: rawGalleryUrls.filter(Boolean),
           detailsPending: Boolean(data.detailsPending),
           order: Number(data.order ?? idx + 1),

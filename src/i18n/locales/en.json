@@ -153,6 +153,19 @@
       "hint": "Drag to orbit · Scroll to zoom · H to toggle controls · Esc to close"
     },
     "categoryEmptyNote": "Detailed model specifications for this category are to be added.",
+    "capacityFilter": {
+      "title": "Capacity Filter",
+      "minLabel": "Minimum tonnage",
+      "maxLabel": "Maximum tonnage",
+      "showingCount": "{{matched}} of {{total}} models",
+      "scopeCategory": "This Category",
+      "scopeAll": "All Fleet",
+      "reset": "Reset",
+      "noMatch": "No crane models match {{min}}T – {{max}}T in this view.",
+      "presets": {
+        "all": "All"
+      }
+    },
     "availability": {
       "available": "Available",
       "on-project": "On Project",
