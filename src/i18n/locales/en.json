@@ -317,7 +317,8 @@
       "map": "MAP VIEW"
     },
     "allSectors": "All Sectors",
-    "coordinatesLabel": "Coordinates"
+    "coordinatesLabel": "Coordinates",
+    "viewOnMap": "View on Map"
   },
   "sheq": {
     "title": "SHEQ",

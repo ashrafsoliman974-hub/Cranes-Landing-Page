@@ -23,6 +23,7 @@ interface GoogleMapViewProps {
   defaultCenter?: { lat: number; lng: number };
   defaultZoom?: number;
   heightClass?: string;
+  focusedPinId?: string | null;
 }
 
 const MarkerItem: React.FC<{
@@ -69,10 +70,25 @@ export const GoogleMapView: React.FC<GoogleMapViewProps> = ({
   defaultCenter = { lat: 30.0444, lng: 31.2357 },
   defaultZoom = 6,
   heightClass = 'h-[440px]',
+  focusedPinId = null,
 }) => {
   const { t } = useTranslation();
   const { currentLang } = useLanguageSwitch();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(focusedPinId);
+
+  React.useEffect(() => {
+    if (focusedPinId) {
+      setSelectedId(focusedPinId);
+    }
+  }, [focusedPinId]);
+
+  const focusedPin = focusedPinId
+    ? pins.find((p) => p.id === focusedPinId)
+    : undefined;
+  const resolvedCenter = focusedPin
+    ? { lat: focusedPin.lat, lng: focusedPin.lng }
+    : defaultCenter;
+  const resolvedZoom = focusedPin ? Math.max(defaultZoom, 10) : defaultZoom;
 
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
 
@@ -83,20 +99,27 @@ export const GoogleMapView: React.FC<GoogleMapViewProps> = ({
       >
         <div className="text-xs text-neutral-400">{t('map.apiKeyNotice')}</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto py-4">
-          {pins.map((p) => (
-            <div
-              key={p.id}
-              className="border border-[var(--line)]/50 p-3 text-xs space-y-1"
-            >
-              <div className="font-semibold text-[var(--white)]">{p.title}</div>
-              {p.subtitle && (
-                <div className="text-neutral-400">{p.subtitle}</div>
-              )}
-              <div className="font-mono text-[var(--accent-gold)]" dir="ltr">
-                {p.lat.toFixed(4)}, {p.lng.toFixed(4)}
+          {pins.map((p) => {
+            const isFocused = focusedPinId === p.id;
+            return (
+              <div
+                key={p.id}
+                className={`border p-3 text-xs space-y-1 transition-colors ${
+                  isFocused
+                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)]/10'
+                    : 'border-[var(--line)]/50'
+                }`}
+              >
+                <div className="font-semibold text-[var(--white)]">{p.title}</div>
+                {p.subtitle && (
+                  <div className="text-neutral-400">{p.subtitle}</div>
+                )}
+                <div className="font-mono text-[var(--accent-gold)]" dir="ltr">
+                  {p.lat.toFixed(4)}, {p.lng.toFixed(4)}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     );
@@ -113,9 +136,10 @@ export const GoogleMapView: React.FC<GoogleMapViewProps> = ({
         region="EG"
       >
         <GoogleMap
+          key={focusedPinId || 'default'}
           mapId="DEMO_MAP_ID"
-          defaultCenter={defaultCenter}
-          defaultZoom={defaultZoom}
+          defaultCenter={resolvedCenter}
+          defaultZoom={resolvedZoom}
           gestureHandling="greedy"
           disableDefaultUI={false}
           internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}

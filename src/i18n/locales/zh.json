@@ -317,7 +317,8 @@
       "map": "地图视图"
     },
     "allSectors": "全部行业",
-    "coordinatesLabel": "地理坐标"
+    "coordinatesLabel": "地理坐标",
+    "viewOnMap": "在地图上查看"
   },
   "sheq": {
     "title": "SHEQ",

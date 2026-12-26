@@ -51,12 +51,9 @@ export const auth: Auth = getAuth(app);
 
 function createFirestoreInstance(): Firestore {
   const settings = {
-    // Use HTTPS long-polling with a 5s flush window (min allowed: 5s) so buffering
-    // proxies/iframes flush before Firestore's 10s online-state timeout fires.
-    experimentalForceLongPolling: true,
-    experimentalLongPollingOptions: {
-      timeoutSeconds: 5,
-    },
+    // Auto-detect buffering proxies instead of forcing XHR long-polling with an
+    // aggressive 5s timeout, which caused premature disconnects and 10s offline errors.
+    experimentalAutoDetectLongPolling: true,
     ignoreUndefinedProperties: true,
   };
   try {
@@ -73,11 +70,15 @@ function createFirestoreInstance(): Firestore {
 export const db: Firestore = createFirestoreInstance();
 export const storage: FirebaseStorage = getStorage(app);
 
-let connectionChecked = false;
+export type FirestoreReachability = 'ok' | 'config_error' | 'unreachable';
 
-async function probeFirestoreRestReachability(): Promise<
-  'ok' | 'config_error' | 'unreachable'
-> {
+let connectionChecked = false;
+let reachabilityCache: { status: FirestoreReachability; checkedAt: number } | null =
+  null;
+let inflightReachability: Promise<FirestoreReachability> | null = null;
+const UNREACHABLE_TTL_MS = 60_000;
+
+async function probeFirestoreRestReachability(): Promise<FirestoreReachability> {
   const targetDb = databaseId || '(default)';
   const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
     firebaseConfig.projectId
@@ -85,7 +86,7 @@ async function probeFirestoreRestReachability(): Promise<
     firebaseConfig.apiKey
   )}`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
+  const timer = setTimeout(() => controller.abort(), 3500);
   try {
     const response = await fetch(url, {
       method: 'POST',
@@ -130,9 +131,31 @@ async function probeFirestoreRestReachability(): Promise<
   }
 }
 
-async function probeServerFirebaseHealth(): Promise<
-  'ok' | 'config_error' | 'unreachable'
-> {
+export async function getFirestoreReachability(): Promise<FirestoreReachability> {
+  if (reachabilityCache) {
+    const age = Date.now() - reachabilityCache.checkedAt;
+    if (reachabilityCache.status !== 'unreachable' || age < UNREACHABLE_TTL_MS) {
+      return reachabilityCache.status;
+    }
+  }
+  if (!inflightReachability) {
+    inflightReachability = probeFirestoreRestReachability()
+      .then((status) => {
+        reachabilityCache = { status, checkedAt: Date.now() };
+        return status;
+      })
+      .finally(() => {
+        inflightReachability = null;
+      });
+  }
+  return inflightReachability;
+}
+
+export async function canReachFirestoreFromBrowser(): Promise<boolean> {
+  return (await getFirestoreReachability()) === 'ok';
+}
+
+async function probeServerFirebaseHealth(): Promise<FirestoreReachability> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
   try {
@@ -161,6 +184,28 @@ async function probeServerFirebaseHealth(): Promise<
 export async function testConnection(): Promise<void> {
   if (connectionChecked) return;
   connectionChecked = true;
+
+  const restStatus = await getFirestoreReachability();
+  if (restStatus === 'config_error') {
+    console.error('Please check your Firebase configuration.');
+    return;
+  }
+  if (restStatus === 'unreachable') {
+    const serverStatus = await probeServerFirebaseHealth();
+    if (serverStatus === 'config_error') {
+      console.error('Please check your Firebase configuration.');
+    } else if (serverStatus === 'ok') {
+      console.warn(
+        'Firebase backend is healthy and reachable from the server, but this browser could not reach firestore.googleapis.com directly (check network, firewall, VPN, or browser extensions). Public pages will use bundled data.'
+      );
+    } else {
+      console.warn(
+        'Cloud Firestore is temporarily unreachable from this device. Public pages will use bundled data until connectivity returns.'
+      );
+    }
+    return;
+  }
+
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
@@ -168,29 +213,9 @@ export async function testConnection(): Promise<void> {
       error instanceof Error &&
       error.message.includes('the client is offline')
     ) {
-      const restStatus = await probeFirestoreRestReachability();
-      if (restStatus === 'ok') {
-        console.warn(
-          'Firestore REST endpoint is reachable, but the real-time stream timed out in this network environment. Using fallback data until streaming connects.'
-        );
-        return;
-      }
-      if (restStatus === 'config_error') {
-        console.error('Please check your Firebase configuration.');
-        return;
-      }
-      const serverStatus = await probeServerFirebaseHealth();
-      if (serverStatus === 'config_error') {
-        console.error('Please check your Firebase configuration.');
-      } else if (serverStatus === 'ok') {
-        console.warn(
-          'Firebase backend is healthy and reachable from the server, but this browser could not reach firestore.googleapis.com directly (check network, firewall, VPN, or browser extensions). Public pages will use bundled data.'
-        );
-      } else {
-        console.warn(
-          'Cloud Firestore is temporarily unreachable from this device. Public pages will use bundled data until connectivity returns.'
-        );
-      }
+      console.warn(
+        'Firestore REST endpoint is reachable, but the real-time stream timed out in this network environment. Using fallback data until streaming connects.'
+      );
     }
   }
 }

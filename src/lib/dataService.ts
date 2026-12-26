@@ -14,7 +14,7 @@ import contentSeed from '../data/content.seed.json';
 import fleetSeed from '../data/fleet.seed.json';
 import { MEDIA_GALLERY_ITEMS, MEDIA_HERO_BG } from '../data/media.seed';
 import projectsSeed from '../data/projects.seed.json';
-import { db, storage } from './firebase';
+import { canReachFirestoreFromBrowser, db, storage } from './firebase';
 import { handleFirestoreError, OperationType } from './firestoreErrors';
 import type {
   ArticleItem,
@@ -154,6 +154,9 @@ export function getDefaultSiteSettings(): PublicSiteSettings {
 
 export async function fetchPublicSiteSettings(): Promise<PublicSiteSettings> {
   const defaults = getDefaultSiteSettings();
+  if (!(await canReachFirestoreFromBrowser())) {
+    return defaults;
+  }
   try {
     const snap = await getDoc(doc(db, 'settings', 'public'));
     if (!snap.exists()) {
@@ -353,6 +356,9 @@ export async function fetchPublicSiteSettings(): Promise<PublicSiteSettings> {
 }
 
 export async function fetchReviewedFleetCategories(): Promise<FleetCategoryMeta[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return fleetSeed.categories as FleetCategoryMeta[];
+  }
   try {
     const q = query(
       collection(db, 'fleet_categories'),
@@ -388,6 +394,9 @@ export async function fetchReviewedFleetCategories(): Promise<FleetCategoryMeta[
 }
 
 export async function fetchReviewedFleet(): Promise<FleetItem[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return fleetSeed.items as FleetItem[];
+  }
   const path = 'fleet';
   try {
     const q = query(
@@ -403,13 +412,19 @@ export async function fetchReviewedFleet(): Promise<FleetItem[]> {
         const data = d.data();
         const docStatus: TranslationStatus =
           data.translationStatus === 'draft' ? 'draft' : 'reviewed';
+        const seedMatch = (fleetSeed.items as FleetItem[]).find(
+          (item) => item.id === d.id
+        );
+        const rawImageUrl = String(data.imageUrl ?? '').trim();
         return {
           id: d.id,
           category: data.category,
           brand: String(data.brand ?? ''),
           model: String(data.model ?? ''),
           capacity: String(data.capacity ?? ''),
-          imageUrl: await resolveMediaUrl(String(data.imageUrl ?? '')),
+          imageUrl: rawImageUrl
+            ? await resolveMediaUrl(rawImageUrl)
+            : seedMatch?.imageUrl ?? '',
           availability:
             data.availability === 'on-project' || data.availability === 'maintenance'
               ? data.availability
@@ -427,6 +442,9 @@ export async function fetchReviewedFleet(): Promise<FleetItem[]> {
 }
 
 export async function fetchReviewedProjectSectors(): Promise<ProjectSectorMeta[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return projectsSeed.sectors as ProjectSectorMeta[];
+  }
   try {
     const q = query(
       collection(db, 'sectors'),
@@ -460,6 +478,9 @@ export async function fetchReviewedProjectSectors(): Promise<ProjectSectorMeta[]
 }
 
 export async function fetchReviewedProjects(): Promise<ProjectItem[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return projectsSeed.projects as ProjectItem[];
+  }
   const path = 'projects';
   try {
     const q = query(
@@ -529,6 +550,9 @@ export async function fetchReviewedProjects(): Promise<ProjectItem[]> {
 }
 
 export async function fetchReviewedServices(): Promise<ServiceItem[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return contentSeed.services as ServiceItem[];
+  }
   try {
     const q = query(
       collection(db, 'services'),
@@ -569,6 +593,9 @@ export async function fetchReviewedServices(): Promise<ServiceItem[]> {
 }
 
 export async function fetchReviewedGallery(): Promise<GalleryItem[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return MEDIA_GALLERY_ITEMS as GalleryItem[];
+  }
   try {
     const q = query(
       collection(db, 'gallery'),
@@ -607,6 +634,9 @@ export async function fetchReviewedGallery(): Promise<GalleryItem[]> {
 }
 
 export async function fetchReviewedArticles(): Promise<ArticleItem[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return contentSeed.articles as ArticleItem[];
+  }
   try {
     const q = query(
       collection(db, 'articles'),
@@ -687,6 +717,9 @@ export async function fetchReviewedArticleBySlug(
 ): Promise<ArticleItem | undefined> {
   const cleanSlug = slug.trim();
   if (!cleanSlug) return undefined;
+  if (!(await canReachFirestoreFromBrowser())) {
+    return (contentSeed.articles as ArticleItem[]).find((a) => a.slug === cleanSlug);
+  }
   try {
     const snap = await getDoc(doc(db, 'articles', cleanSlug));
     if (snap.exists()) {
@@ -753,6 +786,9 @@ export async function fetchReviewedArticleBySlug(
 }
 
 export async function fetchReviewedTestimonials(): Promise<TestimonialItem[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return contentSeed.testimonials as TestimonialItem[];
+  }
   try {
     const q = query(
       collection(db, 'testimonials'),
@@ -794,6 +830,9 @@ export async function fetchReviewedTestimonials(): Promise<TestimonialItem[]> {
 }
 
 export async function fetchReviewedFaqs(): Promise<FaqItem[]> {
+  if (!(await canReachFirestoreFromBrowser())) {
+    return contentSeed.faqs as FaqItem[];
+  }
   try {
     const q = query(
       collection(db, 'faqs'),

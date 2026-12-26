@@ -105,21 +105,21 @@
     },
     {
       "id": "el-zomor-canal",
-      "sector": "water-wastewater",
+      "sector": "roads-bridges",
       "name": {
-        "ar": "مشروع ترعة الزمر",
-        "en": "El Zomor Canal",
-        "zh": "祖穆尔运河项目",
+        "ar": "مشروع محور ترعة الزمر",
+        "en": "El Zomor Canal Axis",
+        "zh": "祖穆尔运河轴线桥梁项目",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "summary": {
-        "ar": "أعمال البنية التحتية والرفع لمشروع ترعة الزمر (التفاصيل قيد الإضافة).",
-        "en": "Water and infrastructure crane works along El Zomor Canal (details to be added).",
-        "zh": "祖穆尔运河水利基础设施起重机作业（详细信息待补充）。",
+        "ar": "أعمال الرفع الثقيل وتركيب الكمرات لمشروع محور ترعة الزمر ضمن قطاع الطرق والأنفاق والكباري (التفاصيل قيد الإضافة).",
+        "en": "Heavy crane lifting and bridge girder installation along the El Zomor Canal Axis corridor (details to be added).",
+        "zh": "祖穆尔运河轴线道路与桥梁走廊重型吊装及梁体安装作业（详细信息待补充）。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.0085, "lng": 31.1965 },
-      "imageUrl": "/src/assets/images/proj_el_zomor_1798206270712.jpg",
+      "imageUrl": "/src/assets/images/proj_el_zomor_axis_v2_1798319402301.jpg",
       "detailsPending": true
     },
     {

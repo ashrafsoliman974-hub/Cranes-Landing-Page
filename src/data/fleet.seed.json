@@ -3,7 +3,7 @@
     {
       "id": "crawler",
       "totalCount": 19,
-      "capacityRange": "150T – 800T",
+      "capacityRange": "40T – 800T",
       "title": {
         "ar": "أوناش زاحفة",
         "en": "Crawler Cranes",
@@ -14,7 +14,7 @@
     {
       "id": "all-terrain",
       "totalCount": 15,
-      "capacityRange": "100T – 500T",
+      "capacityRange": "30T – 500T",
       "title": {
         "ar": "أوناش جميع التضاريس",
         "en": "All Terrain Cranes",
@@ -25,7 +25,7 @@
     {
       "id": "lattice-boom",
       "totalCount": 4,
-      "capacityRange": "",
+      "capacityRange": "220T – 750T",
       "title": {
         "ar": "أوناش بذراع شبكي",
         "en": "Lattice Boom Cranes",
@@ -36,7 +36,7 @@
     {
       "id": "truck-mounted",
       "totalCount": 4,
-      "capacityRange": "",
+      "capacityRange": "50T – 130T",
       "title": {
         "ar": "أوناش محملة على شاحنات",
         "en": "Truck Mounted Cranes",
@@ -47,7 +47,7 @@
     {
       "id": "rough-terrain",
       "totalCount": 5,
-      "capacityRange": "",
+      "capacityRange": "36T – 100T",
       "title": {
         "ar": "أوناش للطرق الوعرة",
         "en": "Rough Terrain Cranes",
@@ -63,7 +63,7 @@
       "brand": "DEMAG",
       "model": "XGC800-1",
       "capacity": "800T",
-      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "imageUrl": "/src/assets/images/fleet_crawler_demag_1798320213471.jpg",
       "order": 1,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     },
@@ -73,7 +73,7 @@
       "brand": "LIEBHERR",
       "model": "LR1650",
       "capacity": "650/800T",
-      "imageUrl": "/src/assets/images/crane_media_hero_1795666344039.webp",
+      "imageUrl": "/src/assets/images/fleet_crawler_liebherr_1798320231674.jpg",
       "order": 2,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     },
@@ -83,7 +83,7 @@
       "brand": "DEMAG",
       "model": "CC2800-1",
       "capacity": "600T",
-      "imageUrl": "/src/assets/images/crane_gallery_rigging_1795666344959.webp",
+      "imageUrl": "/src/assets/images/fleet_crawler_demag_1798320213471.jpg",
       "order": 3,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     },
@@ -93,7 +93,7 @@
       "brand": "LIEBHERR",
       "model": "LR1400/2",
       "capacity": "400T",
-      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "imageUrl": "/src/assets/images/fleet_crawler_liebherr_1798320231674.jpg",
       "order": 4,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     },
@@ -103,7 +103,7 @@
       "brand": "DEMAG",
       "model": "CC1200",
       "capacity": "250/300T",
-      "imageUrl": "/src/assets/images/crane_gallery_port_1795666345523.webp",
+      "imageUrl": "/src/assets/images/fleet_crawler_red_1798320264528.jpg",
       "order": 5,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     },
@@ -113,8 +113,18 @@
       "brand": "DEMAG",
       "model": "CC1100",
       "capacity": "220/250T",
-      "imageUrl": "/src/assets/images/crane_media_hero_1795666344039.webp",
+      "imageUrl": "/src/assets/images/fleet_crawler_demag_1798320213471.jpg",
       "order": 6,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "sumitomo-ls-578hd",
+      "category": "crawler",
+      "brand": "Sumitomo",
+      "model": "LS-578HD",
+      "capacity": "200T",
+      "imageUrl": "/src/assets/images/fleet_crawler_red_1798320264528.jpg",
+      "order": 7,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     },
     {
@@ -123,8 +133,8 @@
       "brand": "LIEBHERR",
       "model": "LR1160",
       "capacity": "160T",
-      "imageUrl": "/src/assets/images/crane_gallery_rigging_1795666344959.webp",
-      "order": 7,
+      "imageUrl": "/src/assets/images/fleet_crawler_liebherr_1798320231674.jpg",
+      "order": 8,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     },
     {
@@ -133,8 +143,388 @@
       "brand": "LIEBHERR",
       "model": "LR1200",
       "capacity": "150T",
-      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "imageUrl": "/src/assets/images/fleet_crawler_liebherr_1798320231674.jpg",
+      "order": 9,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "sumitomo-ls-568hd",
+      "category": "crawler",
+      "brand": "Sumitomo",
+      "model": "LS-568HD",
+      "capacity": "150T",
+      "imageUrl": "/src/assets/images/fleet_crawler_red_1798320264528.jpg",
+      "order": 10,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "hitachi-chb",
+      "category": "crawler",
+      "brand": "HITACHI",
+      "model": "CHB",
+      "capacity": "150T",
+      "imageUrl": "/src/assets/images/fleet_crawler_red_1798320264528.jpg",
+      "order": 11,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "hitachi-ch135",
+      "category": "crawler",
+      "brand": "HITACHI",
+      "model": "CH135",
+      "capacity": "135T",
+      "imageUrl": "/src/assets/images/fleet_crawler_red_1798320264528.jpg",
+      "order": 12,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "gottwald-kh500-3",
+      "category": "crawler",
+      "brand": "GOTTWALD",
+      "model": "KH500-3",
+      "capacity": "130T",
+      "imageUrl": "/src/assets/images/fleet_crawler_demag_1798320213471.jpg",
+      "order": 13,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "hitachi-ch100",
+      "category": "crawler",
+      "brand": "HITACHI",
+      "model": "CH100",
+      "capacity": "100T",
+      "imageUrl": "/src/assets/images/fleet_crawler_red_1798320264528.jpg",
+      "order": 14,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "gottwald-rk100",
+      "category": "crawler",
+      "brand": "GOTTWALD",
+      "model": "RK100",
+      "capacity": "100T",
+      "imageUrl": "/src/assets/images/fleet_crawler_liebherr_1798320231674.jpg",
+      "order": 15,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "gottwald-kh500",
+      "category": "crawler",
+      "brand": "GOTTWALD",
+      "model": "KH500",
+      "capacity": "100T",
+      "imageUrl": "/src/assets/images/fleet_crawler_demag_1798320213471.jpg",
+      "order": 16,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "gottwald-kh300-3",
+      "category": "crawler",
+      "brand": "GOTTWALD",
+      "model": "KH300-3",
+      "capacity": "80T",
+      "imageUrl": "/src/assets/images/fleet_crawler_liebherr_1798320231674.jpg",
+      "order": 17,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "gottwald-kh180",
+      "category": "crawler",
+      "brand": "GOTTWALD",
+      "model": "KH180",
+      "capacity": "50T",
+      "imageUrl": "/src/assets/images/fleet_crawler_demag_1798320213471.jpg",
+      "order": 18,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "gottwald-kh150-2",
+      "category": "crawler",
+      "brand": "GOTTWALD",
+      "model": "KH150-2",
+      "capacity": "40T",
+      "imageUrl": "/src/assets/images/fleet_crawler_red_1798320264528.jpg",
+      "order": 19,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-ac500-8",
+      "category": "all-terrain",
+      "brand": "DEMAG",
+      "model": "AC500-8",
+      "capacity": "500T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_demag_1798320232262.jpg",
+      "order": 1,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-ac1300",
+      "category": "all-terrain",
+      "brand": "DEMAG",
+      "model": "AC1300",
+      "capacity": "500T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_demag_1798320232262.jpg",
+      "order": 2,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-ac400",
+      "category": "all-terrain",
+      "brand": "DEMAG",
+      "model": "AC400",
+      "capacity": "400T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_demag_1798320232262.jpg",
+      "order": 3,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "krupp-kmk7250",
+      "category": "all-terrain",
+      "brand": "KRUPP",
+      "model": "KMK7250",
+      "capacity": "250T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 4,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1200",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1200",
+      "capacity": "200T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 5,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1120",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1120",
+      "capacity": "120T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 6,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-at1100",
+      "category": "all-terrain",
+      "brand": "GROVE",
+      "model": "AT1100",
+      "capacity": "100T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_grove_desert_1798320232065.jpg",
+      "order": 7,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1090-2",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1090/2",
+      "capacity": "90T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
       "order": 8,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1080-1",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1080/1",
+      "capacity": "80T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 9,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-at880",
+      "category": "all-terrain",
+      "brand": "GROVE",
+      "model": "AT880",
+      "capacity": "80T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_grove_desert_1798320232065.jpg",
+      "order": 10,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1070",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1070",
+      "capacity": "70T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 11,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1060",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1060",
+      "capacity": "60T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 12,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1050",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1050",
+      "capacity": "50T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 13,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-ac50-1",
+      "category": "all-terrain",
+      "brand": "DEMAG",
+      "model": "AC50-1",
+      "capacity": "50T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_demag_1798320232262.jpg",
+      "order": 14,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-ltm1030-2",
+      "category": "all-terrain",
+      "brand": "LIEBHERR",
+      "model": "LTM1030/2",
+      "capacity": "30T",
+      "imageUrl": "/src/assets/images/fleet_all_terrain_liebherr_1798320214116.jpg",
+      "order": 15,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lg1750",
+      "category": "lattice-boom",
+      "brand": "LIEBHERR",
+      "model": "LG1750",
+      "capacity": "750T",
+      "imageUrl": "/src/assets/images/fleet_lattice_boom_1798320215523.jpg",
+      "order": 1,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-tc3200",
+      "category": "lattice-boom",
+      "brand": "DEMAG",
+      "model": "TC3200",
+      "capacity": "500T",
+      "imageUrl": "/src/assets/images/fleet_lattice_boom_yellow_1798320250832.jpg",
+      "order": 2,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lg1400",
+      "category": "lattice-boom",
+      "brand": "LIEBHERR",
+      "model": "LG1400",
+      "capacity": "400T",
+      "imageUrl": "/src/assets/images/fleet_lattice_boom_1798320215523.jpg",
+      "order": 3,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "demag-tc1100",
+      "category": "lattice-boom",
+      "brand": "DEMAG",
+      "model": "TC1100",
+      "capacity": "220T",
+      "imageUrl": "/src/assets/images/fleet_lattice_boom_yellow_1798320250832.jpg",
+      "order": 4,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-gmk5130",
+      "category": "truck-mounted",
+      "brand": "GROVE",
+      "model": "GMK5130",
+      "capacity": "130T",
+      "imageUrl": "/src/assets/images/fleet_truck_mounted_grove_1798320214948.jpg",
+      "order": 1,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-gmk4080",
+      "category": "truck-mounted",
+      "brand": "GROVE",
+      "model": "GMK4080",
+      "capacity": "80T",
+      "imageUrl": "/src/assets/images/fleet_truck_mounted_night_1798320233131.jpg",
+      "order": 2,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-tm870e",
+      "category": "truck-mounted",
+      "brand": "GROVE",
+      "model": "TM870E",
+      "capacity": "70T",
+      "imageUrl": "/src/assets/images/fleet_truck_mounted_grove_1798320214948.jpg",
+      "order": 3,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-tm750e",
+      "category": "truck-mounted",
+      "brand": "GROVE",
+      "model": "TM750E",
+      "capacity": "50T",
+      "imageUrl": "/src/assets/images/fleet_truck_mounted_night_1798320233131.jpg",
+      "order": 4,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lrt1100",
+      "category": "rough-terrain",
+      "brand": "LIEBHERR",
+      "model": "LRT1100",
+      "capacity": "100T",
+      "imageUrl": "/src/assets/images/fleet_rough_terrain_liebherr_1798320250940.jpg",
+      "order": 1,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "liebherr-lrt1090",
+      "category": "rough-terrain",
+      "brand": "LIEBHERR",
+      "model": "LRT1090",
+      "capacity": "90T",
+      "imageUrl": "/src/assets/images/fleet_rough_terrain_liebherr_1798320250940.jpg",
+      "order": 2,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-rt750",
+      "category": "rough-terrain",
+      "brand": "GROVE",
+      "model": "RT750",
+      "capacity": "50T",
+      "imageUrl": "/src/assets/images/fleet_rough_terrain_grove_1798320215590.jpg",
+      "order": 3,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-rt45-50",
+      "category": "rough-terrain",
+      "brand": "GROVE",
+      "model": "RT45/50",
+      "capacity": "45T",
+      "imageUrl": "/src/assets/images/fleet_rough_terrain_grove_1798320215590.jpg",
+      "order": 4,
+      "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+    },
+    {
+      "id": "grove-rt65s",
+      "category": "rough-terrain",
+      "brand": "GROVE",
+      "model": "RT65S",
+      "capacity": "36T",
+      "imageUrl": "/src/assets/images/fleet_rough_terrain_grove_1798320215590.jpg",
+      "order": 5,
       "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
     }
   ]

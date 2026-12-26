@@ -317,7 +317,8 @@
       "map": "عرض الخريطة"
     },
     "allSectors": "جميع القطاعات",
-    "coordinatesLabel": "الإحداثيات"
+    "coordinatesLabel": "الإحداثيات",
+    "viewOnMap": "عرض على الخريطة"
   },
   "sheq": {
     "title": "SHEQ",
