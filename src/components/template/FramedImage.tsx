@@ -61,7 +61,7 @@ export const FramedImage: React.FC<FramedImageProps> = ({
               'linear-gradient(135deg, var(--surface-fallback-a), var(--surface-fallback-c))',
           }}
         >
-          <span className="text-xs text-neutral-400">{alt || 'Egypt Cranes'}</span>
+          <span className="text-xs text-neutral-400">{alt || 'المقاولات التخصصية - كرينز'}</span>
         </div>
       )}
 

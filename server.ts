@@ -278,16 +278,16 @@ const LOCALE_AUTO_REPLY: Record<
   { subject: string; body: string }
 > = {
   ar: {
-    subject: 'طلب حجز وعرض سعر ونش - إيجيبت كرينز',
-    body: 'شكراً لتواصلكم مع إيجيبت كرينز. تم تسجيل طلبكم لتقديم عرض سعر في نفس اليوم وبحد أقصى 48 ساعة للرد.',
+    subject: 'طلب حجز وعرض سعر ونش - المقاولات التخصصية - كرينز',
+    body: 'شكراً لتواصلكم مع شركة المقاولات التخصصية - كرينز. تم تسجيل طلبكم لتقديم عرض سعر في نفس اليوم وبحد أقصى 48 ساعة للرد.',
   },
   en: {
-    subject: 'Crane Booking & Quotation Request - Egypt Cranes',
-    body: 'Thank you for contacting Egypt Cranes. Your request has been logged for a same-day quotation and a maximum response time of 48 hours.',
+    subject: 'Crane Booking & Quotation Request - Specialized Contracting - CRANES',
+    body: 'Thank you for contacting Specialized Contracting - CRANES. Your request has been logged for a same-day quotation and a maximum response time of 48 hours.',
   },
   zh: {
-    subject: '起重机预订与报价申请 - Egypt Cranes',
-    body: '感谢联系 Egypt Cranes。您的需求已登记，我们将提供当日报价，最长响应时间不超过 48 小时。',
+    subject: '起重机预订与报价申请 - 专业工程承包 - CRANES',
+    body: '感谢联系专业工程承包 - CRANES。您的需求已登记，我们将提供当日报价，最长响应时间不超过 48 小时。',
   },
 };
 
@@ -320,7 +320,7 @@ function buildNotificationHtml(data: BookingNotificationInput): string {
 
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:680px;margin:0 auto;">
-      <h2 style="margin:0 0 12px;color:#111;">New Crane Booking &amp; Quotation Request — Egypt Cranes</h2>
+      <h2 style="margin:0 0 12px;color:#111;">New Crane Booking &amp; Quotation Request — Specialized Contracting - CRANES</h2>
       <p style="margin:0 0 16px;color:#555;font-size:13px;">
         SLA: Same-day quotation, and a maximum response time of 48 hours.
       </p>
@@ -362,7 +362,7 @@ async function sendBookingEmail(
     from: fromAddress,
     to: notifyTo,
     replyTo: safeReplyTo,
-    subject: `[Egypt Cranes Booking] ${safeCrane} — ${safeName}`,
+    subject: `[CRANES Booking] ${safeCrane} — ${safeName}`,
     html: buildNotificationHtml(data),
     text: [
       `New Crane Booking & Quotation Request`,
@@ -398,7 +398,161 @@ async function sendBookingEmail(
   return { sent: true };
 }
 
-const TRANSLATION_SYSTEM_PROMPT = `You are a technical heavy-lifting and crane engineering translator for Egypt Cranes (The Specialized Contracting Company "CRANES").
+interface CareerNotificationInput {
+  applicationId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  roleTitle: string;
+  experienceYears: string;
+  city: string;
+  portfolioUrl: string;
+  coverNote: string;
+  cvFileName: string;
+  cvFileSize: number;
+  driveFolderUrl: string;
+  driveFileUrl: string;
+  locale: 'ar' | 'en' | 'zh';
+}
+
+const CAREER_AUTO_REPLY: Record<
+  'ar' | 'en' | 'zh',
+  { subject: string; body: string }
+> = {
+  ar: {
+    subject: 'تم استلام طلب التوظيف - المقاولات التخصصية - كرينز',
+    body: 'شكراً لتقدمك للانضمام إلى فريق شركة المقاولات التخصصية - كرينز. تم تسجيل طلبك بنجاح وسيقوم فريق الموارد البشرية بمراجعته والتواصل معك.',
+  },
+  en: {
+    subject: 'Job Application Received - Specialized Contracting - CRANES',
+    body: 'Thank you for applying to join Specialized Contracting - CRANES. Your application has been received and will be reviewed by our HR team.',
+  },
+  zh: {
+    subject: '已收到您的求职申请 - 专业工程承包 - CRANES',
+    body: '感谢申请加入专业工程承包 - CRANES。我们已收到您的申请，人力资源团队将尽快审核并与您联系。',
+  },
+};
+
+function sanitizeSafeHttpUrl(raw: string): string {
+  const trimmed = raw.trim().slice(0, 600);
+  if (!trimmed) return '';
+  return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+}
+
+function buildCareerNotificationHtml(data: CareerNotificationInput): string {
+  const sizeKb = `${Math.max(1, Math.round((data.cvFileSize || 0) / 1024))} KB`;
+  const rows: [string, string][] = [
+    ['Application Ref', data.applicationId || 'N/A'],
+    ['Language', data.locale.toUpperCase()],
+    ['Full Name', data.fullName],
+    ['Email', data.email],
+    ['Phone / WhatsApp', data.phone],
+    ['Position', data.roleTitle],
+    ['Experience', data.experienceYears || '—'],
+    ['City', data.city || '—'],
+    ['Portfolio / LinkedIn', data.portfolioUrl || '—'],
+    ['CV File Name', `${data.cvFileName} (${sizeKb})`],
+    ['Google Drive Folder', data.driveFolderUrl || 'Not uploaded via Drive'],
+    ['Google Drive CV Link', data.driveFileUrl || 'Not uploaded via Drive'],
+    ['Cover Note', data.coverNote || '—'],
+  ];
+
+  const rowsHtml = rows
+    .map(([label, value]) => {
+      const safeHref =
+        label === 'Google Drive Folder' ||
+        label === 'Google Drive CV Link' ||
+        label === 'Portfolio / LinkedIn'
+          ? sanitizeSafeHttpUrl(value)
+          : '';
+      const cellHtml = safeHref
+        ? `<a href="${escapeHtml(safeHref)}" style="color:#9a3034;text-decoration:underline;">${escapeHtml(safeHref)}</a>`
+        : escapeHtml(value);
+      return `<tr>
+          <td style="padding:8px 12px;border:1px solid #d4d4d4;font-weight:600;background:#f5f5f5;width:220px;">${escapeHtml(label)}</td>
+          <td style="padding:8px 12px;border:1px solid #d4d4d4;white-space:pre-wrap;">${cellHtml}</td>
+        </tr>`;
+    })
+    .join('');
+
+  return `
+    <div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:680px;margin:0 auto;">
+      <h2 style="margin:0 0 12px;color:#111;">New Job Application — Specialized Contracting - CRANES</h2>
+      <table style="border-collapse:collapse;width:100%;font-size:14px;">
+        ${rowsHtml}
+      </table>
+    </div>
+  `;
+}
+
+async function sendCareerEmail(
+  data: CareerNotificationInput
+): Promise<{ sent: boolean; reason?: string }> {
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.trim();
+  const port = Number(process.env.SMTP_PORT) || 587;
+  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
+  const notifyTo =
+    process.env.CAREERS_NOTIFY_EMAIL?.trim() ||
+    process.env.BOOKING_NOTIFY_EMAIL?.trim() ||
+    'info@egyptcranes.com';
+  const fromAddress = process.env.SMTP_FROM?.trim() || user || notifyTo;
+
+  if (!host || !user || !pass) {
+    return { sent: false, reason: 'smtp_not_configured' };
+  }
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+  });
+
+  const safeName = sanitizeHeaderValue(data.fullName);
+  const safeRole = sanitizeHeaderValue(data.roleTitle);
+  const safeReplyTo = sanitizeHeaderValue(data.email);
+
+  await transporter.sendMail({
+    from: fromAddress,
+    to: notifyTo,
+    replyTo: safeReplyTo,
+    subject: `[CRANES Careers] ${safeRole} — ${safeName}`,
+    html: buildCareerNotificationHtml(data),
+    text: [
+      `New Job Application — Specialized Contracting - CRANES`,
+      `Ref: ${data.applicationId}`,
+      `Name: ${data.fullName}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone}`,
+      `Position: ${data.roleTitle}`,
+      `Experience: ${data.experienceYears || '-'}`,
+      `City: ${data.city || '-'}`,
+      `CV File: ${data.cvFileName}`,
+      `Drive Folder: ${data.driveFolderUrl || '-'}`,
+      `Drive CV: ${data.driveFileUrl || '-'}`,
+      `Note: ${data.coverNote || '-'}`,
+    ].join('\n'),
+  });
+
+  const replyCopy = CAREER_AUTO_REPLY[data.locale] || CAREER_AUTO_REPLY.en;
+  await transporter
+    .sendMail({
+      from: fromAddress,
+      to: safeReplyTo,
+      replyTo: notifyTo,
+      subject: replyCopy.subject,
+      text: `${replyCopy.body}\n\nRef: ${data.applicationId || '-'}\nPosition: ${safeRole}`,
+    })
+    .catch(() => {
+      // Non-fatal auto-reply failure
+    });
+
+  return { sent: true };
+}
+
+const TRANSLATION_SYSTEM_PROMPT = `You are a technical heavy-lifting and crane engineering translator for Specialized Contracting - CRANES (The Specialized Contracting Company "CRANES" — المقاولات التخصصية - كرينز).
 Translate the provided source text accurately across Arabic (ar), English (en), and Simplified Chinese (zh), preserving formatting (such as Markdown headings or bullet lists if present).
 
 STRICT TERMINOLOGY GLOSSARY:
@@ -814,6 +968,87 @@ async function startServer(): Promise<void> {
     }
   });
 
+  app.post('/api/careers/notify', async (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'rate_limited' });
+      return;
+    }
+
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const honeypot = safeStr(body.honeypot, 100);
+    if (honeypot.length > 0) {
+      res.status(400).json({ ok: false, error: 'rejected' });
+      return;
+    }
+
+    const applicationId = safeStr(body.applicationId, 128);
+    const fullName = safeStr(body.fullName, 150);
+    const email = safeStr(body.email, 200);
+    const phone = safeStr(body.phone, 40);
+    const roleTitle = safeStr(body.roleTitle, 200);
+    const experienceYears = safeStr(body.experienceYears, 40);
+    const city = safeStr(body.city, 120);
+    const portfolioUrl = sanitizeSafeHttpUrl(safeStr(body.portfolioUrl, 500));
+    const coverNote = safeStr(body.coverNote, 2000);
+    const cvFileName = safeStr(body.cvFileName, 250);
+    const cvFileSize = Math.max(
+      0,
+      Math.min(10485760, Number(body.cvFileSize) || 0)
+    );
+    const driveFolderUrl = sanitizeSafeHttpUrl(safeStr(body.driveFolderUrl, 600));
+    const driveFileUrl = sanitizeSafeHttpUrl(safeStr(body.driveFileUrl, 600));
+    const rawLocale = safeStr(body.locale, 5);
+    const locale: 'ar' | 'en' | 'zh' =
+      rawLocale === 'ar' || rawLocale === 'zh' ? rawLocale : 'en';
+
+    if (
+      fullName.length < 2 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      phone.length < 5 ||
+      roleTitle.length < 2 ||
+      cvFileName.length < 1
+    ) {
+      res.status(400).json({ ok: false, error: 'invalid_payload' });
+      return;
+    }
+
+    try {
+      const result = await sendCareerEmail({
+        applicationId,
+        fullName,
+        email,
+        phone,
+        roleTitle,
+        experienceYears,
+        city,
+        portfolioUrl,
+        coverNote,
+        cvFileName,
+        cvFileSize,
+        driveFolderUrl,
+        driveFileUrl,
+        locale,
+      });
+
+      res.json({
+        ok: true,
+        emailSent: result.sent,
+        ...(result.reason ? { reason: result.reason } : {}),
+      });
+    } catch (error) {
+      console.error(
+        '[careers/notify] Failed to send email notification:',
+        error instanceof Error ? error.message : 'Unknown error'
+      );
+      res.status(502).json({
+        ok: false,
+        emailSent: false,
+        reason: 'smtp_delivery_failed',
+      });
+    }
+  });
+
   async function requireAdmin(
     req: Request,
     res: Response
@@ -1076,7 +1311,7 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Egypt Cranes server running on http://0.0.0.0:${PORT}`);
+    console.log(`Specialized Contracting - CRANES server running on http://0.0.0.0:${PORT}`);
   });
 }
 

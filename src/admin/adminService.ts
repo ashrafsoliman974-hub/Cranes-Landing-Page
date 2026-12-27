@@ -28,6 +28,8 @@ import type {
   AuditLogItem,
   BookingRecord,
   BookingStatus,
+  CareerApplicationRecord,
+  CareerApplicationStatus,
   FaqItem,
   FleetCategoryMeta,
   FleetItem,
@@ -1263,6 +1265,131 @@ export async function deleteBookingRecord(id: string): Promise<void> {
       module: 'bookings',
       targetId: id,
       summary: `Deleted booking ${id}`,
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+// ============================================================================
+// Career Applications (/career_applications/{applicationId})
+// ============================================================================
+
+export async function fetchAllCareerApplications(): Promise<
+  CareerApplicationRecord[]
+> {
+  const path = 'career_applications';
+  try {
+    const q = query(collection(db, path), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => {
+      const data = d.data();
+      const rawLocale = String(data.locale ?? 'ar');
+      const locale: SupportedLanguage =
+        rawLocale === 'en' || rawLocale === 'zh' ? rawLocale : 'ar';
+      const rawStatus = String(data.status ?? 'new');
+      const status: CareerApplicationStatus =
+        rawStatus === 'reviewing' ||
+        rawStatus === 'interview' ||
+        rawStatus === 'hired' ||
+        rawStatus === 'rejected'
+          ? rawStatus
+          : 'new';
+      return {
+        id: d.id,
+        fullName: String(data.fullName ?? ''),
+        email: String(data.email ?? ''),
+        phone: String(data.phone ?? ''),
+        roleId: String(data.roleId ?? 'general'),
+        roleTitle: String(data.roleTitle ?? ''),
+        experienceYears: String(data.experienceYears ?? ''),
+        city: String(data.city ?? ''),
+        portfolioUrl: String(data.portfolioUrl ?? ''),
+        coverNote: String(data.coverNote ?? ''),
+        cvFileName: String(data.cvFileName ?? ''),
+        cvFileSize: Number(data.cvFileSize ?? 0),
+        cvMimeType: String(data.cvMimeType ?? ''),
+        driveFolderId:
+          typeof data.driveFolderId === 'string' && data.driveFolderId
+            ? data.driveFolderId
+            : undefined,
+        driveFolderUrl:
+          typeof data.driveFolderUrl === 'string' && data.driveFolderUrl
+            ? data.driveFolderUrl
+            : undefined,
+        driveFileId:
+          typeof data.driveFileId === 'string' && data.driveFileId
+            ? data.driveFileId
+            : undefined,
+        driveFileUrl:
+          typeof data.driveFileUrl === 'string' && data.driveFileUrl
+            ? data.driveFileUrl
+            : undefined,
+        locale,
+        status,
+        notes: typeof data.notes === 'string' ? data.notes : '',
+        createdAtMs: timestampToMs(data.createdAt),
+      };
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+export async function updateCareerApplicationRecord(
+  id: string,
+  updates: {
+    status?: CareerApplicationStatus;
+    notes?: string;
+    driveFolderId?: string;
+    driveFolderUrl?: string;
+    driveFileId?: string;
+    driveFileUrl?: string;
+  }
+): Promise<void> {
+  const path = `career_applications/${id}`;
+  try {
+    await updateDoc(doc(db, 'career_applications', id), {
+      ...(updates.status ? { status: updates.status } : {}),
+      ...(typeof updates.notes === 'string'
+        ? { notes: clampStr(updates.notes, 2000) }
+        : {}),
+      ...(typeof updates.driveFolderId === 'string'
+        ? { driveFolderId: clampStr(updates.driveFolderId, 150) }
+        : {}),
+      ...(typeof updates.driveFolderUrl === 'string'
+        ? { driveFolderUrl: clampStr(updates.driveFolderUrl, 600) }
+        : {}),
+      ...(typeof updates.driveFileId === 'string'
+        ? { driveFileId: clampStr(updates.driveFileId, 150) }
+        : {}),
+      ...(typeof updates.driveFileUrl === 'string'
+        ? { driveFileUrl: clampStr(updates.driveFileUrl, 600) }
+        : {}),
+      updatedAt: serverTimestamp(),
+    });
+    await logAdminAction({
+      action: 'update',
+      module: 'career_applications',
+      targetId: id,
+      summary: `Updated career application ${id}${
+        updates.status ? ` status -> ${updates.status}` : ''
+      }${updates.driveFileUrl ? ' (linked Drive CV)' : ''}`,
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteCareerApplicationRecord(id: string): Promise<void> {
+  const path = `career_applications/${id}`;
+  try {
+    await deleteDoc(doc(db, 'career_applications', id));
+    await logAdminAction({
+      action: 'delete',
+      module: 'career_applications',
+      targetId: id,
+      summary: `Deleted career application ${id}`,
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, path);

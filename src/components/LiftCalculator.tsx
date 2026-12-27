@@ -20,6 +20,7 @@ import {
   type SavedLiftConfig,
 } from '../lib/liftStorage';
 import type { FleetItem } from '../lib/types';
+import { AnimatedNumber, GlowingIndicatorDot } from './AnimatedNumber';
 import { ArrowIcon } from './Icons';
 import { useLanguageSwitch } from './LanguageRouter';
 import { LiftSchematicDiagram } from './LiftSchematicDiagram';
@@ -491,7 +492,12 @@ export const LiftCalculator: React.FC<LiftCalculatorProps> = ({ fleetItems }) =>
                 className="text-base sm:text-lg font-bold text-[var(--white)] font-mono tabular-nums"
                 dir="ltr"
               >
-                {recommendation.geometry.grossLoadT.toFixed(1)} t
+                <AnimatedNumber
+                  value={recommendation.geometry.grossLoadT}
+                  decimals={1}
+                  suffix=" t"
+                  glowTone="gold"
+                />
               </div>
             </div>
             <div className="space-y-0.5">
@@ -502,7 +508,12 @@ export const LiftCalculator: React.FC<LiftCalculatorProps> = ({ fleetItems }) =>
                 className="text-base sm:text-lg font-bold text-[var(--white)] font-mono tabular-nums"
                 dir="ltr"
               >
-                {recommendation.geometry.requiredBoomLengthM.toFixed(1)} m
+                <AnimatedNumber
+                  value={recommendation.geometry.requiredBoomLengthM}
+                  decimals={1}
+                  suffix=" m"
+                  glowTone="gold"
+                />
               </div>
             </div>
             <div className="space-y-0.5">
@@ -513,7 +524,12 @@ export const LiftCalculator: React.FC<LiftCalculatorProps> = ({ fleetItems }) =>
                 className="text-base sm:text-lg font-bold text-[var(--white)] font-mono tabular-nums"
                 dir="ltr"
               >
-                {recommendation.geometry.boomAngleDeg.toFixed(1)}°
+                <AnimatedNumber
+                  value={recommendation.geometry.boomAngleDeg}
+                  decimals={1}
+                  suffix="°"
+                  glowTone="gold"
+                />
               </div>
             </div>
           </div>
@@ -528,17 +544,30 @@ export const LiftCalculator: React.FC<LiftCalculatorProps> = ({ fleetItems }) =>
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span
-                  className={
+                  className={`inline-flex items-center gap-2 font-semibold ${
                     featured.isSuitable
-                      ? 'text-[var(--accent-gold)] font-semibold'
-                      : 'text-red-300 font-semibold'
-                  }
+                      ? featured.fitStatus === 'high-utilization'
+                        ? 'text-amber-300'
+                        : 'text-[var(--accent-gold)]'
+                      : 'text-red-300'
+                  }`}
                 >
-                  {isInspectingAlternative
-                    ? t('calculator.schematic.previewingLabel')
-                    : recommendation.recommended
-                      ? t('calculator.recommendedLabel')
-                      : t('calculator.noSingleMatchTitle')}
+                  <GlowingIndicatorDot
+                    tone={
+                      !featured.isSuitable
+                        ? 'danger'
+                        : featured.fitStatus === 'high-utilization'
+                          ? 'amber'
+                          : 'gold'
+                    }
+                  />
+                  <span>
+                    {isInspectingAlternative
+                      ? t('calculator.schematic.previewingLabel')
+                      : recommendation.recommended
+                        ? t('calculator.recommendedLabel')
+                        : t('calculator.noSingleMatchTitle')}
+                  </span>
                 </span>
                 <span className="text-neutral-400">
                   {getFitLabel(featured.fitStatus)}
@@ -634,18 +663,23 @@ export const LiftCalculator: React.FC<LiftCalculatorProps> = ({ fleetItems }) =>
                         className="font-mono font-semibold text-[var(--white)]"
                         dir="ltr"
                       >
-                        {featured.ratedCapacityAtLiftT.toFixed(1)} t
+                        <AnimatedNumber
+                          value={featured.ratedCapacityAtLiftT}
+                          decimals={1}
+                          suffix=" t"
+                          glowTone={featured.isSuitable ? 'gold' : 'danger'}
+                        />
                       </span>
                     </div>
 
-                    <div className="h-2 bg-[var(--line)]/25 overflow-hidden" dir="ltr">
+                    <div className="h-2 bg-[var(--line)]/25 overflow-hidden relative" dir="ltr">
                       <div
-                        className={`h-full transition-transform origin-left duration-300 ${
+                        className={`relative h-full overflow-hidden ec-meter-shimmer transition-[transform,background-color,box-shadow] origin-left duration-500 ease-out ${
                           !featured.isSuitable
-                            ? 'bg-red-400'
+                            ? 'bg-red-400 ec-meter-glow-danger'
                             : featured.fitStatus === 'high-utilization'
-                              ? 'bg-amber-400'
-                              : 'bg-[var(--accent-gold)]'
+                              ? 'bg-amber-400 ec-meter-glow-amber'
+                              : 'bg-[var(--accent-gold)] ec-meter-glow-gold'
                         }`}
                         style={{
                           transform: `scaleX(${Math.min(
@@ -662,9 +696,12 @@ export const LiftCalculator: React.FC<LiftCalculatorProps> = ({ fleetItems }) =>
                       <span>
                         {t('calculator.metrics.utilization')}:{' '}
                         <span className="font-mono text-neutral-200" dir="ltr">
-                          {Number.isFinite(featured.utilizationPct)
-                            ? `${featured.utilizationPct.toFixed(0)}%`
-                            : '—'}
+                          <AnimatedNumber
+                            value={featured.utilizationPct}
+                            decimals={0}
+                            suffix="%"
+                            glowTone={featured.isSuitable ? 'gold' : 'danger'}
+                          />
                         </span>
                       </span>
                       {featured.isSuitable ? (
@@ -674,7 +711,13 @@ export const LiftCalculator: React.FC<LiftCalculatorProps> = ({ fleetItems }) =>
                             className="font-mono text-[var(--accent-gold)]"
                             dir="ltr"
                           >
-                            +{featured.marginT.toFixed(1)} t
+                            <AnimatedNumber
+                              value={featured.marginT}
+                              decimals={1}
+                              prefix="+"
+                              suffix=" t"
+                              glowTone="gold"
+                            />
                           </span>
                         </span>
                       ) : (

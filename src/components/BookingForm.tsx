@@ -26,6 +26,13 @@ export const BookingForm: React.FC<BookingFormProps> = ({
   const initialWeight = searchParams.get('weight') || '';
   const initialHeight = searchParams.get('height') || '';
   const initialRadius = searchParams.get('radius') || '';
+  const initialDuration = searchParams.get('duration') || '';
+
+  const buildInitialDetails = (radius: string) => {
+    const parts: string[] = [];
+    if (radius) parts.push(`Working radius: ${radius} m`);
+    return parts.join('\n');
+  };
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -34,11 +41,11 @@ export const BookingForm: React.FC<BookingFormProps> = ({
   const [craneId, setCraneId] = useState(initialCrane);
   const [projectLocation, setProjectLocation] = useState('');
   const [startDate, setStartDate] = useState('');
-  const [rentalDuration, setRentalDuration] = useState('');
+  const [rentalDuration, setRentalDuration] = useState(initialDuration);
   const [maxLiftWeight, setMaxLiftWeight] = useState(initialWeight);
   const [maxLiftHeight, setMaxLiftHeight] = useState(initialHeight);
   const [additionalDetails, setAdditionalDetails] = useState(
-    initialRadius ? `Working radius: ${initialRadius} m` : ''
+    buildInitialDetails(initialRadius)
   );
   const [honeypot, setHoneypot] = useState('');
 
@@ -53,13 +60,14 @@ export const BookingForm: React.FC<BookingFormProps> = ({
     const paramWeight = searchParams.get('weight');
     const paramHeight = searchParams.get('height');
     const paramRadius = searchParams.get('radius');
+    const paramDuration = searchParams.get('duration');
     if (paramCrane) setCraneId(paramCrane);
     if (paramWeight) setMaxLiftWeight(paramWeight);
     if (paramHeight) setMaxLiftHeight(paramHeight);
+    if (paramDuration) setRentalDuration(paramDuration);
     if (paramRadius) {
-      setAdditionalDetails((prev) =>
-        prev.trim() ? prev : `Working radius: ${paramRadius} m`
-      );
+      const nextDetails = buildInitialDetails(paramRadius);
+      setAdditionalDetails((prev) => (prev.trim() ? prev : nextDetails));
     }
   }, [searchParams]);
 

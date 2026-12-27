@@ -204,9 +204,9 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "quote": {
-        "ar": "وفرت إيجيبت كرينز ونشاً زاحفاً بقدرة 600 طن لأعمال صيانة المصفاة خلال 48 ساعة من الإخطار. كان المشغل على درجة عالية من الخبرة والمستندات مكتملة وخطة الرفع الهندسية دقيقة، ونعمل معهم منذ 8 سنوات.",
-        "en": "Egypt Cranes delivered a 600-ton crawler crane for refinery maintenance within 48 hours of notice. The operator was highly experienced, the documents were clean, and the lift plan was precise. We have worked with them for 8 years.",
-        "zh": "Egypt Cranes 在接到通知后 48 小时内调遣了一台 600 吨履带式起重机用于炼油厂检修。操作手经验丰富，文件齐全，吊装方案精准，我们已与他们合作 8 年。",
+        "ar": "وفرت المقاولات التخصصية - كرينز ونشاً زاحفاً بقدرة 600 طن لأعمال صيانة المصفاة خلال 48 ساعة من الإخطار. كان المشغل على درجة عالية من الخبرة والمستندات مكتملة وخطة الرفع الهندسية دقيقة، ونعمل معهم منذ 8 سنوات.",
+        "en": "Specialized Contracting - CRANES delivered a 600-ton crawler crane for refinery maintenance within 48 hours of notice. The operator was highly experienced, the documents were clean, and the lift plan was precise. We have worked with them for 8 years.",
+        "zh": "专业工程承包 - CRANES 在接到通知后 48 小时内调遣了一台 600 吨履带式起重机用于炼油厂检修。操作手经验丰富，文件齐全，吊装方案精准，我们已与他们合作 8 年。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
@@ -220,9 +220,9 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "quote": {
-        "ar": "استخدمنا 3 أوناش LIEBHERR جميع التضاريس من إيجيبت كرينز في مشروع العاصمة الإدارية الجديدة. كان التجهيز والتحريك في الموعد المحدد في كل مرة، وفريق التنسيق لديهم هو الأسرع الذي عملت معه في مصر.",
-        "en": "We used 3 LIEBHERR all-terrain cranes from Egypt Cranes on the New Administrative Capital project. Mobilization was on time every single time. Their coordination team is the fastest I have worked with in Egypt.",
-        "zh": "我们在新行政首都项目中使用了 Egypt Cranes 的 3 台 LIEBHERR 全地形起重机，每次进场调遣都非常准时，其协调团队的响应速度在埃及首屈一指。",
+        "ar": "استخدمنا 3 أوناش LIEBHERR جميع التضاريس من المقاولات التخصصية - كرينز في مشروع العاصمة الإدارية الجديدة. كان التجهيز والتحريك في الموعد المحدد في كل مرة، وفريق التنسيق لديهم هو الأسرع الذي عملت معه في مصر.",
+        "en": "We used 3 LIEBHERR all-terrain cranes from Specialized Contracting - CRANES on the New Administrative Capital project. Mobilization was on time every single time. Their coordination team is the fastest I have worked with in Egypt.",
+        "zh": "我们在新行政首都项目中使用了专业工程承包 - CRANES 的 3 台 LIEBHERR 全地形起重机，每次进场调遣都非常准时，其协调团队的响应速度在埃及首屈一指。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     }
@@ -231,9 +231,9 @@
     {
       "id": "faq-1",
       "question": {
-        "ar": "ما قدرات الرفع الثقيل المتاحة لدى إيجيبت كرينز؟",
+        "ar": "ما قدرات الرفع الثقيل المتاحة لدى المقاولات التخصصية - كرينز؟",
         "en": "What heavy lifting capacities are available?",
-        "zh": "Egypt Cranes 提供哪些起重量级别的设备？",
+        "zh": "专业工程承包 - CRANES 提供哪些起重量级别的设备？",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "answer": {
@@ -283,8 +283,8 @@
       },
       "answer": {
         "ar": "نعم، الشركة حاصلة على شهادات ISO 9001:2015 وISO 14001:2015 وISO 45001:2018، وجميع المشغلين معتمدون والمعدات تخضع لفحص يومي واختبار أحمال سنوي من جهة ثالثة مستقلة.",
-        "en": "Yes. Egypt Cranes holds ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications. All operators are third-party certified, and equipment undergoes daily checks plus annual independent third-party load testing.",
-        "zh": "是的。Egypt Cranes 持有 ISO 9001:2015、ISO 14001:2015 和 ISO 45001:2018 认证。所有操作手均持第三方认证，设备每日巡检并每年接受独立第三方载荷测试。",
+        "en": "Yes. Specialized Contracting - CRANES holds ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications. All operators are third-party certified, and equipment undergoes daily checks plus annual independent third-party load testing.",
+        "zh": "是的。专业工程承包 - CRANES 持有 ISO 9001:2015、ISO 14001:2015 和 ISO 45001:2018 认证。所有操作手均持第三方认证，设备每日巡检并每年接受独立第三方载荷测试。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },

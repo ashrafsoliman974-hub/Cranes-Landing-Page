@@ -120,8 +120,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      name: 'Egypt Cranes — The Specialized Contracting Company "CRANES"',
-      alternateName: 'إيجيبت كرينز',
+      name: 'The Specialized Contracting Company "CRANES" — المقاولات التخصصية - كرينز',
+      alternateName: 'المقاولات التخصصية - كرينز',
       inLanguage: currentLang,
       foundingDate: String(settings.foundedYear),
       description: jsonLdDesc,

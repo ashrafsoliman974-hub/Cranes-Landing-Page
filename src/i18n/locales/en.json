@@ -1,10 +1,10 @@
 {
   "brand": {
-    "name": "Egypt Cranes",
+    "name": "Specialized Contracting - CRANES",
     "legalName": "The Specialized Contracting Company \"CRANES\"",
     "tagline": "Moving Giants Since 1990",
     "subTagline": "Lift Higher, Build Greater",
-    "copyright": "© 2026 Egypt Cranes — All rights reserved."
+    "copyright": "© 2026 Specialized Contracting - CRANES — All rights reserved."
   },
   "nav": {
     "home": "Home",
@@ -50,16 +50,16 @@
   },
   "seo": {
     "ogLocale": "en_US",
-    "defaultDescription": "Egypt Cranes (The Specialized Contracting Company CRANES) since 1990. 100+ cranes up to 800T max capacity, 250+ projects, 35+ years experience, 24/7 support.",
+    "defaultDescription": "Specialized Contracting - CRANES since 1990. 100+ cranes up to 800T max capacity, 250+ projects, 35+ years experience, 24/7 support.",
     "jsonLdDescription": "100+ cranes up to 800T max capacity, 250+ completed projects, 35+ years experience, 24/7 mobilization across Egypt and MENA.",
     "pages": {
       "home": {
         "title": "Home",
-        "description": "Egypt Cranes — The largest crane fleet in MENA since 1990. 100+ cranes up to 800T max capacity, 250+ projects, 35+ years experience, 24/7 support."
+        "description": "Specialized Contracting - CRANES — The largest crane fleet in MENA since 1990. 100+ cranes up to 800T max capacity, 250+ projects, 35+ years experience, 24/7 support."
       },
       "about": {
         "title": "About",
-        "description": "Founded in 1990 as an Egyptian joint-stock company, Egypt Cranes holds ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications."
+        "description": "Founded in 1990 as an Egyptian joint-stock company, Specialized Contracting - CRANES holds ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications."
       },
       "fleet": {
         "title": "Our Fleet",
@@ -79,7 +79,7 @@
       },
       "media": {
         "title": "Media",
-        "description": "Egypt Cranes field photography gallery and heavy-lifting engineering articles."
+        "description": "Specialized Contracting - CRANES field photography gallery and heavy-lifting engineering articles."
       },
       "blog": {
         "title": "Blog",
@@ -87,17 +87,17 @@
       },
       "careers": {
         "title": "Careers",
-        "description": "Join Egypt Cranes — heavy-lifting engineering, project coordination, and certified crane operator careers in Cairo and across Egypt."
+        "description": "Join Specialized Contracting - CRANES — heavy-lifting engineering, project coordination, and certified crane operator careers in Cairo and across Egypt."
       },
       "contact": {
         "title": "Contact",
-        "description": "Book a crane or contact Egypt Cranes at 41 El Nozha St., Heliopolis, Cairo. Same-day quotation, and a maximum response time of 48 hours."
+        "description": "Book a crane or contact Specialized Contracting - CRANES at 41 El Nozha St., Heliopolis, Cairo. Same-day quotation, and a maximum response time of 48 hours."
       }
     }
   },
   "home": {
     "aboutTeaserTitle": "The Largest Crane Fleet in MENA",
-    "aboutTeaserBody": "Operating since 1990 as an Egyptian joint-stock company, The Specialized Contracting Company \"CRANES\" (Egypt Cranes) delivers 100+ cranes up to 800T capacity across 250+ completed heavy-lifting projects.",
+    "aboutTeaserBody": "Operating since 1990 as an Egyptian joint-stock company, The Specialized Contracting Company \"CRANES\" delivers 100+ cranes up to 800T capacity across 250+ completed heavy-lifting projects.",
     "brandsTitle": "Fleet Manufacturers",
     "fleetSectionTitle": "Fleet Categories",
     "servicesSectionTitle": "Engineering Services",
@@ -115,9 +115,9 @@
       "certificates": "CERTIFICATES"
     },
     "historyHeading": "The Specialized Contracting Company \"CRANES\" — Since 1990",
-    "historyBody": "Established as an Egyptian joint-stock company in 1990, Egypt Cranes brings 35+ years of heavy-lifting leadership, 100+ cranes up to 800T capacity, and 250+ completed projects across Egypt and MENA.",
+    "historyBody": "Established as an Egyptian joint-stock company in 1990, Specialized Contracting - CRANES brings 35+ years of heavy-lifting leadership, 100+ cranes up to 800T capacity, and 250+ completed projects across Egypt and MENA.",
     "teamNote": "Detailed leadership and team profiles are to be added.",
-    "certificatesIntro": "Egypt Cranes maintains internationally audited quality, environmental, and occupational safety management certifications:"
+    "certificatesIntro": "Specialized Contracting - CRANES maintains internationally audited quality, environmental, and occupational safety management certifications:"
   },
   "fleet": {
     "title": "OUR FLEET",
@@ -303,6 +303,77 @@
       "matLabel": "Crane mat",
       "recommendedPressureLabel": "With recommended size",
       "disclaimer": "Preliminary bearing estimate based on indicative machine operating weights. Actual ground bearing checks require OEM outrigger/track reaction software, underground void checks, and certified geotechnical verification."
+    },
+    "rental": {
+      "title": "Rental Cost & Mobilization Estimator",
+      "subtitle": "Indicative rental budget for {{model}} ({{capacity}}) factoring duration discounts, shift schedules, regional mobilization, and crew options.",
+      "currencyLabel": "Currency",
+      "compactLabel": "Est. Rental ({{count}} {{unit}})",
+      "adjustEstimate": "Adjust cost estimate",
+      "durationLabel": "Rental Duration",
+      "dayUnitShort": "day",
+      "units": {
+        "day": "Daily",
+        "week": "Weekly",
+        "month": "Monthly"
+      },
+      "unitsPlural": {
+        "day": "days",
+        "week": "weeks",
+        "month": "months"
+      },
+      "billableDays": "Billable operating days: {{days}}",
+      "discountApplied": "Volume discount applied: -{{pct}}%",
+      "discountHint": "Automatic discount starts at 7+ days",
+      "shiftLabel": "Shift Schedule",
+      "shifts": {
+        "single": "Single",
+        "extended": "Extended",
+        "double": "24/7 Double"
+      },
+      "regionLabel": "Project Region (Mob / Demob)",
+      "regions": {
+        "greater-cairo": "Greater Cairo & New Capital",
+        "alexandria-delta": "Alexandria & Delta",
+        "suez-red-sea": "Suez, Sokhna & Red Sea",
+        "upper-egypt": "Upper Egypt",
+        "remote-desert": "Remote Desert Site"
+      },
+      "mobNoteSelfPropelled": "Self-propelled + {{count}} counterweight trailer(s) round-trip",
+      "mobNoteLowboy": "Est. {{count}} heavy lowboy trailer load(s) round-trip",
+      "addonsTitle": "Crew & Lift Support Options",
+      "includedNote": "Certified operator included in base rate",
+      "dryLeaseNote": "Dry lease without operator (-8% base rate)",
+      "addons": {
+        "operator": "Certified Crane Operator",
+        "riggingCrew": "Rigging Crew & Banksman",
+        "riggingCrewNote": "Certified rigger + signalman for full duration",
+        "liftingPlan": "Engineered Lift Plan (CAD)",
+        "liftingPlanNote": "One-time stamped lift plan & method statement",
+        "nightWork": "Night Shift Lighting & HSE",
+        "nightWorkNote": "+12% surcharge on rental for night operations"
+      },
+      "totalEstimateLabel": "Estimated Total Range",
+      "effectiveDailyLabel": "All-in effective daily rate",
+      "breakdownTitle": "Estimated Cost Breakdown",
+      "legend": {
+        "rental": "Base Rental",
+        "shift": "Shift Adj.",
+        "mob": "Mob / Demob",
+        "addons": "Add-ons"
+      },
+      "lines": {
+        "baseRental": "Base rental ({{days}} days)",
+        "shiftAdjustment": "Extended shift adjustment",
+        "mobilization": "Mob / demob ({{count}} load(s))",
+        "riggingCrew": "Rigging & banksman crew",
+        "liftingPlan": "Engineered lift plan",
+        "nightSurcharge": "Night shift & HSE surcharge",
+        "midpoint": "Midpoint estimate"
+      },
+      "requestQuoteCta": "Request Quote with This Estimate",
+      "disclaimer": "Preliminary, non-binding market range excluding VAT, remote-site fuel supply, and special road permits. Final pricing is confirmed after technical site survey.",
+      "fxNote": "USD figures use an approximate indicative rate (1 USD ≈ {{rate}} EGP)."
     }
   },
   "services": {
@@ -365,10 +436,96 @@
   },
   "careers": {
     "title": "CAREERS",
-    "heading": "Build With Egypt Cranes",
-    "body": "Open role listings are currently being updated. Send your CV directly to our recruitment team.",
+    "heading": "Build With Specialized Contracting - CRANES",
+    "body": "We are always looking for heavy-lifting engineers, certified crane operators, maintenance technicians, and project coordinators. Complete the application form, upload your CV to a personal folder on Google Drive, and send your application directly to our company WhatsApp.",
     "emailAction": "Email Your CV",
-    "emailSubject": "Careers Inquiry - Egypt Cranes"
+    "emailSubject": "Careers Inquiry - Specialized Contracting - CRANES",
+    "applyNowCta": "Apply & Upload CV",
+    "directWhatsappCta": "Message Company WhatsApp",
+    "openRolesHeading": "Open Positions",
+    "applyForRole": "Apply for this role",
+    "form": {
+      "heading": "Application Form — Join the CRANES Team",
+      "subheading": "Fill out your details and attach your CV. You can also create a folder in your name on Google Drive automatically and store your CV inside it.",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "e.g., Ahmed Mohamed Ali",
+      "email": "Email Address",
+      "phone": "Phone / WhatsApp",
+      "position": "Target Position",
+      "generalRoleOption": "General Application",
+      "customRoleOption": "Other Position (Specify)",
+      "customRoleLabel": "Desired Job Title",
+      "customRolePlaceholder": "e.g., 400T Crawler Crane Operator",
+      "experienceYears": "Years of Experience",
+      "experiencePlaceholder": "e.g., 5 years",
+      "city": "City / Governorate",
+      "cityPlaceholder": "e.g., Cairo",
+      "portfolioUrl": "LinkedIn or Portfolio URL (optional)",
+      "coverNote": "Brief Summary / Cover Note (optional)",
+      "coverNotePlaceholder": "Share your key experience, certifications, or crane models operated...",
+      "cvLabel": "CV / Resume",
+      "cvDropPrompt": "Drag & drop your CV here or click to browse",
+      "cvFormatsHint": "Accepted formats: PDF, DOC, DOCX (max 8 MB)",
+      "changeFile": "Change File",
+      "removeFile": "Remove File",
+      "cvTypeError": "Please select a PDF, DOC, or DOCX file.",
+      "cvSizeError": "CV file size must not exceed 8 MB.",
+      "cvRequired": "Please attach your CV before submitting.",
+      "nameRequired": "Please enter your full name (at least 2 characters).",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneRequired": "Please enter a valid phone / WhatsApp number.",
+      "roleRequired": "Please specify your desired job title.",
+      "portfolioInvalid": "URL must start with http:// or https://",
+      "driveTitle": "Save CV to a Named Folder on Google Drive",
+      "driveDescription": "When Google Drive is connected, a folder named “{{folder}}” is automatically created under the recruitment folder and your CV is uploaded inside it with links ready for WhatsApp.",
+      "applicantFolderSample": "Applicant Name",
+      "driveConnectButton": "Connect Google Drive to Upload CV",
+      "driveConnecting": "Connecting to Google Drive...",
+      "driveConnected": "Google Drive Connected",
+      "driveReadyBadge": "Ready — folder and CV upload will run automatically on submit",
+      "driveDisconnect": "Disconnect",
+      "driveConnectError": "Could not connect to Google Drive. You can retry or submit directly.",
+      "driveUploadError": "Could not upload CV to Google Drive. Please check permissions and retry.",
+      "driveSessionExpired": "Google Drive session expired. Please reconnect and try again.",
+      "uploadingDrive": "Creating folder & uploading CV to Drive...",
+      "submitting": "Saving application...",
+      "submit": "Submit Application & Continue to WhatsApp",
+      "submitError": "Could not submit your application. Please try again.",
+      "whatsappFlowNote": "After submitting, you will get a confirmation card with a direct button to send your details and Drive links to our company WhatsApp."
+    },
+    "success": {
+      "title": "Application Submitted Successfully!",
+      "subtitle": "Thank you, {{name}}. Your application for “{{role}}” has been logged.",
+      "refLabel": "Reference",
+      "driveUploadedTitle": "Folder Created & CV Uploaded to Google Drive",
+      "driveUploadedBody": "Your CV is saved inside the “{{folder}}” folder and both links are included in your WhatsApp message.",
+      "openDriveFolder": "Open Applicant Folder",
+      "openDriveCv": "Open Uploaded CV",
+      "drivePendingTitle": "CV Not Yet Uploaded to Google Drive",
+      "drivePendingBody": "You can connect Google Drive now to create a folder named “{{folder}}”, upload your CV into it, and include the links in your WhatsApp message.",
+      "uploadDriveNow": "Create Folder & Upload CV Now",
+      "connectAndUploadDrive": "Connect Google Drive & Upload Now",
+      "sendWhatsapp": "Send Application on Company WhatsApp",
+      "submitAnother": "Submit Another Application",
+      "whatsappWithDriveHint": "Click the WhatsApp button above to open a pre-filled chat containing your details and Google Drive links.",
+      "whatsappAttachHint": "Click the WhatsApp button above to send your details, and remember to attach your CV file directly in the chat."
+    },
+    "whatsapp": {
+      "quickPrefill": "Hello {{brand}}, I would like to inquire about open positions and send my CV.",
+      "header": "New Job Application — {{brand}}",
+      "refLabel": "Ref",
+      "nameLabel": "Name",
+      "roleLabel": "Position",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "experienceLabel": "Experience",
+      "cityLabel": "City",
+      "cvFileLabel": "CV File",
+      "driveFolderLabel": "Google Drive Folder",
+      "driveFileLabel": "Google Drive CV Link",
+      "attachReminder": "Note: I will attach my CV file directly in this WhatsApp chat.",
+      "noteLabel": "Summary"
+    }
   },
   "contact": {
     "title": "CONTACT",
@@ -405,7 +562,7 @@
     "dismiss": "Dismiss"
   },
   "whatsapp": {
-    "prefill": "Hello Egypt Cranes, I would like to inquire about booking a crane."
+    "prefill": "Hello Specialized Contracting - CRANES, I would like to inquire about booking a crane."
   },
   "booking": {
     "title": "Book a Crane",
@@ -428,8 +585,8 @@
     "rateLimit": "Please wait one minute before sending another request.",
     "required": "This field is required",
     "invalidEmail": "Please enter a valid email address",
-    "emailSubject": "Crane Booking & Quotation Request - Egypt Cranes",
-    "emailAutoReply": "Thank you for contacting Egypt Cranes. Your request has been logged for a same-day quotation and a maximum response time of 48 hours."
+    "emailSubject": "Crane Booking & Quotation Request - Specialized Contracting - CRANES",
+    "emailAutoReply": "Thank you for contacting Specialized Contracting - CRANES. Your request has been logged for a same-day quotation and a maximum response time of 48 hours."
   },
   "map": {
     "apiKeyNotice": "Interactive Google Map preview requires VITE_GOOGLE_MAPS_API_KEY.",
@@ -442,7 +599,7 @@
     "reload": "Reload"
   },
   "admin": {
-    "title": "Egypt Cranes Admin",
+    "title": "Specialized Contracting - CRANES Admin",
     "verifyingSession": "Verifying session...",
     "pendingModule": "Admin authentication module will be built in the Admin phase.",
     "livePreviewBtn": "Live Preview",
@@ -451,13 +608,50 @@
     "nav": {
       "overview": "Overview & Review Queue",
       "bookings": "Booking Inbox",
+      "careerApps": "Job Applications",
       "fleet": "Fleet & Categories",
       "projects": "Projects & Sectors",
       "media": "Gallery & Media Library",
       "articles": "Articles (Blog)",
       "content": "Site Sections & SEO",
       "sanitySync": "Sanity Sync Monitor",
+      "googleDrive": "Google Drive Files",
       "audit": "Change Log & Admins"
+    },
+    "careers": {
+      "title": "Job Applications",
+      "subtitle": "Review applicants and archive CVs inside applicant-named folders on Google Drive.",
+      "searchPlaceholder": "Search by name, phone, email, or role...",
+      "filterAll": "All Statuses",
+      "colApplicant": "Applicant",
+      "colRole": "Position",
+      "colCvDrive": "CV / Drive",
+      "colStatus": "Status",
+      "colDate": "Date",
+      "colActions": "Actions",
+      "folder": "Folder",
+      "notArchived": "Not archived yet",
+      "empty": "No job applications found.",
+      "viewDetails": "View Details",
+      "delete": "Delete",
+      "confirmDelete": "Confirm Delete",
+      "notesLabel": "HR Notes",
+      "saveNotes": "Save Notes",
+      "driveArchiveTitle": "Archive CV to Company Google Drive",
+      "driveArchiveHint": "Creates/reuses a folder named “{{folder}}” under the recruitment folder, uploads the CV, and saves the links to this record.",
+      "uploadCvToDrive": "Upload CV to Applicant Folder",
+      "connectAndArchive": "Connect Google Drive & Archive CV",
+      "driveUploadSuccess": "Applicant folder created, CV uploaded, and links saved.",
+      "driveConnectError": "Failed to connect to Google Drive.",
+      "driveUploadError": "Failed to upload CV to Google Drive.",
+      "driveSessionExpired": "Google Drive session expired. Please reconnect.",
+      "status": {
+        "new": "New",
+        "reviewing": "Reviewing",
+        "interview": "Interview",
+        "hired": "Hired",
+        "rejected": "Rejected"
+      }
     },
     "auth": {
       "loginSubtitle": "Sign in with your authorized administrator email and password.",
@@ -657,6 +851,67 @@
       "what": "What",
       "emptyLogs": "No recorded changes yet.",
       "addAdmin": "Add Admin"
+    },
+    "drive": {
+      "title": "Google Drive File Manager",
+      "connectTitle": "Connect Google Drive",
+      "connectDesc": "Connect your Google Drive account to browse, search, upload, organize, and manage files and folders directly from the admin panel with user permission.",
+      "signInButton": "Sign in with Google",
+      "connecting": "Connecting...",
+      "checkingAuth": "Checking connection...",
+      "signInFailed": "Sign-in was cancelled or blocked. Please allow pop-ups and try again.",
+      "sessionExpired": "Your Google Drive session expired. Please sign in again to continue.",
+      "disconnect": "Disconnect",
+      "uploadBtn": "Upload Files",
+      "newFolderBtn": "New Folder",
+      "refreshBtn": "Refresh",
+      "retryBtn": "Retry",
+      "searchPlaceholder": "Search Drive files...",
+      "clearSearch": "Clear search",
+      "myDrive": "My Drive",
+      "filters": {
+        "all": "All",
+        "folders": "Folders",
+        "images": "Images",
+        "pdf": "PDF",
+        "docs": "Docs",
+        "sheets": "Sheets"
+      },
+      "colName": "Name",
+      "colSize": "Size",
+      "colModified": "Modified",
+      "colActions": "Actions",
+      "download": "Download",
+      "copyLink": "Copy link",
+      "openInDrive": "Open in Drive",
+      "rename": "Rename",
+      "delete": "Delete",
+      "loadMore": "Load more",
+      "emptyFolder": "This folder is currently empty.",
+      "emptySearch": "No files match your search.",
+      "loadFailed": "Failed to load files from Google Drive.",
+      "uploadFailed": "Failed to upload file to Google Drive.",
+      "uploadSuccess": "Uploaded {{count}} file(s) to Google Drive.",
+      "folderCreated": "Folder created successfully.",
+      "renamedSuccess": "Item renamed successfully.",
+      "trashedSuccess": "Item moved to trash.",
+      "deletedSuccess": "Item permanently deleted.",
+      "linkCopied": "File link copied to clipboard.",
+      "actionFailed": "The action could not be completed.",
+      "newFolderTitle": "Create New Folder",
+      "folderNamePlaceholder": "Folder name",
+      "create": "Create",
+      "cancel": "Cancel",
+      "renameConfirmTitle": "Confirm Rename",
+      "renameConfirmDesc": "Rename \"{{name}}\" in Google Drive?",
+      "confirmRename": "Confirm Rename",
+      "trashConfirmTitle": "Move to Trash?",
+      "trashConfirmDesc": "Move \"{{name}}\" to Google Drive Trash? You can restore it later from Trash.",
+      "deletePermanentTitle": "Permanently Delete Item?",
+      "deletePermanentDesc": "Permanently delete \"{{name}}\" from Google Drive? This action cannot be undone.",
+      "deletePermanentlyToggle": "Delete permanently (skip Trash)",
+      "confirmTrash": "Move to Trash",
+      "confirmDeletePermanent": "Delete Permanently"
     },
     "sanitySync": {
       "title": "Sanity Sync Monitor",

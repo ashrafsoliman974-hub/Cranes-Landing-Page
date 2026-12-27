@@ -8,6 +8,7 @@ import {
 } from '../lib/groundBearing';
 import type { CraneEvaluation, LiftGeometry } from '../lib/liftCalculator';
 import { useTheme } from '../lib/theme';
+import { AnimatedNumber, GlowingIndicatorDot } from './AnimatedNumber';
 
 interface OutriggerPressurePanelProps {
   evaluation: CraneEvaluation;
@@ -170,10 +171,19 @@ export const OutriggerPressurePanel: React.FC<OutriggerPressurePanelProps> = ({
                 className="text-lg font-bold text-[var(--white)] font-mono tabular-nums"
                 dir="ltr"
               >
-                {result.peakSupportLoadT.toFixed(1)} t
+                <AnimatedNumber
+                  value={result.peakSupportLoadT}
+                  decimals={1}
+                  suffix=" t"
+                  glowTone={result.basePassesSoil ? 'gold' : 'danger'}
+                />
               </div>
               <div className="text-[11px] text-neutral-500 font-mono tabular-nums" dir="ltr">
-                {Math.round(result.designSupportLoadKn)} kN {t('calculator.ground.factoredSuffix')}
+                <AnimatedNumber
+                  value={result.designSupportLoadKn}
+                  decimals={0}
+                  suffix={` kN ${t('calculator.ground.factoredSuffix')}`}
+                />
               </div>
             </div>
 
@@ -187,16 +197,27 @@ export const OutriggerPressurePanel: React.FC<OutriggerPressurePanelProps> = ({
                 }`}
                 dir="ltr"
               >
-                {Math.round(result.basePressureKpa)} kPa
+                <AnimatedNumber
+                  value={result.basePressureKpa}
+                  decimals={0}
+                  suffix=" kPa"
+                  glowTone={result.basePassesSoil ? 'gold' : 'danger'}
+                />
               </div>
               <div
-                className={`text-[11px] ${
+                className={`inline-flex items-center gap-1.5 text-[11px] ${
                   result.basePassesSoil ? 'text-neutral-400' : 'text-red-300'
                 }`}
               >
-                {result.basePassesSoil
-                  ? t('calculator.ground.statusBareOk')
-                  : t('calculator.ground.statusNeedsMats')}
+                <GlowingIndicatorDot
+                  tone={result.basePassesSoil ? 'gold' : 'danger'}
+                  className="w-1.5 h-1.5"
+                />
+                <span>
+                  {result.basePassesSoil
+                    ? t('calculator.ground.statusBareOk')
+                    : t('calculator.ground.statusNeedsMats')}
+                </span>
               </div>
             </div>
 
@@ -208,7 +229,12 @@ export const OutriggerPressurePanel: React.FC<OutriggerPressurePanelProps> = ({
                 className="text-lg font-bold text-[var(--white)] font-mono tabular-nums"
                 dir="ltr"
               >
-                {result.requiredAreaM2.toFixed(1)} m²
+                <AnimatedNumber
+                  value={result.requiredAreaM2}
+                  decimals={1}
+                  suffix=" m²"
+                  glowTone="gold"
+                />
               </div>
               <div className="text-[11px] text-neutral-500 tabular-nums">
                 {isCrawler
@@ -227,11 +253,25 @@ export const OutriggerPressurePanel: React.FC<OutriggerPressurePanelProps> = ({
                 className="text-lg font-bold text-[var(--accent-gold)] font-mono tabular-nums"
                 dir="ltr"
               >
-                {result.recommendedMatWidthM.toFixed(1)}×
-                {result.recommendedMatLengthM.toFixed(1)}m
+                <AnimatedNumber
+                  value={result.recommendedMatWidthM}
+                  decimals={1}
+                  glowTone="gold"
+                />
+                ×
+                <AnimatedNumber
+                  value={result.recommendedMatLengthM}
+                  decimals={1}
+                  suffix="m"
+                  glowTone="gold"
+                />
               </div>
               <div className="text-[11px] text-neutral-500 font-mono tabular-nums" dir="ltr">
-                {Math.round(result.recommendedPressureKpa)} kPa
+                <AnimatedNumber
+                  value={result.recommendedPressureKpa}
+                  decimals={0}
+                  suffix=" kPa"
+                />
               </div>
             </div>
           </div>
@@ -243,14 +283,23 @@ export const OutriggerPressurePanel: React.FC<OutriggerPressurePanelProps> = ({
                 {t('calculator.ground.baseVsAllowable')}
               </span>
               <span className="font-mono text-neutral-200" dir="ltr">
-                {Math.round(result.basePressureKpa)} / {result.allowableKpa} kPa (
-                {result.baseSoilUtilizationPct.toFixed(0)}%)
+                <AnimatedNumber value={result.basePressureKpa} decimals={0} /> /{' '}
+                {result.allowableKpa} kPa (
+                <AnimatedNumber
+                  value={result.baseSoilUtilizationPct}
+                  decimals={0}
+                  suffix="%"
+                  glowTone={result.basePassesSoil ? 'gold' : 'danger'}
+                />
+                )
               </span>
             </div>
-            <div className="h-2 bg-[var(--line)]/25 overflow-hidden" dir="ltr">
+            <div className="h-2 bg-[var(--line)]/25 overflow-hidden relative" dir="ltr">
               <div
-                className={`h-full transition-transform origin-left duration-300 ${
-                  result.basePassesSoil ? 'bg-[var(--accent-gold)]' : 'bg-red-400'
+                className={`relative h-full overflow-hidden ec-meter-shimmer transition-[transform,background-color,box-shadow] origin-left duration-500 ease-out ${
+                  result.basePassesSoil
+                    ? 'bg-[var(--accent-gold)] ec-meter-glow-gold'
+                    : 'bg-red-400 ec-meter-glow-danger'
                 }`}
                 style={{
                   transform: `scaleX(${Math.min(1, result.baseSoilUtilizationPct / 100)})`,

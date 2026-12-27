@@ -465,6 +465,112 @@
   animation: ecCargoHoverSway 3.2s ease-in-out infinite;
 }
 
+/* Bottom-exit telescoping boom protruding ~4-5mm past the outer header frame */
+@keyframes ecBoomTipDownOut {
+  0%, 2% {
+    transform: translate3d(-22px, -22px, 0);
+    opacity: 0;
+  }
+  16%, 80% {
+    transform: translate3d(0px, 0px, 0);
+    opacity: 1;
+  }
+  94%, 100% {
+    transform: translate3d(-22px, -22px, 0);
+    opacity: 0;
+  }
+}
+
+/* Total cable height = 30px; retracted = 6px (scaleY 0.2); delta = 24px */
+@keyframes ecCargoCableDropShort {
+  0%, 6% {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+  16%, 28% {
+    transform: scaleY(0.2);
+    opacity: 1;
+  }
+  48% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  56% {
+    transform: scaleY(0.88);
+    opacity: 1;
+  }
+  63%, 76% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  88% {
+    transform: scaleY(0.2);
+    opacity: 1;
+  }
+  96%, 100% {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+/* Exact 1:1 lockstep with ecCargoCableDropShort: 0px = scaleY(1), -24px = scaleY(0.2) */
+@keyframes ecCargoLogoRigShort {
+  0%, 6% {
+    transform: translate3d(-50%, -24px, 0) scale(0.76) rotate(-4deg);
+    opacity: 0;
+  }
+  16% {
+    transform: translate3d(-50%, -24px, 0) scale(0.88) rotate(2.6deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(-50%, -24px, 0) scale(0.9) rotate(-1.4deg);
+    opacity: 1;
+  }
+  48% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(2.2deg);
+    opacity: 1;
+  }
+  56% {
+    transform: translate3d(-50%, -2.88px, 0) scale(1) rotate(-1.6deg);
+    opacity: 1;
+  }
+  63% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(1deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(-0.7deg);
+    opacity: 1;
+  }
+  76% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(0.3deg);
+    opacity: 1;
+  }
+  88% {
+    transform: translate3d(-50%, -24px, 0) scale(0.86) rotate(-2deg);
+    opacity: 1;
+  }
+  96%, 100% {
+    transform: translate3d(-50%, -24px, 0) scale(0.76) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+.ec-boom-tip-down-out {
+  animation: ecBoomTipDownOut 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-cargo-cable-drop-short {
+  transform-origin: 50% 0%;
+  animation: ecCargoCableDropShort 5.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.ec-cargo-logo-rig-short {
+  transform-origin: 50% 0%;
+  animation: ecCargoLogoRigShort 5.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 .ec-cargo-logo-img {
   filter:
     drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.72))
@@ -564,6 +670,236 @@ html[data-theme='light'] .ec-range-input::-webkit-slider-thumb {
 html[data-theme='light'] .ec-range-input::-moz-range-thumb {
   border-color: #ffffff;
   background: #8c6711;
+}
+
+/* Crane Lifting Capacity & Rental Estimator: smooth glows and recalculation highlights */
+@keyframes ecCalcDotPulseGold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 172, 63, 0.55), 0 0 8px rgba(220, 172, 63, 0.65);
+    opacity: 0.9;
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(220, 172, 63, 0), 0 0 14px rgba(220, 172, 63, 0.95);
+    opacity: 1;
+  }
+}
+
+@keyframes ecCalcDotPulseAmber {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55), 0 0 8px rgba(251, 191, 36, 0.65);
+    opacity: 0.9;
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(251, 191, 36, 0), 0 0 14px rgba(251, 191, 36, 0.95);
+    opacity: 1;
+  }
+}
+
+@keyframes ecCalcDotPulseDanger {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.6), 0 0 8px rgba(248, 113, 113, 0.7);
+    opacity: 0.9;
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(248, 113, 113, 0), 0 0 15px rgba(248, 113, 113, 1);
+    opacity: 1;
+  }
+}
+
+@keyframes ecCalcValueFlashGold {
+  0% {
+    text-shadow: 0 0 16px rgba(220, 172, 63, 0.9), 0 0 6px rgba(253, 230, 138, 0.65);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(220, 172, 63, 0);
+  }
+}
+
+@keyframes ecCalcValueFlashDanger {
+  0% {
+    text-shadow: 0 0 16px rgba(248, 113, 113, 0.95), 0 0 6px rgba(254, 202, 202, 0.65);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(248, 113, 113, 0);
+  }
+}
+
+@keyframes ecCalcCardGlowGold {
+  0% {
+    box-shadow: 0 0 0 1px rgba(220, 172, 63, 0.65), 0 0 22px rgba(220, 172, 63, 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 172, 63, 0), 0 0 0 rgba(220, 172, 63, 0);
+  }
+}
+
+@keyframes ecCalcCardGlowDanger {
+  0% {
+    box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.7), 0 0 22px rgba(248, 113, 113, 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0), 0 0 0 rgba(248, 113, 113, 0);
+  }
+}
+
+@keyframes ecMeterTipSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.ec-calc-dot-gold {
+  animation: ecCalcDotPulseGold 2.1s ease-in-out infinite;
+}
+
+.ec-calc-dot-amber {
+  animation: ecCalcDotPulseAmber 1.65s ease-in-out infinite;
+}
+
+.ec-calc-dot-danger {
+  animation: ecCalcDotPulseDanger 1.25s ease-in-out infinite;
+}
+
+.ec-calc-value-flash-gold {
+  animation: ecCalcValueFlashGold 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-calc-value-flash-danger {
+  animation: ecCalcValueFlashDanger 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-calc-card-pulse-gold {
+  animation: ecCalcCardGlowGold 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-calc-card-pulse-danger {
+  animation: ecCalcCardGlowDanger 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-meter-glow-gold {
+  box-shadow: 0 0 12px rgba(220, 172, 63, 0.65);
+}
+
+.ec-meter-glow-amber {
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.72);
+}
+
+.ec-meter-glow-danger {
+  box-shadow: 0 0 14px rgba(248, 113, 113, 0.8);
+}
+
+.ec-meter-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: ecMeterTipSweep 2.4s ease-in-out infinite;
+}
+
+html[data-theme='light'] .ec-calc-dot-gold {
+  box-shadow: 0 0 6px rgba(140, 103, 17, 0.55);
+}
+
+html[data-theme='light'] .ec-meter-glow-gold {
+  box-shadow: 0 0 10px rgba(140, 103, 17, 0.45);
+}
+
+html[data-theme='light'] .ec-meter-glow-danger {
+  box-shadow: 0 0 10px rgba(185, 28, 28, 0.48);
+}
+
+/* Miniature 3D working crane driving beside the header frame & hoisting CRANES logo */
+@keyframes ecMiniCraneDrive {
+  0% {
+    transform: translate3d(-14px, 0px, 0) scale(0.94);
+    opacity: 0;
+  }
+  12% {
+    transform: translate3d(2px, -1px, 0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(0px, -1px, 0) scale(1);
+    opacity: 1;
+  }
+  82% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 1;
+  }
+  96%, 100% {
+    transform: translate3d(14px, 0px, 0) scale(0.94);
+    opacity: 0;
+  }
+}
+
+/* Lockstep with ecCargoCableDrop (cable height = 66px; delta = 57.5px) */
+@keyframes ecMiniCargoDrop {
+  0%, 6% {
+    transform: translate3d(-50%, -57.5px, 0) scale(0.72) rotate(-3deg);
+    opacity: 0;
+  }
+  16% {
+    transform: translate3d(-50%, -57.5px, 0) scale(0.84) rotate(2.4deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(-50%, -57.5px, 0) scale(0.88) rotate(-1.2deg);
+    opacity: 1;
+  }
+  48% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(2deg);
+    opacity: 1;
+  }
+  56% {
+    transform: translate3d(-50%, -4px, 0) scale(1) rotate(-1.4deg);
+    opacity: 1;
+  }
+  63% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(0.9deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(-0.6deg);
+    opacity: 1;
+  }
+  76% {
+    transform: translate3d(-50%, 0px, 0) scale(1) rotate(0.3deg);
+    opacity: 1;
+  }
+  88% {
+    transform: translate3d(-50%, -57.5px, 0) scale(0.84) rotate(-2deg);
+    opacity: 1;
+  }
+  96%, 100% {
+    transform: translate3d(-50%, -57.5px, 0) scale(0.72) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+.ec-mini-crane-drive {
+  animation: ecMiniCraneDrive 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ec-mini-cargo-drop {
+  transform-origin: 50% 0%;
+  animation: ecMiniCargoDrop 5.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 

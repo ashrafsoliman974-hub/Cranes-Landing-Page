@@ -1,10 +1,10 @@
 {
   "brand": {
-    "name": "Egypt Cranes",
+    "name": "专业工程承包 - CRANES",
     "legalName": "专业工程承包公司 \"CRANES\"",
     "tagline": "自 1990 年起吊装巨构",
     "subTagline": "吊装更高，建设更宏伟",
-    "copyright": "© 2026 Egypt Cranes — 保留所有权利。"
+    "copyright": "© 2026 专业工程承包 - CRANES — 保留所有权利。"
   },
   "nav": {
     "home": "首页",
@@ -50,16 +50,16 @@
   },
   "seo": {
     "ogLocale": "zh_CN",
-    "defaultDescription": "Egypt Cranes（专业工程承包公司 CRANES）自 1990 年立足埃及，拥有 100+ 台起重机（最大 800T）、250+ 工程项目及 35+ 年经验，提供 24/7 支持。",
+    "defaultDescription": "专业工程承包 - CRANES 自 1990 年立足埃及，拥有 100+ 台起重机（最大 800T）、250+ 工程项目及 35+ 年经验，提供 24/7 支持。",
     "jsonLdDescription": "拥有 100+ 台最大 800T 起重机、250+ 完工项目、35+ 年行业经验，并在埃及及中东北非地区提供 24/7 吊装支持。",
     "pages": {
       "home": {
         "title": "首页",
-        "description": "Egypt Cranes — 1990 年起中东北非地区领先的重型起重机车队，提供起重机租赁、起重机销售及最高 800T 吊装方案设计。"
+        "description": "专业工程承包 - CRANES — 1990 年起中东北非地区领先的重型起重机车队，提供起重机租赁、起重机销售及最高 800T 吊装方案设计。"
       },
       "about": {
         "title": "关于我们",
-        "description": "Egypt Cranes 成立于 1990 年（埃及股份有限公司），持有 ISO 9001:2015、ISO 14001:2015 和 ISO 45001:2018 认证。"
+        "description": "专业工程承包 - CRANES 成立于 1990 年（埃及股份有限公司），持有 ISO 9001:2015、ISO 14001:2015 和 ISO 45001:2018 认证。"
       },
       "fleet": {
         "title": "设备车队",
@@ -79,7 +79,7 @@
       },
       "media": {
         "title": "媒体中心",
-        "description": "查看 Egypt Cranes 现场吊装图库与工程技术文章。"
+        "description": "查看专业工程承包 - CRANES 现场吊装图库与工程技术文章。"
       },
       "blog": {
         "title": "行业博客",
@@ -87,17 +87,17 @@
       },
       "careers": {
         "title": "加入我们",
-        "description": "欢迎吊装工程师与持证操作手加入位于埃及开罗的 Egypt Cranes 团队。"
+        "description": "欢迎吊装工程师与持证操作手加入位于埃及开罗的专业工程承包 - CRANES 团队。"
       },
       "contact": {
         "title": "联系我们",
-        "description": "联系 Egypt Cranes（开罗赫利奥波利斯 El Nozha 街 41 号）或在线预订起重机，当日提供报价，最长响应时间不超过 48 小时。"
+        "description": "联系专业工程承包 - CRANES（开罗赫利奥波利斯 El Nozha 街 41 号）或在线预订起重机，当日提供报价，最长响应时间不超过 48 小时。"
       }
     }
   },
   "home": {
     "aboutTeaserTitle": "中东和北非地区规模领先的起重机车队",
-    "aboutTeaserBody": "自 1990 年作为埃及股份有限公司成立以来，Egypt Cranes 运营 100+ 台最大起重量达 800T 的起重机车队，已成功交付 250+ 个重型吊装工程项目。",
+    "aboutTeaserBody": "自 1990 年作为埃及股份有限公司成立以来，专业工程承包 - CRANES 运营 100+ 台最大起重量达 800T 的起重机车队，已成功交付 250+ 个重型吊装工程项目。",
     "brandsTitle": "合作品牌制造商",
     "fleetSectionTitle": "设备车队分类",
     "servicesSectionTitle": "工程服务项目",
@@ -115,9 +115,9 @@
       "certificates": "资质认证 (ISO)"
     },
     "historyHeading": "专业工程承包公司 \"CRANES\" — 始于 1990 年",
-    "historyBody": "Egypt Cranes 于 1990 年在埃及成立（埃及股份有限公司），拥有 35+ 年重型吊装经验、100+ 台最高 800T 起重机，并在埃及及中东北非地区完成 250+ 个项目。",
+    "historyBody": "专业工程承包 - CRANES 于 1990 年在埃及成立（埃及股份有限公司），拥有 35+ 年重型吊装经验、100+ 台最高 800T 起重机，并在埃及及中东北非地区完成 250+ 个项目。",
     "teamNote": "管理团队与工程师详细介绍待补充。",
-    "certificatesIntro": "Egypt Cranes 严格执行国际质量、环境与职业健康安全管理体系认证："
+    "certificatesIntro": "专业工程承包 - CRANES 严格执行国际质量、环境与职业健康安全管理体系认证："
   },
   "fleet": {
     "title": "设备车队",
@@ -303,6 +303,77 @@
       "matLabel": "路基箱",
       "recommendedPressureLabel": "采用推荐尺寸后",
       "disclaimer": "本模块基于参考整机工作重量进行初步估算。实际地基承载力验算须以原厂支腿/履带反力计算软件、地下管线勘查及岩土工程报告为准。"
+    },
+    "rental": {
+      "title": "租赁费用与进出场估算器",
+      "subtitle": "为 {{model}}（{{capacity}}）生成参考租赁预算，涵盖租期折扣、班次安排、区域进出场运输及配套人员服务。",
+      "currencyLabel": "币种",
+      "compactLabel": "预计租金（{{count}} {{unit}}）",
+      "adjustEstimate": "调整费用估算",
+      "durationLabel": "租赁周期",
+      "dayUnitShort": "天",
+      "units": {
+        "day": "按天",
+        "week": "按周",
+        "month": "按月"
+      },
+      "unitsPlural": {
+        "day": "天",
+        "week": "周",
+        "month": "个月"
+      },
+      "billableDays": "计费作业天数：{{days}} 天",
+      "discountApplied": "已享租期折扣：-{{pct}}%",
+      "discountHint": "满 7 天自动享受长期折扣",
+      "shiftLabel": "作业班次",
+      "shifts": {
+        "single": "单班",
+        "extended": "加班班次",
+        "double": "24小时双班"
+      },
+      "regionLabel": "项目区域（进出场运输）",
+      "regions": {
+        "greater-cairo": "大开罗及新行政首都",
+        "alexandria-delta": "亚历山大及三角洲",
+        "suez-red-sea": "苏伊士、苏赫纳及红海",
+        "upper-egypt": "上埃及地区",
+        "remote-desert": "偏远沙漠工地"
+      },
+      "mobNoteSelfPropelled": "自行转场 + 约 {{count}} 车配重往返运输",
+      "mobNoteLowboy": "预计需 {{count}} 车重型低平板往返运输",
+      "addonsTitle": "人员与吊装配套服务",
+      "includedNote": "基础租金已含持证操作手",
+      "dryLeaseNote": "不含操作手（干租，基础价减 8%）",
+      "addons": {
+        "operator": "持证起重机操作手",
+        "riggingCrew": "司索工与信号指挥团队",
+        "riggingCrewNote": "全程配备持证司索工及信号员",
+        "liftingPlan": "工程吊装方案（CAD）",
+        "liftingPlanNote": "一次性编制吊装方案及施工组织设计",
+        "nightWork": "夜间施工照明与安全配套",
+        "nightWorkNote": "夜间作业加收租金 12% 安全附加费"
+      },
+      "totalEstimateLabel": "预计总费用区间",
+      "effectiveDailyLabel": "综合日均单价",
+      "breakdownTitle": "费用明细构成",
+      "legend": {
+        "rental": "基础租金",
+        "shift": "班次加价",
+        "mob": "进出场",
+        "addons": "附加服务"
+      },
+      "lines": {
+        "baseRental": "基础租金（{{days}} 天）",
+        "shiftAdjustment": "延长班次费用",
+        "mobilization": "进出场运输（{{count}} 车次）",
+        "riggingCrew": "司索与信号团队",
+        "liftingPlan": "吊装方案编制",
+        "nightSurcharge": "夜间施工与安全费",
+        "midpoint": "参考中值"
+      },
+      "requestQuoteCta": "携带此估算获取正式报价",
+      "disclaimer": "以上为非约束性市场参考区间，不含增值税、偏远工地燃油及特种道路通行许可。最终报价以现场技术勘察后为准。",
+      "fxNote": "美元金额按参考汇率估算（1 美元 ≈ {{rate}} 埃及镑）。"
     }
   },
   "services": {
@@ -365,10 +436,96 @@
   },
   "careers": {
     "title": "加入我们",
-    "heading": "加入 Egypt Cranes 团队",
-    "body": "当前招聘职位正在更新中，欢迎将您的简历直接发送至公司官方邮箱。",
-    "emailAction": "发送简历",
-    "emailSubject": "求职申请 - Egypt Cranes"
+    "heading": "加入专业工程承包 - CRANES 团队",
+    "body": "我们长期诚聘重型吊装工程师、持证起重机操作手、维保技师及项目协调员。请填写申请表并将简历上传至以您姓名命名的 Google Drive 文件夹，随后可直接通过公司 WhatsApp 发送申请。",
+    "emailAction": "邮件发送简历",
+    "emailSubject": "求职申请 - 专业工程承包 - CRANES",
+    "applyNowCta": "立即申请并上传简历",
+    "directWhatsappCta": "联系公司 WhatsApp",
+    "openRolesHeading": "当前招聘职位",
+    "applyForRole": "申请此职位",
+    "form": {
+      "heading": "在线求职申请 — 加入 CRANES 团队",
+      "subheading": "填写您的资料并上传简历，可自动在 Google Drive 创建以您姓名命名的文件夹保存简历。",
+      "fullName": "姓名",
+      "fullNamePlaceholder": "例如：Ahmed Mohamed Ali",
+      "email": "电子邮箱",
+      "phone": "电话 / WhatsApp",
+      "position": "应聘职位",
+      "generalRoleOption": "综合申请（不限职位）",
+      "customRoleOption": "其他职位（手动填写）",
+      "customRoleLabel": "目标职位名称",
+      "customRolePlaceholder": "例如：400T 履带式起重机操作手",
+      "experienceYears": "工作年限",
+      "experiencePlaceholder": "例如：5 年",
+      "city": "所在城市",
+      "cityPlaceholder": "例如：开罗",
+      "portfolioUrl": "LinkedIn 或作品链接（选填）",
+      "coverNote": "个人简介（选填）",
+      "coverNotePlaceholder": "请简述您的经验、证书或操作过的设备型号...",
+      "cvLabel": "个人简历 (CV)",
+      "cvDropPrompt": "拖拽简历至此或点击选择文件",
+      "cvFormatsHint": "支持格式：PDF、DOC、DOCX（最大 8 MB）",
+      "changeFile": "更换文件",
+      "removeFile": "移除文件",
+      "cvTypeError": "仅支持上传 PDF、DOC 或 DOCX 格式文件。",
+      "cvSizeError": "文件大小不能超过 8 MB。",
+      "cvRequired": "请先上传个人简历再提交。",
+      "nameRequired": "请输入姓名（至少 2 个字符）。",
+      "emailInvalid": "请输入有效的电子邮箱地址。",
+      "phoneRequired": "请输入有效的电话 / WhatsApp 号码。",
+      "roleRequired": "请填写目标职位名称。",
+      "portfolioInvalid": "链接必须以 http:// 或 https:// 开头。",
+      "driveTitle": "将简历保存至 Google Drive 个人专属文件夹",
+      "driveDescription": "连接 Google Drive 后，系统将在招聘总目录下自动创建名为“{{folder}}”的文件夹并上传简历，同时将链接写入 WhatsApp 申请消息。",
+      "applicantFolderSample": "申请人姓名",
+      "driveConnectButton": "连接 Google Drive 上传简历",
+      "driveConnecting": "正在连接 Google Drive...",
+      "driveConnected": "已连接 Google Drive",
+      "driveReadyBadge": "就绪 — 提交时将自动创建文件夹并上传简历",
+      "driveDisconnect": "断开连接",
+      "driveConnectError": "无法连接 Google Drive，请重试或直接提交。",
+      "driveUploadError": "上传至 Google Drive 失败，请检查权限后重试。",
+      "driveSessionExpired": "Google Drive 会话已过期，请重新连接。",
+      "uploadingDrive": "正在创建文件夹并上传简历至 Drive...",
+      "submitting": "正在提交申请...",
+      "submit": "提交申请并跳转 WhatsApp",
+      "submitError": "提交失败，请重试。",
+      "whatsappFlowNote": "提交后将出现确认卡片，点击按钮即可将申请详情与 Drive 链接发送至公司 WhatsApp。"
+    },
+    "success": {
+      "title": "求职申请已提交！",
+      "subtitle": "感谢 {{name}}，您对“{{role}}”职位的申请已登记。",
+      "refLabel": "申请编号",
+      "driveUploadedTitle": "已创建文件夹并上传简历至 Google Drive",
+      "driveUploadedBody": "简历已保存至“{{folder}}”文件夹，链接已自动加入 WhatsApp 消息。",
+      "openDriveFolder": "打开 Google Drive 文件夹",
+      "openDriveCv": "查看简历文件",
+      "drivePendingTitle": "尚未上传至 Google Drive",
+      "drivePendingBody": "您现在可以连接 Google Drive 创建“{{folder}}”文件夹并上传简历，随后链接将自动填入 WhatsApp 消息。",
+      "uploadDriveNow": "立即创建文件夹并上传",
+      "connectAndUploadDrive": "连接 Google Drive 并上传",
+      "sendWhatsapp": "通过公司 WhatsApp 发送申请",
+      "submitAnother": "提交新申请",
+      "whatsappWithDriveHint": "点击上方按钮将打开预填好资料及 Google Drive 链接的 WhatsApp 对话。",
+      "whatsappAttachHint": "点击上方按钮发送资料，并请记得在 WhatsApp 对话中直接附加简历文件。"
+    },
+    "whatsapp": {
+      "quickPrefill": "您好 {{brand}}，我想咨询招聘职位并发送我的简历。",
+      "header": "新求职申请 — {{brand}}",
+      "refLabel": "编号",
+      "nameLabel": "姓名",
+      "roleLabel": "职位",
+      "phoneLabel": "电话",
+      "emailLabel": "邮箱",
+      "experienceLabel": "经验",
+      "cityLabel": "城市",
+      "cvFileLabel": "简历文件名",
+      "driveFolderLabel": "Google Drive 文件夹",
+      "driveFileLabel": "Google Drive 简历链接",
+      "attachReminder": "说明：我将在此 WhatsApp 对话中直接附加简历文件。",
+      "noteLabel": "简介"
+    }
   },
   "contact": {
     "title": "联系我们",
@@ -405,7 +562,7 @@
     "dismiss": "关闭"
   },
   "whatsapp": {
-    "prefill": "您好 Egypt Cranes，我想咨询起重机租赁与预订事宜。"
+    "prefill": "您好 专业工程承包 - CRANES，我想咨询起重机租赁与预订事宜。"
   },
   "booking": {
     "title": "预订起重机",
@@ -428,8 +585,8 @@
     "rateLimit": "请等待一分钟后再提交新的申请。",
     "required": "此项为必填项",
     "invalidEmail": "请输入有效的电子邮箱地址",
-    "emailSubject": "起重机预订与报价请求 - Egypt Cranes",
-    "emailAutoReply": "感谢联系 Egypt Cranes。我们已收到您的申请，将在当日提供报价，最长响应时间不超过 48 小时。"
+    "emailSubject": "起重机预订与报价请求 - 专业工程承包 - CRANES",
+    "emailAutoReply": "感谢联系专业工程承包 - CRANES。我们已收到您的申请，将在当日提供报价，最长响应时间不超过 48 小时。"
   },
   "map": {
     "apiKeyNotice": "交互式 Google 地图预览需要配置 VITE_GOOGLE_MAPS_API_KEY。",
@@ -442,7 +599,7 @@
     "reload": "重新加载"
   },
   "admin": {
-    "title": "Egypt Cranes 管理后台",
+    "title": "专业工程承包 - CRANES 管理后台",
     "verifyingSession": "正在验证会话...",
     "pendingModule": "管理员认证与内容管理模块将在管理后台阶段启用。",
     "livePreviewBtn": "实时预览",
@@ -451,13 +608,50 @@
     "nav": {
       "overview": "概览与审核队列",
       "bookings": "预订收件箱",
+      "careerApps": "求职申请",
       "fleet": "设备车队与分类",
       "projects": "项目与行业",
       "media": "图库与媒体库",
       "articles": "文章博客",
       "content": "页面模块与 SEO",
       "sanitySync": "Sanity 同步监控",
+      "googleDrive": "Google Drive 文件",
       "audit": "变更日志与管理员"
+    },
+    "careers": {
+      "title": "求职申请管理",
+      "subtitle": "审核应聘者资料，并将简历归档至公司 Google Drive 中以申请人命名的文件夹。",
+      "searchPlaceholder": "按姓名、电话、邮箱或职位搜索...",
+      "filterAll": "全部状态",
+      "colApplicant": "申请人",
+      "colRole": "应聘职位",
+      "colCvDrive": "简历 / Drive",
+      "colStatus": "状态",
+      "colDate": "日期",
+      "colActions": "操作",
+      "folder": "文件夹",
+      "notArchived": "尚未归档",
+      "empty": "暂无求职申请。",
+      "viewDetails": "查看详情",
+      "delete": "删除",
+      "confirmDelete": "确认删除",
+      "notesLabel": "人事备注",
+      "saveNotes": "保存备注",
+      "driveArchiveTitle": "归档简历至公司 Google Drive",
+      "driveArchiveHint": "将在招聘目录下创建/复用“{{folder}}”文件夹，上传简历并保存链接至此记录。",
+      "uploadCvToDrive": "上传简历至申请人文件夹",
+      "connectAndArchive": "连接 Google Drive 并归档",
+      "driveUploadSuccess": "已创建申请人文件夹并成功归档简历。",
+      "driveConnectError": "连接 Google Drive 失败。",
+      "driveUploadError": "上传至 Google Drive 失败。",
+      "driveSessionExpired": "Google Drive 会话已过期，请重新连接。",
+      "status": {
+        "new": "新申请",
+        "reviewing": "审核中",
+        "interview": "面试",
+        "hired": "已录用",
+        "rejected": "已拒绝"
+      }
     },
     "auth": {
       "loginSubtitle": "使用授权管理员邮箱和密码登录。",
@@ -657,6 +851,67 @@
       "what": "内容",
       "emptyLogs": "暂无操作记录。",
       "addAdmin": "添加管理员"
+    },
+    "drive": {
+      "title": "Google Drive 文件管理",
+      "connectTitle": "连接 Google Drive",
+      "connectDesc": "连接您的 Google Drive 帐户，在用户授权下直接从管理后台浏览、搜索、上传、整理和管理文件与文件夹。",
+      "signInButton": "使用 Google 账号登录",
+      "connecting": "正在连接...",
+      "checkingAuth": "正在检查连接...",
+      "signInFailed": "登录已取消或被拦截。请允许弹窗后重试。",
+      "sessionExpired": "Google Drive 会话已过期，请重新登录以继续。",
+      "disconnect": "断开连接",
+      "uploadBtn": "上传文件",
+      "newFolderBtn": "新建文件夹",
+      "refreshBtn": "刷新",
+      "retryBtn": "重试",
+      "searchPlaceholder": "搜索 Drive 文件...",
+      "clearSearch": "清除搜索",
+      "myDrive": "我的云端硬盘",
+      "filters": {
+        "all": "全部",
+        "folders": "文件夹",
+        "images": "图片",
+        "pdf": "PDF",
+        "docs": "文档",
+        "sheets": "表格"
+      },
+      "colName": "名称",
+      "colSize": "大小",
+      "colModified": "修改日期",
+      "colActions": "操作",
+      "download": "下载",
+      "copyLink": "复制链接",
+      "openInDrive": "在 Drive 中打开",
+      "rename": "重命名",
+      "delete": "删除",
+      "loadMore": "加载更多",
+      "emptyFolder": "此文件夹当前为空。",
+      "emptySearch": "没有匹配的文件。",
+      "loadFailed": "无法从 Google Drive 加载文件。",
+      "uploadFailed": "无法上传文件到 Google Drive。",
+      "uploadSuccess": "已成功上传 {{count}} 个文件至 Google Drive。",
+      "folderCreated": "文件夹创建成功。",
+      "renamedSuccess": "重命名成功。",
+      "trashedSuccess": "已移至回收站。",
+      "deletedSuccess": "已永久删除。",
+      "linkCopied": "文件链接已复制。",
+      "actionFailed": "操作未能完成。",
+      "newFolderTitle": "新建文件夹",
+      "folderNamePlaceholder": "文件夹名称",
+      "create": "创建",
+      "cancel": "取消",
+      "renameConfirmTitle": "确认重命名",
+      "renameConfirmDesc": "确认在 Google Drive 中重命名“{{name}}”？",
+      "confirmRename": "确认重命名",
+      "trashConfirmTitle": "移至回收站？",
+      "trashConfirmDesc": "确定将“{{name}}”移至 Google Drive 回收站吗？您之后可以从回收站恢复。",
+      "deletePermanentTitle": "确认永久删除？",
+      "deletePermanentDesc": "确认永久删除“{{name}}”吗？此操作无法撤销。",
+      "deletePermanentlyToggle": "永久删除（跳过回收站）",
+      "confirmTrash": "移至回收站",
+      "confirmDeletePermanent": "永久删除"
     },
     "sanitySync": {
       "title": "Sanity 同步监控",

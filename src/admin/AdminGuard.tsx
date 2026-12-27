@@ -13,6 +13,7 @@ import { Lock, LogIn, Mail, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo } from '../components/BrandLogo';
 import { auth, db } from '../lib/firebase';
+import { clearDriveAccessToken } from '../lib/googleDriveAuth';
 
 export interface AdminContextValue {
   user: User;
@@ -107,6 +108,7 @@ export const AdminGuard: React.FC<AdminGuardProps> = ({ renderDashboard }) => {
   const [idleRemainingSec, setIdleRemainingSec] = useState(IDLE_TIMEOUT_SEC);
 
   const handleSignOut = useCallback(async () => {
+    clearDriveAccessToken();
     await signOut(auth);
   }, []);
 

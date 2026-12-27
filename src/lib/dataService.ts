@@ -20,6 +20,8 @@ import type {
   ArticleItem,
   BookingPayload,
   BookingSubmissionResult,
+  CareerApplicationPayload,
+  CareerApplicationSubmissionResult,
   FaqItem,
   FleetCategoryMeta,
   FleetItem,
@@ -292,14 +294,36 @@ export async function fetchPublicSiteSettings(): Promise<PublicSiteSettings> {
     const normalizedLegalName = {
       ...parsedLegalName,
       ar:
-        parsedLegalName.ar.includes('الشركة المتخصصة للمقاولات')
+        parsedLegalName.ar.includes('الشركة المتخصصة للمقاولات') ||
+        parsedLegalName.ar.includes('المقالات التخصصية')
           ? defaults.legalName.ar
           : parsedLegalName.ar,
     };
 
+    const parsedName = data.name
+      ? parseTrilingualObj(data.name, defaults.name)
+      : defaults.name;
+    const normalizedName = {
+      ...parsedName,
+      ar:
+        parsedName.ar.includes('إيجيبت كرينز') ||
+        parsedName.ar.includes('ايجبت كرينز') ||
+        parsedName.ar.includes('المقالات التخصصية')
+          ? defaults.name.ar
+          : parsedName.ar,
+      en:
+        parsedName.en.trim().toLowerCase() === 'egypt cranes'
+          ? defaults.name.en
+          : parsedName.en,
+      zh:
+        parsedName.zh.trim().toLowerCase() === 'egypt cranes'
+          ? defaults.name.zh
+          : parsedName.zh,
+    };
+
     return {
       ...defaults,
-      name: data.name ? parseTrilingualObj(data.name, defaults.name) : defaults.name,
+      name: normalizedName,
       legalName: normalizedLegalName,
       companyType: data.companyType
         ? parseTrilingualObj(data.companyType, defaults.companyType)
@@ -943,3 +967,83 @@ export async function submitBookingRequest(
 
   return { bookingId, emailSent };
 }
+
+export async function submitCareerApplication(
+  payload: CareerApplicationPayload
+): Promise<CareerApplicationSubmissionResult> {
+  if (payload.honeypot && payload.honeypot.trim().length > 0) {
+    throw new Error('Rejected submission');
+  }
+
+  const safeOptionalUrl = (raw?: string, maxLen = 600): string => {
+    const trimmed = (raw ?? '').trim().slice(0, maxLen);
+    if (!trimmed) return '';
+    return /^(https?:\/\/|\/)/i.test(trimmed) ? trimmed : '';
+  };
+
+  const normalized: Record<string, unknown> = {
+    fullName: payload.fullName.trim().slice(0, 150),
+    email: payload.email.trim().slice(0, 200),
+    phone: payload.phone.trim().slice(0, 40),
+    roleId: (payload.roleId ?? 'general').trim().slice(0, 128),
+    roleTitle: payload.roleTitle.trim().slice(0, 200),
+    experienceYears: (payload.experienceYears ?? '').trim().slice(0, 40),
+    city: (payload.city ?? '').trim().slice(0, 120),
+    portfolioUrl: safeOptionalUrl(payload.portfolioUrl, 500),
+    coverNote: (payload.coverNote ?? '').trim().slice(0, 2000),
+    cvFileName: payload.cvFileName.trim().slice(0, 250) || 'resume.pdf',
+    cvFileSize: Math.max(0, Math.min(10485760, Math.round(payload.cvFileSize || 0))),
+    cvMimeType:
+      payload.cvMimeType.trim().slice(0, 150) || 'application/octet-stream',
+    driveFolderId: (payload.driveFolderId ?? '').trim().slice(0, 150),
+    driveFolderUrl: safeOptionalUrl(payload.driveFolderUrl, 600),
+    driveFileId: (payload.driveFileId ?? '').trim().slice(0, 150),
+    driveFileUrl: safeOptionalUrl(payload.driveFileUrl, 600),
+    locale: payload.locale,
+    status: 'new' as const,
+    createdAt: serverTimestamp(),
+  };
+
+  const path = 'career_applications';
+  let applicationId = '';
+  try {
+    const docRef = await addDoc(collection(db, path), normalized);
+    applicationId = docRef.id;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+  }
+
+  let emailSent = false;
+  try {
+    const resp = await fetch('/api/careers/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        applicationId,
+        fullName: normalized.fullName,
+        email: normalized.email,
+        phone: normalized.phone,
+        roleTitle: normalized.roleTitle,
+        experienceYears: normalized.experienceYears,
+        city: normalized.city,
+        portfolioUrl: normalized.portfolioUrl,
+        coverNote: normalized.coverNote,
+        cvFileName: normalized.cvFileName,
+        cvFileSize: normalized.cvFileSize,
+        driveFolderUrl: normalized.driveFolderUrl,
+        driveFileUrl: normalized.driveFileUrl,
+        locale: normalized.locale,
+        honeypot: '',
+      }),
+    });
+    if (resp.ok) {
+      const json = (await resp.json()) as { emailSent?: boolean };
+      emailSent = Boolean(json.emailSent);
+    }
+  } catch {
+    // Non-blocking: application record is saved in Firestore
+  }
+
+  return { applicationId, emailSent };
+}
+

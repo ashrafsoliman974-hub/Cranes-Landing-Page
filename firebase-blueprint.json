@@ -221,6 +221,35 @@
       },
       "required": ["fullName", "email", "phone", "craneId", "projectLocation", "startDate", "locale", "status", "createdAt"]
     },
+    "CareerApplication": {
+      "title": "CareerApplication",
+      "description": "Job application metadata submitted from the Join Our Team careers form with optional Google Drive CV folder and file links.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "roleId": { "type": "string", "maxLength": 128 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "experienceYears": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 120 },
+        "portfolioUrl": { "type": "string", "maxLength": 500 },
+        "coverNote": { "type": "string", "maxLength": 2000 },
+        "cvFileName": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "cvFileSize": { "type": "number" },
+        "cvMimeType": { "type": "string", "maxLength": 150 },
+        "driveFolderId": { "type": "string", "maxLength": 150 },
+        "driveFolderUrl": { "type": "string", "maxLength": 600 },
+        "driveFileId": { "type": "string", "maxLength": 150 },
+        "driveFileUrl": { "type": "string", "maxLength": 600 },
+        "locale": { "type": "string", "enum": ["ar", "en", "zh"] },
+        "status": { "type": "string", "enum": ["new", "reviewing", "interview", "hired", "rejected"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "phone", "roleTitle", "cvFileName", "cvFileSize", "cvMimeType", "locale", "status", "createdAt"]
+    },
     "SiteSettings": {
       "title": "SiteSettings",
       "description": "Global site configuration, stats, contact info, SHEQ, careers, menu items, per-page SEO, and backgrounds.",
@@ -312,6 +341,10 @@
     "/bookings/{bookingId}": {
       "schema": { "$ref": "#/entities/BookingRequest" },
       "description": "Customer crane booking and quotation requests (write-only for public, read/update/delete for admins)."
+    },
+    "/career_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/CareerApplication" },
+      "description": "Job applications with CV metadata and Google Drive folder/file URLs (write-only for public, read/update/delete for admins)."
     },
     "/settings/{settingId}": {
       "schema": { "$ref": "#/entities/SiteSettings" },

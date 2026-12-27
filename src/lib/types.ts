@@ -331,6 +331,63 @@ export interface BookingRecord {
   createdAtMs: number;
 }
 
+export type CareerApplicationStatus =
+  | 'new'
+  | 'reviewing'
+  | 'interview'
+  | 'hired'
+  | 'rejected';
+
+export interface CareerApplicationPayload {
+  fullName: string;
+  email: string;
+  phone: string;
+  roleId?: string;
+  roleTitle: string;
+  experienceYears?: string;
+  city?: string;
+  portfolioUrl?: string;
+  coverNote?: string;
+  cvFileName: string;
+  cvFileSize: number;
+  cvMimeType: string;
+  driveFolderId?: string;
+  driveFolderUrl?: string;
+  driveFileId?: string;
+  driveFileUrl?: string;
+  locale: SupportedLanguage;
+  honeypot?: string;
+}
+
+export interface CareerApplicationSubmissionResult {
+  applicationId: string;
+  emailSent: boolean;
+}
+
+export interface CareerApplicationRecord {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  roleId: string;
+  roleTitle: string;
+  experienceYears: string;
+  city: string;
+  portfolioUrl: string;
+  coverNote: string;
+  cvFileName: string;
+  cvFileSize: number;
+  cvMimeType: string;
+  driveFolderId?: string;
+  driveFolderUrl?: string;
+  driveFileId?: string;
+  driveFileUrl?: string;
+  locale: SupportedLanguage;
+  status: CareerApplicationStatus;
+  notes?: string;
+  createdAtMs: number;
+}
+
 export interface MediaAssetItem {
   id: string;
   fileName: string;

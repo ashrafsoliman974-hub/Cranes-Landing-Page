@@ -1,22 +1,25 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { SupportedLanguage } from '../i18n';
+import { resolvePublicText, type FleetCategoryId } from '../lib/types';
+import { useFleetData } from '../lib/usePublicData';
 import { useLanguageSwitch } from './LanguageRouter';
+import { MiniatureWorkingCrane } from './MiniatureWorkingCrane';
 
 interface HeaderCraneStripProps {
   className?: string;
 }
 
-interface CraneShowcaseItem {
-  id: 'telescopic' | 'crawler' | 'all-terrain';
+interface FleetShowcaseSlide {
+  id: string;
   src: string;
-  hash: string;
-  labels: Record<SupportedLanguage, string>;
-  motionClass: string;
   objectPosition: string;
-  boomDirection: 'right' | 'left';
-  boomExitLeftPct: string;
-  boomExitRatio: number;
+  category: FleetCategoryId;
+  hash: string;
+  brand: string;
+  model: string;
+  capacity: string;
+  categoryLabel: string;
+  motionClass: string;
 }
 
 interface SparkParticle {
@@ -30,56 +33,46 @@ interface SparkParticle {
   color: string;
 }
 
-const CARGO_LOGO_SRC = '/assets/aistudio/cranes_logo_transparent.png';
+const CATEGORY_MOTION: Record<FleetCategoryId, string> = {
+  crawler: 'ec-crane-work-crawler',
+  'all-terrain': 'ec-crane-work-allterrain',
+  'lattice-boom': 'ec-crane-work-crawler',
+  'truck-mounted': 'ec-crane-work-telescopic',
+  'rough-terrain': 'ec-crane-work-allterrain',
+};
 
-// Sequential order matching user request: تليسكوبي → كاتينة → جميع التضاريس
-const CRANE_SHOWCASE: CraneShowcaseItem[] = [
-  {
-    id: 'telescopic',
-    src: '/src/assets/images/telescopic_crane_3d_1798149759991.jpg',
-    hash: '#truck-mounted',
-    labels: {
-      ar: 'تليسكوبي',
-      en: 'Telescopic',
-      zh: '伸缩臂',
-    },
-    motionClass: 'ec-crane-work-telescopic',
-    objectPosition: '50% 42%',
-    boomDirection: 'right',
-    boomExitLeftPct: '81%',
-    boomExitRatio: 0.81,
-  },
-  {
-    id: 'crawler',
-    src: '/src/assets/images/crawler_crane_3d_1798149760095.jpg',
-    hash: '#crawler',
-    labels: {
-      ar: 'كاتينة',
-      en: 'Crawler',
-      zh: '履带式',
-    },
-    motionClass: 'ec-crane-work-crawler',
-    objectPosition: '50% 46%',
-    boomDirection: 'right',
-    boomExitLeftPct: '82%',
-    boomExitRatio: 0.82,
-  },
-  {
-    id: 'all-terrain',
-    src: '/src/assets/images/all_terrain_crane_3d_1798149761540.jpg',
-    hash: '#all-terrain',
-    labels: {
-      ar: 'جميع التضاريس',
-      en: 'All-Terrain',
-      zh: '全路面',
-    },
-    motionClass: 'ec-crane-work-allterrain',
-    objectPosition: '50% 44%',
-    boomDirection: 'left',
-    boomExitLeftPct: '19%',
-    boomExitRatio: 0.19,
-  },
+const CATEGORY_ORDER: FleetCategoryId[] = [
+  'crawler',
+  'all-terrain',
+  'lattice-boom',
+  'truck-mounted',
+  'rough-terrain',
 ];
+
+const HEADER_PANORAMIC_MEDIA: Partial<
+  Record<FleetCategoryId, { src: string; objectPosition: string }>
+> = {
+  crawler: {
+    src: '/src/assets/images/header_crawler_wide_1798392444047.jpg',
+    objectPosition: '50% 54%',
+  },
+  'all-terrain': {
+    src: '/src/assets/images/header_allterrain_wide_1798392444943.jpg',
+    objectPosition: '50% 56%',
+  },
+  'lattice-boom': {
+    src: '/src/assets/images/header_lattice_wide_1798392445258.jpg',
+    objectPosition: '50% 56%',
+  },
+  'truck-mounted': {
+    src: '/src/assets/images/header_truck_wide_1798392445590.jpg',
+    objectPosition: '50% 54%',
+  },
+  'rough-terrain': {
+    src: '/src/assets/images/header_rough_wide_1798392446591.jpg',
+    objectPosition: '50% 48%',
+  },
+};
 
 const SPARK_COLORS = ['#FEF08A', '#FDE047', '#FBBF24', '#FCA5A5', '#EF4444'];
 const MAX_SPARKS = 84;
@@ -94,26 +87,96 @@ const AMBIENT_SPARKLES = [
 ];
 
 /**
- * Full-width sequential crane showcase header strip.
- * Cycles one crane at a time spanning 100% of the capsule width (تليسكوبي → كاتينة → جميع التضاريس).
- * Only the final telescoping boom section exits straight from the top edge of the image frame,
- * paying out the twin steel wire with the transparent CRANES logo and active crane type label below.
+ * Full-frame single-crane header showcase pulling exactly one flagship 3:4 photo
+ * per Fleet category. Displays each crane alone with zero slider controls or
+ * indicators while preserving its exact 3:4 proportions via a feathered full-bleed
+ * ambient backdrop, keeping the live working crane animation, top-exit telescoping
+ * boom, hoist cables, suspended CRANES logo, and active category label underneath.
  */
 export const HeaderCraneStrip: React.FC<HeaderCraneStripProps> = ({
   className = '',
 }) => {
   const { currentLang, localizedPath } = useLanguageSwitch();
+  const { categories, items } = useFleetData();
+
+  const slides = useMemo<FleetShowcaseSlide[]>(() => {
+    const catMap = new Map(categories.map((c) => [c.id, c]));
+    const picked: FleetShowcaseSlide[] = [];
+    const seenUrls = new Set<string>();
+
+    // Exactly one flagship photo per fleet category in canonical order
+    for (const catId of CATEGORY_ORDER) {
+      const candidate = items.find(
+        (it) =>
+          it.category === catId &&
+          it.imageUrl &&
+          !seenUrls.has(it.imageUrl)
+      );
+      if (!candidate) continue;
+      const panoramic = HEADER_PANORAMIC_MEDIA[catId];
+      const resolvedSrc = panoramic?.src ?? candidate.imageUrl;
+      if (!resolvedSrc || seenUrls.has(resolvedSrc)) continue;
+      seenUrls.add(resolvedSrc);
+      const catMeta = catMap.get(catId);
+      picked.push({
+        id: candidate.id,
+        src: resolvedSrc,
+        objectPosition: panoramic?.objectPosition ?? '50% 50%',
+        category: catId,
+        hash: `#${catId}`,
+        brand: candidate.brand,
+        model: candidate.model,
+        capacity: candidate.capacity,
+        categoryLabel: catMeta
+          ? resolvePublicText(catMeta.title, currentLang)
+          : catId,
+        motionClass: CATEGORY_MOTION[catId] ?? 'ec-crane-work-telescopic',
+      });
+    }
+
+    // Fallback if none matched canonical category order
+    if (picked.length === 0) {
+      for (const candidate of items) {
+        const panoramic = HEADER_PANORAMIC_MEDIA[candidate.category];
+        const resolvedSrc = panoramic?.src ?? candidate.imageUrl;
+        if (!resolvedSrc || seenUrls.has(resolvedSrc)) continue;
+        seenUrls.add(resolvedSrc);
+        const catMeta = catMap.get(candidate.category);
+        picked.push({
+          id: candidate.id,
+          src: resolvedSrc,
+          objectPosition: panoramic?.objectPosition ?? '50% 50%',
+          category: candidate.category,
+          hash: `#${candidate.category}`,
+          brand: candidate.brand,
+          model: candidate.model,
+          capacity: candidate.capacity,
+          categoryLabel: catMeta
+            ? resolvePublicText(catMeta.title, currentLang)
+            : candidate.category,
+          motionClass:
+            CATEGORY_MOTION[candidate.category] ?? 'ec-crane-work-telescopic',
+        });
+        if (picked.length >= 5) break;
+      }
+    }
+
+    return picked;
+  }, [categories, items, currentLang]);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [stripHovered, setStripHovered] = useState(false);
   const [cycleKey, setCycleKey] = useState(1);
 
-  const stripRef = useRef<HTMLDivElement | null>(null);
-  const linkRef = useRef<HTMLAnchorElement | null>(null);
+  const stripRef = useRef<HTMLAnchorElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sparksRef = useRef<SparkParticle[]>([]);
   const rafRef = useRef<number | null>(null);
   const lastTrailAtRef = useRef<number>(0);
   const reducedMotionRef = useRef<boolean>(false);
+
+  const safeIndex = slides.length > 0 ? activeIndex % slides.length : 0;
+  const activeSlide = slides[safeIndex];
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -236,11 +299,11 @@ export const HeaderCraneStrip: React.FC<HeaderCraneStripProps> = ({
     [startSparkLoop]
   );
 
-  const emitExitSparks = useCallback(
-    (idx: number, count = 12, power = 0.85) => {
+  const emitCenterSparks = useCallback(
+    (count = 12, power = 0.85) => {
       const strip = stripRef.current;
-      if (!strip) return;
-      emitSparks(strip.clientWidth * CRANE_SHOWCASE[idx].boomExitRatio, 4, count, power);
+      if (!strip || strip.clientWidth === 0) return;
+      emitSparks(strip.clientWidth / 2, 4, count, power);
     },
     [emitSparks]
   );
@@ -254,429 +317,167 @@ export const HeaderCraneStrip: React.FC<HeaderCraneStripProps> = ({
   }, []);
 
   useEffect(() => {
-    if (stripHovered) return;
+    if (stripHovered || slides.length <= 1) return;
     const id = window.setInterval(() => {
-      setActiveIndex((prev) => {
-        const next = (prev + 1) % CRANE_SHOWCASE.length;
-        window.setTimeout(() => emitExitSparks(next, 12, 0.85), 220);
-        return next;
-      });
+      setActiveIndex((prev) => (prev + 1) % slides.length);
       setCycleKey((prev) => prev + 1);
+      window.setTimeout(() => emitCenterSparks(12, 0.85), 220);
     }, 5400);
     return () => window.clearInterval(id);
-  }, [stripHovered, emitExitSparks]);
+  }, [stripHovered, slides.length, emitCenterSparks]);
 
-  const selectCrane = (idx: number, e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setActiveIndex(idx);
-    setCycleKey((prev) => prev + 1);
-    emitExitSparks(idx, 14, 1);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    const el = linkRef.current;
+  const handleStripPointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
     const strip = stripRef.current;
-    if (!el || !strip) return;
-
-    const rect = el.getBoundingClientRect();
-    const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-    const nx = (px - 0.5) * 2;
-    const ny = (py - 0.5) * 2;
-
-    el.style.setProperty('--tilt-x', `${(-ny * 6).toFixed(2)}deg`);
-    el.style.setProperty('--tilt-y', `${(nx * 8).toFixed(2)}deg`);
-    el.style.setProperty('--shift-x', `${(nx * 6).toFixed(2)}px`);
-    el.style.setProperty('--shift-y', `${(ny * 2.5 - 1.5).toFixed(2)}px`);
-    el.style.setProperty('--cursor-x', `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty('--cursor-y', `${(py * 100).toFixed(1)}%`);
-
+    if (!strip) return;
     const now = performance.now();
-    if (now - lastTrailAtRef.current > 52) {
+    if (now - lastTrailAtRef.current > 64) {
       lastTrailAtRef.current = now;
-      const stripRect = strip.getBoundingClientRect();
-      emitSparks(
-        e.clientX - stripRect.left,
-        e.clientY - stripRect.top,
-        2,
-        0.6
-      );
+      const rect = strip.getBoundingClientRect();
+      emitSparks(e.clientX - rect.left, e.clientY - rect.top, 2, 0.55);
     }
   };
 
-  const resetPointerPhysics = () => {
-    const el = linkRef.current;
-    if (!el) return;
-    el.style.setProperty('--tilt-x', '0deg');
-    el.style.setProperty('--tilt-y', '0deg');
-    el.style.setProperty('--shift-x', '0px');
-    el.style.setProperty('--shift-y', '0px');
-    el.style.setProperty('--cursor-x', '50%');
-    el.style.setProperty('--cursor-y', '50%');
-  };
-
-  const activeCrane = CRANE_SHOWCASE[activeIndex];
-  const activeLabel = activeCrane.labels[currentLang];
-  const isMirroredBoom = activeCrane.boomDirection === 'left';
+  if (!activeSlide) {
+    return null;
+  }
 
   return (
     <div
       dir="ltr"
       onMouseEnter={() => setStripHovered(true)}
-      onMouseLeave={() => {
-        resetPointerPhysics();
-        setStripHovered(false);
-      }}
-      className={`relative h-14 lg:h-[76px] overflow-visible select-none ${className}`}
+      onMouseLeave={() => setStripHovered(false)}
+      className={`relative h-14 lg:h-[76px] items-center justify-center overflow-visible select-none ${className}`}
     >
-      {/* Inner clipped capsule displaying ONE crane at a time across the entire frame */}
-      <div
-        ref={stripRef}
-        className="ec-strip-iris-open relative w-full h-full rounded-full overflow-hidden border backdrop-blur-md"
-        style={{
-          background: 'var(--crane-strip-bg)',
-          borderColor: 'var(--crane-strip-border)',
-          boxShadow: 'var(--crane-strip-glow)',
-        }}
-      >
-        <Link
-          ref={linkRef}
-          to={localizedPath(`/fleet${activeCrane.hash}`)}
-          aria-label={activeLabel}
-          title={activeLabel}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={resetPointerPhysics}
-          onClick={() => emitExitSparks(activeIndex, 20, 1.2)}
-          style={{ perspective: '420px' }}
-          className="group relative z-10 block w-full h-full focus-visible:outline-2 focus-visible:outline-[#DCAC3F] focus-visible:outline-offset-[-2px]"
-        >
-          {/* Full-width edge-to-edge crane image spanning 100% of the capsule frame */}
-          <span
-            key={`frame-${activeCrane.id}`}
-            className="ec-crane-fullframe-enter relative z-10 block w-full h-full transition-transform duration-150 ease-out will-change-transform"
+      {/* Photo frame paired beside its matching 3D working miniature crane */}
+      <div className="flex items-center justify-center gap-2 lg:gap-3 h-full overflow-visible">
+        <div className="relative w-[162px] lg:w-[224px] h-full shrink-0 overflow-visible">
+          <Link
+            ref={stripRef}
+            to={localizedPath(`/fleet${activeSlide.hash}`)}
+            onClick={() => emitCenterSparks(18, 1.15)}
+            onPointerMove={handleStripPointerMove}
+            aria-label={`${activeSlide.categoryLabel} — ${activeSlide.brand} ${activeSlide.model}`}
+            title={`${activeSlide.categoryLabel} · ${activeSlide.brand} ${activeSlide.model} (${activeSlide.capacity})`}
+            className="ec-strip-iris-open group/frame relative block w-full h-full rounded-2xl overflow-hidden border backdrop-blur-md focus-visible:outline-2 focus-visible:outline-[#FDE047]"
             style={{
-              transform: stripHovered
-                ? 'translate3d(var(--shift-x, 0px), var(--shift-y, 0px), 8px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.04)'
-                : undefined,
+              background: 'var(--crane-strip-bg)',
+              borderColor: 'var(--crane-strip-border)',
+              boxShadow: 'var(--crane-strip-glow)',
             }}
           >
+          {/* Single active crane photo in razor-sharp undistorted panoramic proportions */}
+          <div
+            key={`crane-${activeSlide.id}`}
+            className="relative z-[2] w-full h-full overflow-hidden ec-crane-fullframe-enter"
+          >
             <img
-              src={activeCrane.src}
-              alt={activeLabel}
+              src={activeSlide.src}
+              alt={`${activeSlide.brand} ${activeSlide.model}`}
+              width={1344}
+              height={768}
               referrerPolicy="no-referrer"
               loading="eager"
               decoding="async"
-              className={`${activeCrane.motionClass} w-full h-full object-fill transition-all duration-500 ease-out`}
-              style={{
-                filter: stripHovered
-                  ? 'saturate(1.22) contrast(1.08) brightness(1.06)'
-                  : 'saturate(1.1) contrast(1.05)',
-              }}
+              style={{ objectPosition: activeSlide.objectPosition }}
+              className={`w-full h-full object-cover contrast-[1.06] saturate-[1.08] brightness-[1.03] transition-transform duration-500 ${activeSlide.motionClass} group-hover/frame:scale-[1.04]`}
             />
-          </span>
+          </div>
 
-          {/* Subtle edge vignette so the full-width photo integrates smoothly with the crimson-gold rim */}
+          {/* Outer golden corner L-brackets framing the live showcase */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10"
+            className="pointer-events-none absolute z-20 top-1.5 start-2 w-2.5 h-2.5 border-t border-s border-[#FDE047]/80"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20 top-1.5 end-2 w-2.5 h-2.5 border-t border-e border-[#FDE047]/80"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20 bottom-1.5 start-2 w-2.5 h-2.5 border-b border-s border-[#FDE047]/80"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20 bottom-1.5 end-2 w-2.5 h-2.5 border-b border-e border-[#FDE047]/80"
+          />
+
+          {/* Live Spark Particle Canvas Overlay */}
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 w-full h-full"
+          />
+
+          {/* Delicate Ambient Sparkles */}
+          <svg
+            viewBox="0 0 400 54"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 w-full h-full"
+          >
+            <g fill="#FEE2E2">
+              {AMBIENT_SPARKLES.map((p, idx) => (
+                <circle
+                  key={idx}
+                  cx={p.cx}
+                  cy={p.cy}
+                  r={p.r}
+                  className="ec-particle-float"
+                  style={{
+                    animationDelay: p.delay,
+                    animationDuration: p.dur,
+                  }}
+                />
+              ))}
+            </g>
+          </svg>
+
+          {/* Top Crimson-Gold Rim Highlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20 inset-x-4 top-0 h-[1px] opacity-95"
             style={{
               background:
-                'linear-gradient(90deg, rgba(45, 8, 12, 0.34) 0%, transparent 12%, transparent 88%, rgba(45, 8, 12, 0.34) 100%), linear-gradient(180deg, rgba(15, 23, 34, 0.22) 0%, transparent 25%, transparent 72%, rgba(0, 0, 0, 0.42) 100%)',
+                'linear-gradient(90deg, transparent 0%, rgba(254,202,202,0.9) 28%, rgba(220,172,63,0.65) 50%, rgba(248,113,113,0.9) 75%, transparent 100%)',
             }}
           />
 
-          {/* Cursor spotlight sheen */}
-          {stripHovered && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
+          {/* Bottom Moving Track Light Sweep */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20 inset-x-0 bottom-0 h-[2px] overflow-hidden"
+          >
+            <div
+              className="ec-track-sweep w-1/3 h-full"
               style={{
                 background:
-                  'radial-gradient(circle 72px at var(--cursor-x, 50%) var(--cursor-y, 50%), rgba(254, 240, 138, 0.24) 0%, rgba(248, 113, 113, 0.1) 50%, transparent 100%)',
+                  'linear-gradient(90deg, transparent 0%, rgba(248,113,113,0.85) 45%, rgba(253,224,71,0.95) 55%, transparent 100%)',
               }}
             />
-          )}
+          </div>
 
-          {/* Subtle corner beacon dot synced with active crane */}
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-2 ${
-              isMirroredBoom ? 'right-3.5' : 'left-3.5'
-            } w-1.5 h-1.5 rounded-full bg-[#FDE047] shadow-[0_0_8px_#FDE047] ec-beacon-pulse`}
-          />
-        </Link>
-
-        {/* Minimal clickable 3-segment sequential indicator at the lower edge */}
-        <div
-          role="tablist"
-          aria-label={activeLabel}
-          className="absolute bottom-1 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5"
-        >
-          {CRANE_SHOWCASE.map((crane, idx) => {
-            const isActive = idx === activeIndex;
-            const segLabel = crane.labels[currentLang];
-            return (
-              <button
-                key={crane.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={segLabel}
-                title={segLabel}
-                onClick={(e) => selectCrane(idx, e)}
-                className={`h-1 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-1 focus-visible:outline-[#FDE047] ${
-                  isActive
-                    ? 'w-6 bg-[#FDE047] shadow-[0_0_6px_rgba(253,224,71,0.9)]'
-                    : 'w-2.5 bg-white/45 hover:bg-white/80'
-                }`}
-              />
-            );
-          })}
-        </div>
-
-        {/* Live Spark Particle Canvas Overlay */}
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 w-full h-full"
-        />
-
-        {/* Delicate Crimson-Frost Hairlines & Ambient Sparkles */}
-        <svg
-          viewBox="0 0 400 54"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 w-full h-full"
-        >
-          <g stroke="var(--crane-strip-frost)" fill="none" strokeLinecap="round">
-            <path d="M4 38 L28 45 L56 50" strokeWidth="0.65" />
-            <path d="M336 12 L374 4 L398 0" strokeWidth="0.6" />
-            <path d="M362 7 L384 14" strokeWidth="0.4" opacity="0.6" />
-          </g>
-          <g fill="#FEE2E2">
-            {AMBIENT_SPARKLES.map((p, idx) => (
-              <circle
-                key={idx}
-                cx={p.cx}
-                cy={p.cy}
-                r={p.r}
-                className="ec-particle-float"
-                style={{
-                  animationDelay: p.delay,
-                  animationDuration: p.dur,
-                }}
-              />
-            ))}
-          </g>
-        </svg>
-
-        {/* Top Crimson-Gold Rim Highlight */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-20 inset-x-4 top-0 h-[1px] opacity-95"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(254,202,202,0.9) 28%, rgba(220,172,63,0.65) 50%, rgba(248,113,113,0.9) 75%, transparent 100%)',
-          }}
-        />
-
-        {/* Bottom Moving Track Light Sweep */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-20 inset-x-0 bottom-0 h-[2px] overflow-hidden"
-        >
+          {/* Animated diagonal glass sheen sweep */}
           <div
-            className="ec-track-sweep w-1/3 h-full"
+            aria-hidden="true"
+            className="ec-frost-sweep pointer-events-none absolute z-10 inset-y-0 left-0 w-20"
             style={{
               background:
-                'linear-gradient(90deg, transparent 0%, rgba(248,113,113,0.85) 45%, rgba(253,224,71,0.95) 55%, transparent 100%)',
+                'linear-gradient(90deg, transparent 0%, rgba(254,226,226,0.18) 50%, transparent 100%)',
             }}
           />
+          </Link>
         </div>
 
-        {/* Animated diagonal glass sheen sweep */}
-        <div
-          aria-hidden="true"
-          className="ec-frost-sweep pointer-events-none absolute z-20 inset-y-0 left-0 w-20"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(254,226,226,0.22) 50%, transparent 100%)',
-          }}
+        {/* Matching 3D miniature crane driving beside the photo frame and carrying the CRANES logo */}
+        <MiniatureWorkingCrane
+          category={activeSlide.category}
+          categoryLabel={activeSlide.categoryLabel}
+          href={localizedPath(`/fleet${activeSlide.hash}`)}
+          hovered={stripHovered}
+          cycleKey={cycleKey}
+          isRtl={currentLang === 'ar'}
+          onSelect={() => emitCenterSparks(18, 1.15)}
         />
-      </div>
-
-      {/* Top-Exit Final Boom Section Only: clipped cleanly at the top frame border so only the last section emerges */}
-      <div
-        key={`boom-${activeCrane.id}-${stripHovered ? 'hover' : cycleKey}`}
-        aria-hidden={false}
-        style={{
-          left: activeCrane.boomExitLeftPct,
-          transition: 'left 480ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
-        className="pointer-events-none absolute top-0 -translate-x-1/2 z-30 w-0 h-0 overflow-visible"
-      >
-        {/* Clip slot whose bottom edge sits flush on the capsule's top border (y=0) */}
-        <div className="pointer-events-none absolute bottom-0 left-[-68px] w-[136px] h-[52px] overflow-hidden">
-          {/* Only the LAST telescoping boom section (آخر وصلة) sliding upward out of the top rim */}
-          <div
-            className={`pointer-events-none absolute -bottom-[2px] ${
-              isMirroredBoom ? 'left-[54px]' : 'left-[18px]'
-            } w-[64px] h-[34px] overflow-visible ${
-              stripHovered
-                ? 'opacity-100'
-                : isMirroredBoom
-                ? 'ec-boom-tip-out-left'
-                : 'ec-boom-tip-out'
-            }`}
-          >
-            <svg
-              viewBox="0 0 64 34"
-              className="w-full h-full overflow-visible drop-shadow-[0_3px_6px_rgba(0,0,0,0.7)]"
-              style={
-                isMirroredBoom
-                  ? { transform: 'scaleX(-1)', transformOrigin: 'center center' }
-                  : undefined
-              }
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="ecBoomTipGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FEF08A" />
-                  <stop offset="48%" stopColor="#DCAC3F" />
-                  <stop offset="100%" stopColor="#854D0E" />
-                </linearGradient>
-              </defs>
-
-              {/* Final inner telescoping box section emerging straight from behind the top border */}
-              <path
-                d="M8 34 L46 9 L51 17 L18 34 Z"
-                fill="url(#ecBoomTipGrad)"
-                stroke="#18181B"
-                strokeWidth="0.9"
-              />
-              {/* Metallic top highlight bevel along the final section */}
-              <line
-                x1="12"
-                y1="32"
-                x2="45"
-                y2="11"
-                stroke="#FEF9C3"
-                strokeWidth="0.9"
-                strokeOpacity="0.8"
-              />
-              {/* Dark hazard band near boom head */}
-              <path d="M35 16 L41 12 L45 19 L39 23 Z" fill="#18181B" opacity="0.85" />
-              <line x1="37" y1="15" x2="41" y2="21.5" stroke="#FDE047" strokeWidth="1" strokeOpacity="0.85" />
-
-              {/* Boom head pulley housing (x=50, y=13 maps directly to left:0 of outer anchor) */}
-              <path
-                d="M43 7 L56 9 L55 20 L43 17.5 Z"
-                fill="#18181B"
-                stroke="#FDE047"
-                strokeWidth="1"
-              />
-              <circle
-                cx="50"
-                cy="13"
-                r="4.2"
-                fill="#27272A"
-                stroke="#FDE047"
-                strokeWidth="1.25"
-              />
-              <circle cx="50" cy="13" r="1.4" fill="#FDE047" />
-              {/* Top warning beacon */}
-              <circle
-                cx="50"
-                cy="5.5"
-                r="2.2"
-                fill="#EF4444"
-                className="ec-beacon-pulse"
-              />
-              <circle cx="50" cy="5.5" r="1" fill="#FEF08A" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Twin Wire Hoist Cable paying out vertically from the final tip's sheave wheel (94px total) */}
-        <div
-          className={`pointer-events-none absolute -top-[19px] left-0 -translate-x-1/2 w-[6px] h-[94px] ${
-            stripHovered ? 'opacity-100' : 'ec-cargo-cable-drop'
-          }`}
-        >
-          <svg
-            viewBox="0 0 6 94"
-            preserveAspectRatio="none"
-            className="w-full h-full drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]"
-            aria-hidden="true"
-          >
-            <line x1="1.8" y1="0" x2="1.8" y2="94" stroke="#E4E4E7" strokeWidth="1.05" />
-            <line x1="4.2" y1="0" x2="4.2" y2="94" stroke="#A1A1AA" strokeWidth="1.05" />
-          </svg>
-        </div>
-
-        {/* Hook Block + V-Spreader Slings + Transparent CRANES Logo + Active Crane Type Label right below */}
-        <Link
-          to={localizedPath(`/fleet${activeCrane.hash}`)}
-          aria-label={`Egypt Cranes — ${activeLabel}`}
-          className={`pointer-events-auto group/cargo absolute top-[72px] left-0 flex flex-col items-center focus-visible:outline-2 focus-visible:outline-[#DCAC3F] focus-visible:outline-offset-2 ${
-            stripHovered ? 'ec-cargo-logo-rig-pinned' : 'ec-cargo-logo-rig'
-          }`}
-        >
-          <svg
-            viewBox="0 0 116 24"
-            className="relative z-10 w-[106px] lg:w-[122px] h-[24px] overflow-visible -mb-[11px]"
-            aria-hidden="true"
-          >
-            <line
-              x1="58"
-              y1="9"
-              x2="49"
-              y2="24"
-              stroke="#E4E4E7"
-              strokeWidth="1.25"
-              strokeLinecap="round"
-            />
-            <line
-              x1="58"
-              y1="9"
-              x2="67"
-              y2="24"
-              stroke="#E4E4E7"
-              strokeWidth="1.25"
-              strokeLinecap="round"
-            />
-            <rect
-              x="52"
-              y="0"
-              width="12"
-              height="9"
-              rx="2"
-              fill="#DCAC3F"
-              stroke="#18181B"
-              strokeWidth="1.1"
-            />
-            <circle cx="58" cy="4.5" r="2" fill="#18181B" />
-            <circle cx="58" cy="10.2" r="1.8" fill="#FDE047" stroke="#18181B" strokeWidth="0.9" />
-            <circle cx="49" cy="23.5" r="1.6" fill="#FDE047" stroke="#18181B" strokeWidth="0.7" />
-            <circle cx="67" cy="23.5" r="1.6" fill="#FDE047" stroke="#18181B" strokeWidth="0.7" />
-          </svg>
-
-          <img
-            src={CARGO_LOGO_SRC}
-            alt="CRANES"
-            className="ec-cargo-logo-img w-[106px] lg:w-[122px] h-auto object-contain select-none transition-transform duration-200 group-hover/cargo:scale-105"
-            draggable={false}
-          />
-
-          {/* Active crane type label suspended cleanly directly beneath the transparent CRANES logo */}
-          <span
-            dir={currentLang === 'ar' ? 'rtl' : 'ltr'}
-            className="ec-cargo-type-label mt-1 text-[11px] lg:text-xs font-bold tracking-wide leading-none whitespace-nowrap text-center"
-          >
-            {activeLabel}
-          </span>
-        </Link>
       </div>
     </div>
   );

@@ -283,6 +283,32 @@ service cloud.firestore {
         && (!('updatedAt' in data) || data.updatedAt is timestamp);
     }
 
+    function isValidCareerApplication(data) {
+      return data.keys().hasAll(['fullName', 'email', 'phone', 'roleTitle', 'cvFileName', 'cvFileSize', 'cvMimeType', 'locale', 'status', 'createdAt'])
+        && data.keys().hasOnly(['fullName', 'email', 'phone', 'roleId', 'roleTitle', 'experienceYears', 'city', 'portfolioUrl', 'coverNote', 'cvFileName', 'cvFileSize', 'cvMimeType', 'driveFolderId', 'driveFolderUrl', 'driveFileId', 'driveFileUrl', 'locale', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 150
+        && isValidEmail(data.email)
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 40
+        && (!('roleId' in data) || (data.roleId is string && data.roleId.size() <= 128))
+        && data.roleTitle is string && data.roleTitle.size() >= 2 && data.roleTitle.size() <= 200
+        && (!('experienceYears' in data) || (data.experienceYears is string && data.experienceYears.size() <= 40))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 120))
+        && (!('portfolioUrl' in data) || isSafeOptionalUrl(data.portfolioUrl, 500))
+        && (!('coverNote' in data) || (data.coverNote is string && data.coverNote.size() <= 2000))
+        && data.cvFileName is string && data.cvFileName.size() >= 1 && data.cvFileName.size() <= 250
+        && data.cvFileSize is number && data.cvFileSize >= 0 && data.cvFileSize <= 10485760
+        && data.cvMimeType is string && data.cvMimeType.size() >= 1 && data.cvMimeType.size() <= 150
+        && (!('driveFolderId' in data) || (data.driveFolderId is string && data.driveFolderId.size() <= 150))
+        && (!('driveFolderUrl' in data) || isSafeOptionalUrl(data.driveFolderUrl, 600))
+        && (!('driveFileId' in data) || (data.driveFileId is string && data.driveFileId.size() <= 150))
+        && (!('driveFileUrl' in data) || isSafeOptionalUrl(data.driveFileUrl, 600))
+        && data.locale in ['ar', 'en', 'zh']
+        && data.status in ['new', 'reviewing', 'interview', 'hired', 'rejected']
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
     function isValidSiteSettings(data) {
       return data.keys().hasAll(['key', 'updatedAt'])
         && data.keys().hasOnly(['key', 'isPublic', 'name', 'legalName', 'companyType', 'quotationSla', 'foundedYear', 'stats', 'contact', 'social', 'brands', 'certifications', 'heroSlides', 'backgrounds', 'sheq', 'careers', 'menuItems', 'seoPages', 'siteIdentity', 'updatedAt'])
@@ -447,6 +473,25 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
       allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    // Career applications contain applicant PII: write-only for public, read/update/delete strictly for admins
+    match /career_applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(applicationId)
+        && isValidCareerApplication(incoming())
+        && incoming().status == 'new'
+        && !('notes' in incoming())
+        && !('updatedAt' in incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(applicationId)
+        && isAdmin()
+        && isValidCareerApplication(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'driveFolderId', 'driveFolderUrl', 'driveFileId', 'driveFileUrl', 'updatedAt']);
+      allow delete: if isValidId(applicationId) && isAdmin();
     }
 
     match /settings/{settingId} {

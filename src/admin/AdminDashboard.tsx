@@ -4,6 +4,7 @@ import {
   Eye,
   FileText,
   FolderKanban,
+  HardDrive,
   History,
   Image as ImageIcon,
   Inbox,
@@ -13,13 +14,14 @@ import {
   Menu,
   Sliders,
   Truck,
+  UserPlus,
   Webhook,
   X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo } from '../components/BrandLogo';
 import { RichTextView } from '../components/RichTextView';
-import { resolvePublicText, type AdminUserRecord, type ArticleItem, type AuditLogItem, type BookingRecord, type FaqItem, type FleetCategoryMeta, type FleetItem, type GalleryItem, type MediaAssetItem, type ProjectItem, type ProjectSectorMeta, type PublicSiteSettings, type ServiceItem, type TestimonialItem } from '../lib/types';
+import { resolvePublicText, type AdminUserRecord, type ArticleItem, type AuditLogItem, type BookingRecord, type CareerApplicationRecord, type FaqItem, type FleetCategoryMeta, type FleetItem, type GalleryItem, type MediaAssetItem, type ProjectItem, type ProjectSectorMeta, type PublicSiteSettings, type ServiceItem, type TestimonialItem } from '../lib/types';
 import { getDefaultSiteSettings } from '../lib/dataService';
 import { invalidatePublicDataCache } from '../lib/usePublicData';
 import type { AdminContextValue } from './AdminGuard';
@@ -28,6 +30,7 @@ import {
   fetchAdminUsers,
   fetchAllArticles,
   fetchAllBookings,
+  fetchAllCareerApplications,
   fetchAllFaqs,
   fetchAllFleet,
   fetchAllFleetCategories,
@@ -42,19 +45,23 @@ import {
 import { ArticlesModule } from './modules/ArticlesModule';
 import { AuditAndUsersModule } from './modules/AuditAndUsersModule';
 import { BookingsInboxModule } from './modules/BookingsInboxModule';
+import { CareersApplicationsModule } from './modules/CareersApplicationsModule';
 import { ContentSectionsModule } from './modules/ContentSectionsModule';
 import { FleetModule } from './modules/FleetModule';
 import { MediaAndGalleryModule } from './modules/MediaAndGalleryModule';
 import { OverviewAndQueueModule } from './modules/OverviewAndQueueModule';
 import { ProjectsModule } from './modules/ProjectsModule';
+import { GoogleDriveModule } from './modules/GoogleDriveModule';
 import { SanitySyncModule } from './modules/SanitySyncModule';
 
 type AdminTab =
   | 'overview'
   | 'bookings'
+  | 'careerApps'
   | 'fleet'
   | 'projects'
   | 'media'
+  | 'googleDrive'
   | 'articles'
   | 'content'
   | 'sanitySync'
@@ -82,6 +89,7 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
   const [faqs, setFaqs] = useState<FaqItem[]>([]);
   const [bookings, setBookings] = useState<BookingRecord[]>([]);
+  const [careerApps, setCareerApps] = useState<CareerApplicationRecord[]>([]);
   const [mediaAssets, setMediaAssets] = useState<MediaAssetItem[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
   const [adminUsers, setAdminUsers] = useState<AdminUserRecord[]>([]);
@@ -103,6 +111,7 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
         nextTestimonials,
         nextFaqs,
         nextBookings,
+        nextCareerApps,
         nextMedia,
         nextLogs,
         nextAdmins,
@@ -118,6 +127,7 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
         fetchAllTestimonials(),
         fetchAllFaqs(),
         fetchAllBookings(),
+        fetchAllCareerApplications().catch(() => [] as CareerApplicationRecord[]),
         fetchAllMediaAssets(),
         fetchAuditLogs(),
         fetchAdminUsers(),
@@ -134,6 +144,7 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
       setTestimonials(nextTestimonials);
       setFaqs(nextFaqs);
       setBookings(nextBookings);
+      setCareerApps(nextCareerApps);
       setMediaAssets(nextMedia);
       setAuditLogs(nextLogs);
       setAdminUsers(nextAdmins);
@@ -167,6 +178,12 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
       badge: bookings.filter((b) => b.status === 'new').length || undefined,
     },
     {
+      id: 'careerApps',
+      label: t('admin.nav.careerApps'),
+      icon: <UserPlus size={15} />,
+      badge: careerApps.filter((a) => a.status === 'new').length || undefined,
+    },
+    {
       id: 'fleet',
       label: t('admin.nav.fleet'),
       icon: <Truck size={15} />,
@@ -180,6 +197,11 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
       id: 'media',
       label: t('admin.nav.media'),
       icon: <ImageIcon size={15} />,
+    },
+    {
+      id: 'googleDrive',
+      label: t('admin.nav.googleDrive'),
+      icon: <HardDrive size={15} />,
     },
     {
       id: 'articles',
@@ -367,6 +389,13 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
                 <BookingsInboxModule bookings={bookings} onRefresh={loadAll} />
               )}
 
+              {activeTab === 'careerApps' && (
+                <CareersApplicationsModule
+                  applications={careerApps}
+                  onRefresh={loadAll}
+                />
+              )}
+
               {activeTab === 'fleet' && (
                 <FleetModule
                   categories={fleetCategories}
@@ -398,6 +427,10 @@ export const AdminDashboard: React.FC<{ ctx: AdminContextValue }> = ({ ctx }) =>
                   onMediaAssetAdded={handleMediaAdded}
                   onRefresh={loadAll}
                 />
+              )}
+
+              {activeTab === 'googleDrive' && (
+                <GoogleDriveModule adminEmail={ctx.user.email} />
               )}
 
               {activeTab === 'articles' && (

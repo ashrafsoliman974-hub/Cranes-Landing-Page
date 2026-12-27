@@ -122,7 +122,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <img
         key={animateOnSelect && orbitKey > 0 ? `img-${orbitKey}` : 'img-idle'}
         src={ATTACHED_LOGO_SRC}
-        alt="Egypt Cranes"
+        alt="المقاولات التخصصية - كرينز | Specialized Contracting - CRANES"
         width={800}
         height={501}
         loading="eager"
