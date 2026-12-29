@@ -131,7 +131,11 @@ export const ServicesPage: React.FC = () => {
 
               <div className="lg:col-span-5">
                 <FramedImage
-                  src={serviceImage?.imageUrl || settings.heroBackground}
+                  src={
+                    currentService.imageUrl ||
+                    serviceImage?.imageUrl ||
+                    settings.heroBackground
+                  }
                   alt={serviceTitle}
                   aspectClass="aspect-[4/3]"
                 />

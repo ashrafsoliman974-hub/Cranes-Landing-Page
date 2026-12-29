@@ -15,9 +15,29 @@ export const DarkPanel: React.FC<DarkPanelProps> = ({
 }) => {
   return (
     <section
-      className={`relative mx-4 lg:mx-0 lg:ms-[var(--panel-inset)] mt-6 lg:-mt-7 bg-[var(--panel-dark)]/90 backdrop-blur-[2px] border-t border-[var(--line)]/25 ${className}`}
+      className={`relative mx-4 lg:mx-0 lg:ms-[var(--panel-inset)] mt-6 lg:-mt-7 bg-[var(--panel-dark)]/82 backdrop-blur-[4px] border-t border-[#DCAC3F]/45 ${className}`}
+      style={{ boxShadow: 'var(--panel-rim-glow)' }}
     >
-      {children}
+      {/* Top horizontal golden light beam */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-[1px] h-[2px]"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, rgba(220,172,63,0.75) 18%, rgba(253,224,71,0.95) 50%, rgba(220,172,63,0.75) 82%, transparent 100%)',
+          boxShadow: '0 0 18px rgba(220, 172, 63, 0.5)',
+        }}
+      />
+      {/* Subtle top-edge ambient spotlight wash */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-44"
+        style={{
+          background:
+            'radial-gradient(65% 100% at 50% 0%, var(--ambient-gold) 0%, transparent 72%)',
+        }}
+      />
+      <div className="relative z-[1]">{children}</div>
     </section>
   );
 };

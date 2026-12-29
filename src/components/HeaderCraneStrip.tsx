@@ -379,7 +379,7 @@ export const HeaderCraneStrip: React.FC<HeaderCraneStripProps> = ({
               loading="eager"
               decoding="async"
               style={{ objectPosition: activeSlide.objectPosition }}
-              className={`w-full h-full object-cover contrast-[1.06] saturate-[1.08] brightness-[1.03] transition-transform duration-500 ${activeSlide.motionClass} group-hover/frame:scale-[1.04]`}
+              className={`w-full h-full object-cover contrast-[1.1] saturate-[1.14] brightness-[1.12] transition-transform duration-500 ${activeSlide.motionClass} group-hover/frame:scale-[1.04]`}
             />
           </div>
 

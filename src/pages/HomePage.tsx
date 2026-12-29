@@ -129,22 +129,31 @@ export const HomePage: React.FC = () => {
                 opacity: { duration: 1.1, ease: MOTION_EASE.smooth },
                 scale: { duration: 6.5, ease: 'linear' },
               }}
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-center brightness-[1.08] contrast-[1.05] saturate-[1.1]"
             />
           </AnimatePresence>
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, var(--scrim-top) 0%, var(--scrim-mid) 50%, var(--black) 100%)',
+                'linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.58) 84%, var(--black) 100%)',
             }}
             aria-hidden="true"
+          />
+          {/* Subtle Hero Golden Volumetric Aura */}
+          <div
+            aria-hidden="true"
+            className="ec-ambient-breathe absolute top-1/4 start-0 w-[62vw] h-[48vh] rounded-full blur-3xl pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(253,224,71,0.22) 0%, rgba(220,172,63,0.08) 45%, transparent 72%)',
+            }}
           />
         </div>
 
         <div className="my-auto max-w-4xl space-y-6">
           <div
-            className={`text-xs text-[var(--accent-gold)] ${
+            className={`text-xs font-semibold text-[#FDE047] drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)] ${
               isLatin ? 'tracking-[0.22em] uppercase' : 'tracking-normal'
             }`}
           >
@@ -152,7 +161,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <h1
-            className={`font-bold text-[var(--white)] leading-[1.1] text-balance ${
+            className={`ec-hero-title-glow font-bold text-white leading-[1.1] text-balance ${
               isLatin ? 'uppercase' : ''
             }`}
             style={{
@@ -167,16 +176,16 @@ export const HomePage: React.FC = () => {
             {t('brand.tagline')}
           </h1>
 
-          <p className="text-base sm:text-xl text-neutral-200 font-light max-w-2xl">
+          <p className="text-base sm:text-xl text-white/95 font-normal max-w-2xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
             {t('brand.subTagline')}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs sm:text-sm text-neutral-200 tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs sm:text-sm text-white/90 tabular-nums drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
             {statsRow.map((stat, idx) => (
               <React.Fragment key={stat}>
-                <span className="font-medium text-[var(--white)]">{stat}</span>
+                <span className="font-semibold text-white">{stat}</span>
                 {idx < statsRow.length - 1 && (
-                  <span className="text-[var(--accent-gold)]" aria-hidden="true">
+                  <span className="text-[#FDE047]" aria-hidden="true">
                     ·
                   </span>
                 )}
@@ -187,7 +196,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-6 pt-4">
             <a
               href="#home-book"
-              className={`inline-flex items-center gap-3 px-6 py-3.5 border border-[var(--white)] text-xs text-[var(--white)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors ${
+              className={`inline-flex items-center gap-3 px-6 py-3.5 border border-[#FDE047]/90 bg-black/45 backdrop-blur-sm text-xs font-semibold text-white shadow-[0_0_24px_rgba(220,172,63,0.3)] hover:bg-[#DCAC3F] hover:text-[#0D0D0B] hover:shadow-[0_0_32px_rgba(253,224,71,0.55)] transition-all duration-300 ${
                 isLatin ? 'uppercase tracking-[0.14em]' : 'tracking-normal'
               }`}
             >
@@ -197,7 +206,7 @@ export const HomePage: React.FC = () => {
 
             <Link
               to={localizedPath('/fleet')}
-              className={`inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-[var(--accent-gold)] transition-colors ${
+              className={`inline-flex items-center gap-2 text-xs font-medium text-neutral-100 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] hover:text-[#FDE047] transition-colors ${
                 isLatin ? 'uppercase tracking-[0.14em]' : 'tracking-normal'
               }`}
             >
@@ -390,20 +399,24 @@ export const HomePage: React.FC = () => {
                 to={localizedPath(
                   `/services#${serviceHashes[idx] || svc.id}`
                 )}
-                className="group border border-[var(--line)]/50 p-6 hover:border-[var(--accent-gold)] transition-colors flex flex-col justify-between gap-4"
+                className="group relative overflow-hidden border border-[#DCAC3F]/30 bg-[var(--black)]/40 p-6 hover:-translate-y-1.5 hover:border-[#FDE047]/85 hover:shadow-[0_18px_36px_-12px_rgba(220,172,63,0.38),inset_0_1px_0_rgba(253,224,71,0.35)] transition-all duration-500 flex flex-col justify-between gap-4"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#FDE047] to-transparent transition-transform duration-500 group-hover:scale-x-100"
+                />
                 <div className="space-y-3">
-                  <span className="text-xs font-mono text-[var(--accent-gold)] tabular-nums">
+                  <span className="text-xs font-mono font-semibold text-[#FDE047] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="text-base font-semibold text-[var(--white)] group-hover:text-[var(--accent-gold)] transition-colors">
+                  <h3 className="text-base font-semibold text-[var(--white)] group-hover:text-[#FDE047] transition-colors">
                     {resolvePublicText(svc.title, currentLang)}
                   </h3>
                   <p className="text-xs text-neutral-300 leading-relaxed">
                     {resolvePublicText(svc.description, currentLang)}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-2 text-xs text-neutral-400 group-hover:text-[var(--accent-gold)] transition-colors">
+                <span className="inline-flex items-center gap-2 text-xs text-neutral-300 group-hover:text-[#FDE047] transition-colors">
                   <span>{t('services.requestService')}</span>
                   <ArrowIcon direction="end" isRtl={isRtl} size={13} />
                 </span>

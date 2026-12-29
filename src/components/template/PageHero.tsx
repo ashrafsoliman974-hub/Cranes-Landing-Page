@@ -33,7 +33,7 @@ export const PageHero: React.FC<PageHeroProps> = ({ title }) => {
   return (
     <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 px-4 lg:px-0 lg:pe-12 pt-28 lg:pt-0 lg:mt-[var(--page-title-top)] lg:ms-[var(--page-title-inset)]">
       <h1
-        className={`font-bold text-[var(--white)] leading-none text-balance pointer-events-none select-none ${
+        className={`ec-hero-title-glow font-bold text-[var(--white)] leading-none text-balance pointer-events-none select-none ${
           isLatin ? 'uppercase' : ''
         }`}
         style={{

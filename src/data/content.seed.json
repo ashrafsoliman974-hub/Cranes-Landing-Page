@@ -2,45 +2,45 @@
   "heroSlides": [
     {
       "id": "hero-1",
-      "imageUrl": "/src/assets/images/crane_media_hero_1795666344039.webp",
+      "imageUrl": "/src/assets/images/service_crane_rental_1798576124278.jpg",
       "altKey": "media.alts.hero1",
       "alt": {
-        "ar": "ونش زاحف ثقيل في موقع إنشائي ليلي في مصر",
-        "en": "Heavy crawler crane operating at a twilight construction site in Egypt",
-        "zh": "埃及大型工地暮色中的重型履带式起重机",
+        "ar": "أسطول أوناش المقاولات التخصصية - كرينز جاهز للتشغيل في القاهرة",
+        "en": "Specialized Contracting - CRANES fleet lined up for dispatch in Cairo",
+        "zh": "专业工程承包 - CRANES 起重机车队在开罗整装待发",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "id": "hero-2",
-      "imageUrl": "/src/assets/images/crane_gallery_crawler_1795666344572.webp",
+      "imageUrl": "/src/assets/images/service_lift_planning_1798576108535.jpg",
       "altKey": "media.alts.hero2",
       "alt": {
-        "ar": "ونش زاحف يرفع كمرات كباري فولاذية",
-        "en": "Crawler crane lifting steel bridge girders at dusk",
-        "zh": "履带式起重机吊装钢桥箱梁",
+        "ar": "عملية رفع مزدوج لكمرة كوبري فولاذية بإشراف مهندسي كرينز",
+        "en": "Tandem heavy lift of a steel bridge girder supervised by CRANES engineers",
+        "zh": "CRANES 工程师团队指挥双机抬吊钢桥箱梁",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "id": "hero-3",
-      "imageUrl": "/src/assets/images/crane_gallery_allterrain_1795666345053.webp",
+      "imageUrl": "/src/assets/images/proj_mostorod_refinery_real_1798576108070.jpg",
       "altKey": "media.alts.hero3",
       "alt": {
-        "ar": "ونش جميع التضاريس في موقع محطة طاقة",
-        "en": "All-terrain mobile crane stationed at a power generation facility",
-        "zh": "全地形起重机在发电站项目现场",
+        "ar": "ونش جميع التضاريس يحمل شعار كرينز في مصفاة مسطرد للبترول",
+        "en": "Branded CRANES all-terrain crane operating at Mostorod Petroleum Refinery",
+        "zh": "印有 CRANES 标识的全地形起重机在莫斯托罗德炼油厂作业",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "id": "hero-4",
-      "imageUrl": "/src/assets/images/crane_gallery_port_1795666345523.webp",
+      "imageUrl": "/src/assets/images/proj_mostorod_v2_1798206330850.jpg",
       "altKey": "media.alts.hero4",
       "alt": {
-        "ar": "أوناش ثقيلة على رصيف ميناء بحري",
-        "en": "Twin heavy cranes operating on a coastal marine jetty",
-        "zh": "双台重型起重机在海运码头作业",
+        "ar": "أوناش ثقيلة تحمل شعار كرينز على رصيف ميناء العين السخنة البحري",
+        "en": "Branded CRANES heavy cranes operating on Ain Sokhna marine jetty",
+        "zh": "印有 CRANES 标识的重型起重机在苏赫奈泉港海运码头作业",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     }
@@ -48,6 +48,7 @@
   "services": [
     {
       "id": "crane-rental",
+      "imageUrl": "/src/assets/images/service_crane_rental_1798576124278.jpg",
       "title": {
         "ar": "تأجير الأوناش",
         "en": "Crane Rental",
@@ -55,14 +56,15 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "description": {
-        "ar": "تأجير الأوناش المتحركة والزاحفة قصير وطويل الأجل بقدرات من 30 إلى 800 طن مع مشغلين معتمدين وعرض سعر في نفس اليوم.",
-        "en": "Short-term and long-term mobile and crawler crane rentals from 30T to 800T with certified operators and same-day quotations.",
-        "zh": "提供 30 至 800 吨移动式及履带式设备长短期起重机租赁，配备认证操作手并提供当日报价。",
+        "ar": "تأجير الأوناش المتحركة والزاحفة قصير وطويل الأجل بقدرات من 30 إلى 800 طن مع مشغلين معتمدين وعرض سعر في نفس اليوم ودعم فني على مدار الساعة في جميع أنحاء مصر.",
+        "en": "Short-term and long-term mobile and crawler crane rentals from 30T to 800T with certified operators, same-day quotations, and 24/7 technical support nationwide across Egypt.",
+        "zh": "提供 30 至 800 吨移动式及履带式起重机长短期租赁服务，配备认证操作手、当日报价以及覆盖全埃及的 24/7 全天候技术支持。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "id": "crane-sales",
+      "imageUrl": "/src/assets/images/service_crane_sales_v2_1798576137938.jpg",
       "title": {
         "ar": "مبيعات الأوناش (جديدة ومستعملة معتمدة)",
         "en": "Crane Sales (New & Certified Used)",
@@ -70,14 +72,15 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "description": {
-        "ar": "بيع الأوناش الجديدة والمستعملة المفحوصة والمعتمدة وفق متطلبات المشاريع الصناعية والإنشائية.",
-        "en": "Supply of new and inspection-ready certified used cranes matched to industrial and infrastructure requirements.",
-        "zh": "提供符合工业与基建项目标准的全新及经检验认证的二手起重机销售服务。",
+        "ar": "توريد الأوناش الجديدة والمستعملة المفحوصة والمعتمدة بشهادات اختبار أحمال كاملة من كبرى العلامات العالمية (LIEBHERR، DEMAG، GROVE، HITACHI، KRUPP، Sumitomo، GOTTWALD).",
+        "en": "Supply of new and inspection-ready certified used cranes with full load-test documentation from leading global OEMs including LIEBHERR, DEMAG, GROVE, HITACHI, KRUPP, Sumitomo, and GOTTWALD.",
+        "zh": "提供来自 LIEBHERR、DEMAG、GROVE、HITACHI、KRUPP、Sumitomo 及 GOTTWALD 等国际品牌的全新及经载荷测试认证的二手起重机销售服务。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "id": "lift-planning",
+      "imageUrl": "/src/assets/images/service_lift_planning_1798576108535.jpg",
       "title": {
         "ar": "تخطيط الرفع الهندسي",
         "en": "Engineered Lift Planning",
@@ -85,14 +88,15 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "description": {
-        "ar": "إعداد دراسات وخطط تخطيط الرفع الهندسية وعمليات الرفع المزدوج وفق أعلى معايير السلامة الدولية.",
-        "en": "Engineered lift plans, tandem lift calculations, and rigging studies built to international safety standards.",
-        "zh": "按照国际安全标准编制工程吊装方案、双机抬吊计算与索具方案。",
+        "ar": "إعداد دراسات وخطط الرفع الهندسية، وحسابات الرفع المزدوج (Tandem Lift)، واختبار قدرة تحمل الأرضيات، وتجهيز مخططات الريجينج وفق أعلى معايير السلامة الدولية ISO 45001.",
+        "en": "Engineered lift plans, tandem lift calculations, ground-bearing pressure assessments, and rigging studies engineered to international ISO 45001 safety standards.",
+        "zh": "按照国际 ISO 45001 安全标准编制工程吊装方案、双机抬吊计算、地基承载力评估与索具配置研究。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "id": "transport-surveys",
+      "imageUrl": "/src/assets/images/service_heavy_transport_1798576107616.jpg",
       "title": {
         "ar": "النقل الثقيل ومعاينة الطرق",
         "en": "Heavy Equipment Transport & Road Surveys",
@@ -100,9 +104,9 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "description": {
-        "ar": "خدمات النقل الثقيل للمعدات وتنفيذ معاينات الطرق والتصاريح اللوجستية في جميع أنحاء مصر ومنطقة الشرق الأوسط وشمال أفريقيا.",
-        "en": "Heavy equipment transport logistics, route surveys, and mobilization coordination across Egypt and MENA.",
-        "zh": "为埃及及中东北非地区提供重型设备运输物流、路况勘察与现场调遣协调服务。",
+        "ar": "خدمات النقل الثقيل للمعدات والأثقال والأذرع الشبكية عبر تريلات متعددة المحاور مع تنفيذ معاينات الطرق واستخراج التصاريح اللوجستية في جميع أنحاء مصر ومنطقة الشرق الأوسط وشمال أفريقيا.",
+        "en": "Multi-axle lowboy transport for cranes, booms, and counterweights backed by route surveys, clearance checks, and mobilization permits across Egypt and MENA.",
+        "zh": "依托多轴平板拖车车队提供起重机、桁架臂及配重块重型运输，并配套路况勘察、净空核查及全埃及与中东北非调遣许可办理。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     }
@@ -110,6 +114,8 @@
   "articles": [
     {
       "slug": "crane-rental-guide-egypt",
+      "published": true,
+      "imageUrl": "/src/assets/images/article_rental_guide_1798576107521.jpg",
       "category": {
         "ar": "دليل المعدات",
         "en": "Equipment Guide",
@@ -124,20 +130,34 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "excerpt": {
-        "ar": "",
-        "en": "",
-        "zh": "",
-        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+        "ar": "كيف تختار نوع الونش وقدرته المناسبة لمشروعك في مصر، والفرق بين الأوناش الزاحفة وجميع التضاريس والتلسكوبية وخطوات الحجز السريع.",
+        "en": "How to select the right crane type and tonnage for projects in Egypt—comparing crawler, all-terrain, rough-terrain, and truck-mounted fleets plus booking checklists.",
+        "zh": "解析埃及工程项目如何科学选型与匹配吨位，对比履带式、全地形、越野及汽车起重机适用场景并附快速预订清单。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "seoTitle": {
+        "ar": "دليل تأجير الأوناش في مصر | المقاولات التخصصية - كرينز",
+        "en": "Crane Rental Guide in Egypt | Specialized Contracting - CRANES",
+        "zh": "埃及起重机租赁指南 | 专业工程承包 - CRANES",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "seoDescription": {
+        "ar": "دليل شامل لاختيار وتأجير الأوناش الثقيلة في مصر بقدرات من 30 إلى 800 طن مع شهادات السلامة والتشغيل المعتمد.",
+        "en": "Complete guide to selecting and renting heavy cranes in Egypt from 30T to 800T with certified operators and ISO compliance.",
+        "zh": "埃及 30T 至 800T 重型起重机选型、租赁流程与 ISO 合规安全作业完整指南。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "body": {
-        "ar": "",
-        "en": "",
-        "zh": "",
-        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+        "ar": "## اختيار الونش المناسب يبدأ من طبيعة الموقع والحمل\n\nيتطلب نجاح أي عملية رفع ثقيل في مصر توافقاً دقيقاً بين وزن الطرد، ونصف قطر العمل (Working Radius)، والارتفاع المطلوب، وطبيعة أرضية الموقع. اختيار ونش بقدرة أقل من المطلوب يعرض السلامة والجدول الزمني للخطر، بينما يؤدي اختيار قدرة مبالغ فيها إلى زيادة غير ضرورية في تكاليف النقل والتجهيز.\n\n## أبرز أنواع الأوناش المتوفرة في أسطولنا\n\n- **الأوناش الزاحفة (Crawler Cranes):** الخيار الأول للمشاريع القومية الكبرى مثل محطات الطاقة والكباري وحقول الغاز، وتتميز بثبات عالٍ وقدرة على التحرك مع الحمل.\n- **أوناش جميع التضاريس (All-Terrain Cranes):** تجمع بين سرعة التحرك على الطرق السريعة وقدرة المناورة داخل المواقع الوعرة، ومثالية لأعمال الصيانة والإنشاءات الحضرية.\n- **الأوناش ذات الذراع الشبكي (Lattice Boom Cranes):** مصممة للأحمال الفائقة والارتفاعات الشاهقة مثل توربينات الرياح وأبراج التقطير في المصافي.\n- **الأوناش المثبتة على شاحنة ووعرة التضاريس:** مثالية لعمليات الرفع المتكررة والسريعة في المصانع والمنشآت الصناعية الضيقة.\n\n## بيانات أساسية لتسريع عرض السعر\n\nللحصول على عرض سعر هندسي في نفس اليوم من فريق **المقاولات التخصصية - كرينز**، يُنصح بتجهيز النقاط التالية:\n\n1. الوزن الإجمالي للحمل شاملاً معدات الربط والريجينج.\n2. أقصى نصف قطر أفقي وأقصى ارتفاع رفع مطلوب.\n3. موقع المشروع وتفاصيل الدخول ومعاينة الأرضية.\n4. المدة المتوقعة للتأجير وتاريخ البدء المستهدف.\n\n> تمتلك شركتنا أكثر من 100 ونش بقدرات تصل إلى 800 طن مع مشغلين معتمدين وشهادات ISO 9001 وISO 14001 وISO 45001.",
+        "en": "## Choosing the Right Crane Starts with Load & Site Geometry\n\nEvery successful heavy lift in Egypt depends on matching three core parameters: total load weight (including rigging gear), working radius, and required tip height—verified against site ground conditions. Undersizing creates safety and schedule risk, while oversizing adds avoidable mobilization cost.\n\n## Core Crane Categories in Our Fleet\n\n- **Crawler Cranes:** Preferred for mega infrastructure, power stations, bridges, and gas plants due to unmatched stability and pick-and-carry capability.\n- **All-Terrain Cranes:** Combine highway travel speed with off-road jobsite agility—ideal for urban corridors, industrial maintenance, and multi-lift schedules.\n- **Lattice Boom Cranes:** Engineered for extreme capacities and very high hook heights such as wind turbines and refinery distillation columns.\n- **Truck-Mounted & Rough-Terrain Cranes:** Fast, agile solutions for tight industrial plants, steel yards, and repetitive lifting tasks.\n\n## Essential Details for a Same-Day Quotation\n\nTo receive an engineered recommendation and quotation the same day from **Specialized Contracting - CRANES**, prepare:\n\n1. Gross lift weight including hook block, slings, and spreader beams.\n2. Maximum horizontal working radius and required lifting height.\n3. Exact project location, access constraints, and ground-surface notes.\n4. Expected rental duration and target mobilization date.\n\n> Backed by 100+ cranes up to 800T, certified operators, and ISO 9001, ISO 14001, and ISO 45001 certifications.",
+        "zh": "## 正确选型始于载荷与场地工况\n\n在埃及开展重型吊装作业时，选型关键在于精准匹配总起重量（含索具重量）、作业半径与起升高度，并充分结合地基承载条件。设备偏小会带来安全与工期风险，过度超配则会增加不必要的调遣与进场成本。\n\n## 车队核心起重机类型\n\n- **履带式起重机：** 适用于发电站、桥梁及油气厂等大型基建项目，稳定性卓越并具备带载行走能力。\n- **全地形起重机：** 兼顾公路高速转场与复杂场地越野机动性，适合城区工程与工业检修。\n- **格构臂起重机：** 专为风力发电塔筒、炼油厂蒸馏塔等超大载荷与超高工况设计。\n- **汽车起重机与越野起重机：** 机动灵活，适用于狭窄厂区、钢结构堆场及高频次吊装任务。\n\n## 获取当日报价所需信息\n\n如需 **专业工程承包 - CRANES** 在当日提供技术选型与报价，建议提前确认以下要素：\n\n1. 总吊装重量（包含吊钩、吊索与平衡梁）。\n2. 最大水平作业半径及所需起升高度。\n3. 项目具体地点、进场道路限制及地面条件。\n4. 预计租赁周期与计划进场日期。\n\n> 我们拥有 100+ 台最大达 800T 的起重机设备，配备持证操作手，持有 ISO 9001、ISO 14001 及 ISO 45001 认证。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "slug": "why-hire-professional-crane-services",
+      "published": true,
+      "imageUrl": "/src/assets/images/article_pro_services_1798576108318.jpg",
       "category": {
         "ar": "العمليات الهندسية",
         "en": "Operations",
@@ -152,20 +172,34 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "excerpt": {
-        "ar": "",
-        "en": "",
-        "zh": "",
-        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+        "ar": "كيف يحمي التعاقد مع شركة أوناش معتمدة ميزانية مشروعك وجدولك الزمني ويرفع معدلات الأمان عبر التخطيط الهندسي والمعدات المفحوصة.",
+        "en": "How partnering with a certified heavy-lift contractor protects project timelines, budgets, and site safety through engineered lift planning and inspected fleets.",
+        "zh": "探讨与专业认证起重机承包商合作如何通过工程吊装方案与经检验设备保障工期、控制成本并全面提升现场安全。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "seoTitle": {
+        "ar": "لماذا تستعين بخدمات الأوناش الاحترافية | المقاولات التخصصية - كرينز",
+        "en": "Why Hire Professional Crane Services | Specialized Contracting - CRANES",
+        "zh": "为何选择专业起重机租赁服务 | 专业工程承包 - CRANES",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "seoDescription": {
+        "ar": "تعرف على المزايا الهندسية والمالية للتعاون مع شركة أوناش محترفة حاصلة على شهادات ISO وخبرة تتجاوز 35 عاماً في مصر.",
+        "en": "Discover the engineering, safety, and schedule benefits of hiring an ISO-certified crane specialist with 35+ years in Egypt.",
+        "zh": "了解在埃及与拥有 35+ 年经验及 ISO 认证的专业起重机服务商合作所带来的安全、技术与工期优势。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "body": {
-        "ar": "",
-        "en": "",
-        "zh": "",
-        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+        "ar": "## قيمة التخصص في عمليات الرفع الحرجة\n\nفي مواقع البترول والطاقة والكباري والمنشآت الصناعية، لا تُعد عملية الرفع مجرد حركة ميكانيكية عابرة، بل خطوة هندسية حرجة قد يترتب على أي خطأ فيها توقف المشروع بالكامل أو خسائر بشرية ومادية جسيمة. هنا يظهر الفارق الحقيقي بين التأجير التقليدي والعمل مع شريك متخصص مثل **المقاولات التخصصية - كرينز**.\n\n## خمس مزايا ملموسة لشركات المقاولات والمطورين\n\n1. **تخطيط رفع هندسي موثق:** نعد مخططات رفع دقيقة تشمل مراكز الثقل وتوزيع الأحمال وتخطيط الرفع المزدوج (Tandem Lift) قبل وصول الونش إلى الموقع.\n2. **أطقم تشغيل معتمدة ومؤهلة:** جميع المشغلين والملاحظين (Riggers) يحملون شهادات كفاءة معتمدة ويرتدون مهمات الوقاية الشخصية الكاملة بشعار الشركة.\n3. **جاهزية ميكانيكية مستمرة:** تخضع كل معدة لفحص يومي وصيانة وقائية واختبار أحمال سنوي من جهة ثالثة مستقلة لتقليل الأعطال غير المخططة.\n4. **التزام كامل بالجداول الزمنية:** يضمن أسطولنا المتنوع (أكثر من 100 ونش) توفر بدائل فورية وقدرة عالية على تلبية الطلبات العاجلة على مدار الساعة.\n5. **توافق كامل مع معايير الجودة والبيئة والسلامة:** نعمل تحت مظلة ISO 9001 وISO 14001 وISO 45001 المعتمدة لدى كبرى شركات البترول والكيانات القومية.\n\n> خبرة تتجاوز 35 عاماً وأكثر من 250 مشروعاً منجزاً في مصر ومنطقة الشرق الأوسط وشمال أفريقيا.",
+        "en": "## The True Value of Specialized Heavy-Lift Expertise\n\nOn refinery turnarounds, power stations, bridges, and industrial plants, heavy lifting is never a routine task—it is a critical-path engineering operation. Partnering with a specialized contractor like **Specialized Contracting - CRANES** transforms risk into predictable execution.\n\n## Five Tangible Advantages for Contractors & Owners\n\n1. **Documented Engineered Lift Plans:** Center-of-gravity checks, outrigger load calculations, and tandem-lift CAD studies are completed before mobilization.\n2. **Certified Operators & Riggers:** Every operator and signalperson holds valid third-party credentials and operates in full company-branded PPE.\n3. **Verified Mechanical Reliability:** Preventive maintenance, daily checklists, and annual independent third-party load testing keep unplanned downtime near zero.\n4. **Schedule Certainty:** With 100+ cranes across five categories, backup capacity and rapid 24/7 dispatch keep tight project milestones on track.\n5. **Full HSE & Regulatory Compliance:** ISO 9001, ISO 14001, and ISO 45001 compliance ensures seamless entry into high-security oil, gas, and national infrastructure sites.\n\n> Over 35 years of field excellence and 250+ completed projects across Egypt and MENA.",
+        "zh": "## 专业重型吊装的核心价值\n\n在炼油检修、发电厂建设、桥梁架设与工业厂房安装中，重型吊装并非普通机械操作，而是决定项目成败的关键工程环节。选择像 **专业工程承包 - CRANES** 这样经验丰富的专业承包商，可将作业风险转化为可控的标准化交付。\n\n## 为总包商与业主带来的五大优势\n\n1. **规范化的工程吊装方案：** 在设备进场前即完成重心核验、支腿反力计算及双机抬吊专项方案审批。\n2. **持证操作手与索具团队：** 全员持有第三方资质认证，规范佩戴印有公司统一标识的全套个人防护装备。\n3. **高可靠性的设备完好率：** 严格执行每日点检、预防性维保与年度独立第三方载荷测试，最大限度减少非计划停机。\n4. **可靠的工期履约能力：** 依托五大类 100+ 台设备储备与 24/7 快速响应机制，有效保障关键节点按期达成。\n5. **全面的 HSE 与合规准入：** 持有 ISO 9001、ISO 14001 及 ISO 45001 认证，满足油气田及国家级高标准工地准入要求。\n\n> 深耕埃及及中东北非市场 35+ 年，累计完成 250+ 重点工程项目。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     },
     {
       "slug": "top-crane-safety-tips-egypt",
+      "published": true,
+      "imageUrl": "/src/assets/images/article_safety_tips_1798576108772.jpg",
       "category": {
         "ar": "السلامة والجودة",
         "en": "Safety & SHEQ",
@@ -180,16 +214,28 @@
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "excerpt": {
-        "ar": "",
-        "en": "",
-        "zh": "",
-        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+        "ar": "إجراءات عملية لفحص التربة والركائز والوايرات والخطافات ومراقبة سرعة الرياح وخطوط الكهرباء قبل كل عملية رفع في مواقع مصر.",
+        "en": "Practical field safety checkpoints covering outrigger mats, wire rope and shackle inspection, coastal wind limits, power-line clearances, and certified PPE.",
+        "zh": "围绕支腿垫板、钢丝绳与卸扣检查、沿海风速限制、高压线安全距离及个体防护装备，总结埃及工地起重机实操安全要点。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "seoTitle": {
+        "ar": "أهم نصائح السلامة لتشغيل الأوناش في مصر | المقاولات التخصصية - كرينز",
+        "en": "Top Crane Safety Tips in Egypt | Specialized Contracting - CRANES",
+        "zh": "埃及起重机作业核心安全提示 | 专业工程承包 - CRANES",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "seoDescription": {
+        "ar": "أهم قواعد وإجراءات السلامة المهنية لتشغيل الأوناش الثقيلة في مواقع مصر وفق معايير ISO 45001.",
+        "en": "Essential crane operation safety rules for construction and industrial sites in Egypt following ISO 45001.",
+        "zh": "遵循 ISO 45001 标准的埃及建筑与工业工地重型起重机安全操作核心指南。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "body": {
-        "ar": "",
-        "en": "",
-        "zh": "",
-        "status": { "ar": "draft", "en": "draft", "zh": "draft" }
+        "ar": "## السلامة أولاً في كل رفعة\n\nتتنوع بيئات العمل في مصر بين المواقع الساحلية شديدة الرياح مثل خليج السويس والزعفرانة، والتربة الرملية في الصحراء، والممرات الحضرية الضيقة داخل القاهرة الكبرى. لذلك تلتزم **المقاولات التخصصية - كرينز** ببروتوكول سلامة صارم قبل رفع أي حمل.\n\n## قائمة الفحص الميداني قبل التشغيل\n\n- **فحص التربة والركائز (Outriggers):** التأكد من تسوية الأرضيات واستخدام ألواح توزيع أحمال (Crane Mats) مناسبة لمنع الهبوط المفاجئ أثناء الرفع.\n- **مراجعة الوايرات والخطافات والشدادات (Rigging Gear):** فحص الحبال السلكية، والخطافات، والأصفاد (Shackles)، وأحزمة الرفع للتحقق من خلوها من التآكل أو الشقوق أو التشوهات قبل كل وردية.\n- **مراقبة سرعة الرياح والطقس:** إيقاف عمليات الرفع فوراً عند تجاوز سرعة الرياح الحدود الآمنة الواردة في جدول أحمال الشركة المصنعة، خاصة في الموانئ ومزارع الرياح.\n- **المسافة الآمنة من خطوط الضغط العالي:** الالتزام بمسافة عزل آمنة لا تقل عن المعايير الدولية مع تعيين مراقب إشارات مخصص.\n- **ارتداء مهمات الوقاية الشخصية الكاملة:** الخوذة، والفيست العاكس، وحذاء الأمان، ونظارات الحماية إلزامية لجميع الأفراد داخل نطاق العمل.\n\n## توحيد التواصل داخل الموقع\n\nيُمنع تلقي إشارات التشغيل من أكثر من شخص واحد؛ إذ يتولى مراقب إشارات معتمد (Certified Banksman) وحده توجيه مشغل الونش باستخدام إشارات يدوية واضحة أو أجهزة لاسلكي مخصصة، مع إخلاء منطقة التأرجح بالكامل.\n\n> التزامنا الدائم بشعار (صفر حوادث) هو أساس ثقة شركائنا في كبرى المشاريع القومية منذ عام 1989.",
+        "en": "## Safety First on Every Single Lift\n\nEgyptian jobsites span high-wind coastal zones like the Gulf of Suez, shifting desert soils, and tight urban corridors in Greater Cairo. At **Specialized Contracting - CRANES**, every lift follows a strict pre-operation safety protocol.\n\n## Essential Pre-Lift Field Checklist\n\n- **Ground & Outrigger Stabilization:** Verify compacted ground conditions and deploy engineered outrigger mats to distribute bearing pressure and prevent settlement.\n- **Wire Rope, Hook & Shackle Inspection:** Inspect hoist ropes, hook blocks, latches, shackles, and slings for wear, kinks, corrosion, or deformation prior to every shift.\n- **Wind-Speed Monitoring:** Use calibrated anemometers and suspend lifting immediately if gusts exceed OEM load-chart limits—especially at ports and wind farms.\n- **Power-Line Clearance:** Maintain strict exclusion zones from overhead electrical lines and assign a dedicated spotter whenever working near live utilities.\n- **Full Certified PPE:** High-visibility safety vests, hard hats, steel-toe boots, and eye protection—clearly branded and inspected—are mandatory inside every lift zone.\n\n## Single-Point Signal Control\n\nA crane operator must respond to only one designated, certified signalperson (banksman) using standardized hand signals or dedicated radio channels, with the full swing radius barricaded against unauthorized personnel.\n\n> Our Zero-Harm culture has safeguarded Egypt's most critical infrastructure lifts since 1989.",
+        "zh": "## 每一次起吊皆以安全为先\n\n埃及工地环境跨度极大，涵盖苏伊士湾等强风沿海区域、松散沙漠地基以及大开罗密集城区。在 **专业工程承包 - CRANES**，每一次起吊都必须严格执行作业前安全核查规程。\n\n## 吊装前现场核查清单\n\n- **地基与支腿稳固性：** 确认场地平整压实，规范铺设工程支腿垫板以分散接地比压，防止起吊过程中发生不均匀沉降。\n- **钢丝绳、吊钩与卸扣检验：** 每班作业前检查钢丝绳、滑轮组、安全舌片、卸扣及吊带是否存在断丝、扭结、腐蚀或变形。\n- **风速实时监测：** 配备经校准的风速仪，特别是在港口和风电场，一旦阵风超过原厂载荷表限值必须立即停止作业。\n- **高压线安全距离：** 严守架空输电线路安全隔离距离，在带电设施附近作业时须指定专人监护。\n- **规范佩戴个体防护装备：** 作业警戒区内全员必须正确佩戴经检查合格且带有统一标识的反光背心、安全帽、防砸鞋及护目镜。\n\n## 单一指挥原则\n\n起重机操作手仅服从唯一指定的持证信号司索工（Banksman）发出的标准手势或专用对讲机指令，并严格围蔽整个回转半径区域，严禁无关人员进入。\n\n> 自 1989 年创立以来，“零事故”安全文化始终是我们在埃及重大基础设施项目中赢得信赖的基石。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       }
     }
   ],

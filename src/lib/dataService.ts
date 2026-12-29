@@ -515,7 +515,7 @@ export async function fetchReviewedProjects(): Promise<ProjectItem[]> {
     if (snap.empty) {
       return projectsSeed.projects as ProjectItem[];
     }
-    const projects = await Promise.all(
+    const projects: ProjectItem[] = await Promise.all(
       snap.docs.map(async (d, idx) => {
         const data = d.data();
         const docStatus: TranslationStatus =
@@ -529,6 +529,40 @@ export async function fetchReviewedProjects(): Promise<ProjectItem[]> {
           (p) => p.id === d.id
         );
         const rawImageUrl = String(data.imageUrl ?? '').trim();
+        const isStaleMismatchedPhoto =
+          (d.id === 'mostorod-refinery' &&
+            rawImageUrl.includes('proj_mostorod_v2_1798206330850')) ||
+          (d.id === 'sukari-gold-mine' &&
+            rawImageUrl.includes('proj_sukari_1798206311471'));
+        const resolvedImageUrl =
+          rawImageUrl && !isStaleMismatchedPhoto
+            ? await resolveMediaUrl(rawImageUrl)
+            : seedMatch?.imageUrl ?? '';
+
+        const firestoreSummary = buildTrilingual(
+          data.summaryAr,
+          data.summaryEn,
+          data.summaryZh,
+          docStatus,
+          data.summaryStatus
+        );
+        const isPlaceholderSummary =
+          Boolean(data.detailsPending) ||
+          firestoreSummary.ar.includes('التفاصيل قيد الإضافة') ||
+          firestoreSummary.en.includes('details to be added') ||
+          firestoreSummary.zh.includes('详细信息待补充');
+
+        const firestoreLocation = buildTrilingual(
+          data.locationAr,
+          data.locationEn,
+          data.locationZh,
+          docStatus,
+          data.locationStatus
+        );
+        const hasLocation =
+          Boolean(firestoreLocation.ar.trim()) ||
+          Boolean(firestoreLocation.en.trim());
+
         return {
           id: d.id,
           sector: String(data.sector ?? ''),
@@ -539,34 +573,32 @@ export async function fetchReviewedProjects(): Promise<ProjectItem[]> {
             docStatus,
             data.nameStatus
           ),
-          summary: buildTrilingual(
-            data.summaryAr,
-            data.summaryEn,
-            data.summaryZh,
-            docStatus,
-            data.summaryStatus
-          ),
-          location: buildTrilingual(
-            data.locationAr,
-            data.locationEn,
-            data.locationZh,
-            docStatus,
-            data.locationStatus
-          ),
+          summary:
+            isPlaceholderSummary && seedMatch?.summary
+              ? seedMatch.summary
+              : firestoreSummary,
+          location: hasLocation ? firestoreLocation : seedMatch?.location,
           coordinates: {
-            lat: Number(data.lat ?? 30.0444),
-            lng: Number(data.lng ?? 31.2357),
+            lat: Number(data.lat ?? seedMatch?.coordinates.lat ?? 30.0444),
+            lng: Number(data.lng ?? seedMatch?.coordinates.lng ?? 31.2357),
           },
-          imageUrl: rawImageUrl
-            ? await resolveMediaUrl(rawImageUrl)
-            : seedMatch?.imageUrl ?? '',
+          imageUrl: resolvedImageUrl,
           galleryUrls: rawGalleryUrls.filter(Boolean),
-          detailsPending: Boolean(data.detailsPending),
+          detailsPending: isPlaceholderSummary && !seedMatch ? true : false,
           order: Number(data.order ?? idx + 1),
           translationStatus: docStatus,
         };
       })
     );
+    const existingIds = new Set(projects.map((p) => p.id));
+    for (const seedProject of projectsSeed.projects as ProjectItem[]) {
+      if (!existingIds.has(seedProject.id)) {
+        projects.push({
+          ...seedProject,
+          order: seedProject.order ?? projects.length + 1,
+        });
+      }
+    }
     return projects.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   } catch {
     return projectsSeed.projects as ProjectItem[];
@@ -586,11 +618,15 @@ export async function fetchReviewedServices(): Promise<ServiceItem[]> {
     if (snap.empty) {
       return contentSeed.services as ServiceItem[];
     }
-    return snap.docs
-      .map((d, idx) => {
+    const items = await Promise.all(
+      snap.docs.map(async (d, idx) => {
         const data = d.data();
         const docStatus: TranslationStatus =
           data.translationStatus === 'draft' ? 'draft' : 'reviewed';
+        const seedMatch = (contentSeed.services as ServiceItem[]).find(
+          (s) => s.id === d.id
+        );
+        const rawImageUrl = String(data.imageUrl ?? '').trim();
         return {
           id: d.id,
           title: buildTrilingual(
@@ -607,10 +643,14 @@ export async function fetchReviewedServices(): Promise<ServiceItem[]> {
             docStatus,
             data.descriptionStatus
           ),
+          imageUrl: rawImageUrl
+            ? await resolveMediaUrl(rawImageUrl)
+            : seedMatch?.imageUrl,
           order: Number(data.order ?? idx + 1),
         };
       })
-      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    );
+    return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   } catch {
     return contentSeed.services as ServiceItem[];
   }
@@ -674,10 +714,42 @@ export async function fetchReviewedArticles(): Promise<ArticleItem[]> {
     const items = await Promise.all(
       snap.docs.map(async (d, idx) => {
         const data = d.data();
+        const slug = String(data.slug ?? d.id);
+        const seedMatch = (contentSeed.articles as ArticleItem[]).find(
+          (a) => a.slug === slug
+        );
         const docStatus: TranslationStatus =
           data.translationStatus === 'draft' ? 'draft' : 'reviewed';
+        const excerpt = buildTrilingual(
+          data.excerptAr,
+          data.excerptEn,
+          data.excerptZh,
+          docStatus,
+          data.excerptStatus
+        );
+        const body = buildTrilingual(
+          data.bodyAr,
+          data.bodyEn,
+          data.bodyZh,
+          docStatus,
+          data.bodyStatus
+        );
+        const seoTitle = buildTrilingual(
+          data.seoTitleAr,
+          data.seoTitleEn,
+          data.seoTitleZh,
+          docStatus,
+          data.seoTitleStatus
+        );
+        const seoDescription = buildTrilingual(
+          data.seoDescriptionAr,
+          data.seoDescriptionEn,
+          data.seoDescriptionZh,
+          docStatus,
+          data.seoDescriptionStatus
+        );
         return {
-          slug: String(data.slug ?? d.id),
+          slug,
           category: buildTrilingual(
             data.categoryAr,
             data.categoryEn,
@@ -685,10 +757,12 @@ export async function fetchReviewedArticles(): Promise<ArticleItem[]> {
             docStatus,
             data.categoryStatus
           ),
-          readTimeMinutes: Number(data.readTimeMinutes ?? 4),
+          readTimeMinutes: Number(
+            data.readTimeMinutes ?? seedMatch?.readTimeMinutes ?? 4
+          ),
           imageUrl: data.imageUrl
             ? await resolveMediaUrl(String(data.imageUrl))
-            : undefined,
+            : seedMatch?.imageUrl,
           title: buildTrilingual(
             data.titleAr,
             data.titleEn,
@@ -696,34 +770,20 @@ export async function fetchReviewedArticles(): Promise<ArticleItem[]> {
             docStatus,
             data.titleStatus
           ),
-          excerpt: buildTrilingual(
-            data.excerptAr,
-            data.excerptEn,
-            data.excerptZh,
-            docStatus,
-            data.excerptStatus
-          ),
-          body: buildTrilingual(
-            data.bodyAr,
-            data.bodyEn,
-            data.bodyZh,
-            docStatus,
-            data.bodyStatus
-          ),
-          seoTitle: buildTrilingual(
-            data.seoTitleAr,
-            data.seoTitleEn,
-            data.seoTitleZh,
-            docStatus,
-            data.seoTitleStatus
-          ),
-          seoDescription: buildTrilingual(
-            data.seoDescriptionAr,
-            data.seoDescriptionEn,
-            data.seoDescriptionZh,
-            docStatus,
-            data.seoDescriptionStatus
-          ),
+          excerpt:
+            excerpt.ar.trim() || excerpt.en.trim()
+              ? excerpt
+              : seedMatch?.excerpt ?? excerpt,
+          body:
+            body.ar.trim() || body.en.trim() ? body : seedMatch?.body ?? body,
+          seoTitle:
+            seoTitle.ar.trim() || seoTitle.en.trim()
+              ? seoTitle
+              : seedMatch?.seoTitle,
+          seoDescription:
+            seoDescription.ar.trim() || seoDescription.en.trim()
+              ? seoDescription
+              : seedMatch?.seoDescription,
           published: Boolean(data.published),
           order: Number(data.order ?? idx + 1),
           translationStatus: docStatus,
@@ -749,8 +809,40 @@ export async function fetchReviewedArticleBySlug(
     if (snap.exists()) {
       const data = snap.data();
       if (data.translationStatus === 'reviewed' && data.published === true) {
+        const slug = String(data.slug ?? snap.id);
+        const seedMatch = (contentSeed.articles as ArticleItem[]).find(
+          (a) => a.slug === slug
+        );
+        const excerpt = buildTrilingual(
+          data.excerptAr,
+          data.excerptEn,
+          data.excerptZh,
+          'reviewed',
+          data.excerptStatus
+        );
+        const body = buildTrilingual(
+          data.bodyAr,
+          data.bodyEn,
+          data.bodyZh,
+          'reviewed',
+          data.bodyStatus
+        );
+        const seoTitle = buildTrilingual(
+          data.seoTitleAr,
+          data.seoTitleEn,
+          data.seoTitleZh,
+          'reviewed',
+          data.seoTitleStatus
+        );
+        const seoDescription = buildTrilingual(
+          data.seoDescriptionAr,
+          data.seoDescriptionEn,
+          data.seoDescriptionZh,
+          'reviewed',
+          data.seoDescriptionStatus
+        );
         return {
-          slug: String(data.slug ?? snap.id),
+          slug,
           category: buildTrilingual(
             data.categoryAr,
             data.categoryEn,
@@ -758,10 +850,12 @@ export async function fetchReviewedArticleBySlug(
             'reviewed',
             data.categoryStatus
           ),
-          readTimeMinutes: Number(data.readTimeMinutes ?? 4),
+          readTimeMinutes: Number(
+            data.readTimeMinutes ?? seedMatch?.readTimeMinutes ?? 4
+          ),
           imageUrl: data.imageUrl
             ? await resolveMediaUrl(String(data.imageUrl))
-            : undefined,
+            : seedMatch?.imageUrl,
           title: buildTrilingual(
             data.titleAr,
             data.titleEn,
@@ -769,34 +863,20 @@ export async function fetchReviewedArticleBySlug(
             'reviewed',
             data.titleStatus
           ),
-          excerpt: buildTrilingual(
-            data.excerptAr,
-            data.excerptEn,
-            data.excerptZh,
-            'reviewed',
-            data.excerptStatus
-          ),
-          body: buildTrilingual(
-            data.bodyAr,
-            data.bodyEn,
-            data.bodyZh,
-            'reviewed',
-            data.bodyStatus
-          ),
-          seoTitle: buildTrilingual(
-            data.seoTitleAr,
-            data.seoTitleEn,
-            data.seoTitleZh,
-            'reviewed',
-            data.seoTitleStatus
-          ),
-          seoDescription: buildTrilingual(
-            data.seoDescriptionAr,
-            data.seoDescriptionEn,
-            data.seoDescriptionZh,
-            'reviewed',
-            data.seoDescriptionStatus
-          ),
+          excerpt:
+            excerpt.ar.trim() || excerpt.en.trim()
+              ? excerpt
+              : seedMatch?.excerpt ?? excerpt,
+          body:
+            body.ar.trim() || body.en.trim() ? body : seedMatch?.body ?? body,
+          seoTitle:
+            seoTitle.ar.trim() || seoTitle.en.trim()
+              ? seoTitle
+              : seedMatch?.seoTitle,
+          seoDescription:
+            seoDescription.ar.trim() || seoDescription.en.trim()
+              ? seoDescription
+              : seedMatch?.seoDescription,
           published: true,
           order: Number(data.order ?? 1),
           translationStatus: 'reviewed',

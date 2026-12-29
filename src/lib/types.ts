@@ -141,6 +141,7 @@ export interface ServiceItem {
   id: string;
   title: TrilingualText;
   description: TrilingualText;
+  imageUrl?: string;
   order?: number;
   translationStatus?: TranslationStatus;
 }

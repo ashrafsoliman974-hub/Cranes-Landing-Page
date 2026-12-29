@@ -100,7 +100,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
                     ease: MOTION_EASE.smooth,
                   }
             }
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-center brightness-[1.06] contrast-[1.05] saturate-[1.08]"
           />
         ) : (
           <div
@@ -118,6 +118,23 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
               'linear-gradient(180deg, var(--scrim-top) 0%, var(--scrim-mid) 50%, var(--scrim-bottom) 100%)',
           }}
           aria-hidden="true"
+        />
+        {/* Ambient Volumetric Golden & Crimson Spotlights */}
+        <div
+          aria-hidden="true"
+          className="ec-ambient-breathe pointer-events-none absolute -top-28 start-1/4 w-[68vw] h-[52vh] rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, var(--ambient-gold-strong) 0%, var(--ambient-gold) 42%, transparent 74%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="ec-ambient-breathe-slow pointer-events-none absolute top-1/3 -end-24 w-[48vw] h-[58vh] rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, var(--ambient-red) 0%, transparent 70%)',
+          }}
         />
       </div>
 

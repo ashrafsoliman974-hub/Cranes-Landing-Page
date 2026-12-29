@@ -902,7 +902,86 @@ html[data-theme='light'] .ec-meter-glow-danger {
   animation: ecMiniCargoDrop 5.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
+/* Global Visibility & Volumetric Lighting Animations */
+@keyframes ecLightStripSweep {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  52% {
+    opacity: 0.12;
+  }
+  70%, 100% {
+    transform: translateX(360%);
+    opacity: 0;
+  }
+}
 
+@keyframes ecAmbientBreathe {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.06) translate3d(0, 12px, 0);
+  }
+}
 
+.ec-light-strip-sweep {
+  animation: ecLightStripSweep 6.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
 
+.ec-ambient-breathe {
+  animation: ecAmbientBreathe 7.5s ease-in-out infinite;
+}
 
+.ec-ambient-breathe-slow {
+  animation: ecAmbientBreathe 10.5s ease-in-out infinite reverse;
+}
+
+.ec-hero-title-glow {
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(220, 172, 63, 0.28);
+}
+
+html[data-theme='light'] .ec-hero-title-glow {
+  text-shadow:
+    0 2px 14px rgba(255, 255, 255, 0.85),
+    0 0 24px rgba(202, 138, 4, 0.18);
+}
+
+/* Resting golden glow sheen on fleet cards */
+.ec-fleet-card-glow {
+  box-shadow:
+    0 10px 28px -14px rgba(0, 0, 0, 0.85),
+    0 0 22px -12px rgba(220, 172, 63, 0.34),
+    inset 0 1px 0 0 rgba(253, 224, 71, 0.16);
+}
+
+.ec-fleet-card-glow:hover,
+.ec-fleet-card-glow:focus-within {
+  box-shadow:
+    0 24px 48px -12px rgba(220, 172, 63, 0.56),
+    0 0 30px -6px rgba(253, 224, 71, 0.36),
+    0 0 0 1px rgba(253, 224, 71, 0.48),
+    inset 0 1px 0 0 rgba(253, 224, 71, 0.42);
+}
+
+html[data-theme='light'] .ec-fleet-card-glow {
+  box-shadow:
+    0 10px 24px -12px rgba(20, 20, 16, 0.22),
+    0 0 18px -10px rgba(180, 126, 20, 0.26),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+}
+
+html[data-theme='light'] .ec-fleet-card-glow:hover,
+html[data-theme='light'] .ec-fleet-card-glow:focus-within {
+  box-shadow:
+    0 20px 38px -12px rgba(180, 126, 20, 0.36),
+    0 0 0 1px rgba(180, 126, 20, 0.45);
+}

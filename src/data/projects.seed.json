@@ -74,15 +74,21 @@
         "zh": "达巴核电站",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "الضبعة، مطروح",
+        "en": "El Dabaa, Matrouh",
+        "zh": "马特鲁省达巴",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "أعمال الرفع الثقيل والإنشاءات لمشروع محطة الضبعة النووية (التفاصيل قيد الإضافة).",
-        "en": "Heavy lifting support at El Dabaa Nuclear Power Plant (details to be added).",
-        "zh": "达巴核电站重型吊装支持（详细信息待补充）。",
+        "ar": "توفير أوناش زاحفة ومتحركة ثقيلة مع خطط رفع هندسية معتمدة ومشغلين مرخصين لدعم أعمال الإنشاءات وتركيب الهياكل الفولاذية والمعدات الرئيسية ضمن أعلى معايير السلامة النووية والجودة ISO 45001.",
+        "en": "Deployment of heavy crawler and all-terrain cranes with engineered lift plans and certified operators supporting structural erection and major equipment installation under strict nuclear safety and ISO 45001 standards.",
+        "zh": "调遣重型履带式及全地形起重机，配备经审批的吊装方案与认证操作手，在严格的核电安全与 ISO 45001 标准下支持钢结构吊装与主设备安装作业。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 31.0442, "lng": 28.4979 },
       "imageUrl": "/src/assets/images/proj_el_dabaa_1798206269550.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "rod-el-farag-axis",
@@ -93,15 +99,21 @@
         "zh": "罗德法拉格轴线桥梁项目",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo",
+        "zh": "大开罗地区",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "عمليات رفع ثقيلة لمشروع محور روض الفرج (التفاصيل قيد الإضافة).",
-        "en": "Heavy crane operations for the Rod El Farag Axis corridor (details to be added).",
-        "zh": "罗德法拉格轴线交通走廊重型起重机作业（详细信息待补充）。",
+        "ar": "تنفيذ عمليات الرفع الثقيل وتركيب الكمرات الخرسانية والفولاذية لمحور روض الفرج وكوبري تحيا مصر المعلق بدقة عالية وتنسيق مروري متكامل على مدار الساعة.",
+        "en": "Precision heavy lifting and installation of precast concrete and steel bridge girders along the Rod El Farag Axis and Tahya Misr cable-stayed corridor with 24/7 traffic coordination.",
+        "zh": "在罗德法拉格轴线及“埃及万岁”斜拉桥走廊执行高精度重型吊装与预制混凝土梁及钢箱梁架设，配套全天候交通协调保障。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.1066, "lng": 31.2244 },
       "imageUrl": "/src/assets/images/proj_rod_el_farag_1798206271698.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "el-zomor-canal",
@@ -112,15 +124,21 @@
         "zh": "祖穆尔运河轴线桥梁项目",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "الجيزة",
+        "en": "Giza",
+        "zh": "吉萨省",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "أعمال الرفع الثقيل وتركيب الكمرات لمشروع محور ترعة الزمر ضمن قطاع الطرق والأنفاق والكباري (التفاصيل قيد الإضافة).",
-        "en": "Heavy crane lifting and bridge girder installation along the El Zomor Canal Axis corridor (details to be added).",
-        "zh": "祖穆尔运河轴线道路与桥梁走廊重型吊装及梁体安装作业（详细信息待补充）。",
+        "ar": "مناولة ورفع كمرات الكباري العملاقة داخل نطاق عمراني كثيف بمحور ترعة الزمر باستخدام أوناش تلسكوبية وزاحفة عالية المناورة وفق دراسات حمل الأرضيات ومسارات الحركة.",
+        "en": "Heavy girder handling and erection inside dense urban corridors along the El Zomor Canal Axis using high-maneuverability telescopic and crawler cranes backed by ground-bearing studies.",
+        "zh": "采用高机动性伸缩臂及履带式起重机，结合地基承载力评估方案，在祖穆尔运河轴线密集城区完成大型桥梁箱梁吊装与架设。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.0085, "lng": 31.1965 },
       "imageUrl": "/src/assets/images/proj_el_zomor_axis_v2_1798319402301.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "bahr-el-baqar-wastewater",
@@ -131,15 +149,21 @@
         "zh": "巴赫尔·巴卡尔污水处理/排水泵站",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "شرق قناة السويس",
+        "en": "East Suez Canal",
+        "zh": "苏伊士运河东岸",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "دعم أعمال الرفع الثقيل لمحطة صرف بحر البقر (التفاصيل قيد الإضافة).",
-        "en": "Heavy lifting support for Bahr El Baqar Wastewater Station (details to be added).",
-        "zh": "巴赫尔·巴卡尔污水处理/排水泵站重型吊装支持（详细信息待补充）。",
+        "ar": "دعم إنشاء أكبر محطة معالجة مياه صرف في العالم برفع وتركيب الطلمبات الغاطسة والمبادلات والهياكل الخرسانية والمعدنية الثقيلة بأطقم تشغيل معتمدة والتزام تام بمعايير البيئة والسلامة.",
+        "en": "Supporting one of the world's largest wastewater treatment plants through lifting and positioning of heavy pumps, mechanical modules, and steel structures under certified environmental and safety controls.",
+        "zh": "支持世界大型污水处理设施建设，完成重型水泵、工艺模块及钢结构构件的精准吊装就位，全面执行环保与安全管控标准。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.9781, "lng": 32.3338 },
       "imageUrl": "/src/assets/images/proj_bahr_el_baqar_1798206272731.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "10th-ramadan-wastewater",
@@ -150,15 +174,21 @@
         "zh": "斋月十日城污水处理/排水泵站",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "العاشر من رمضان، الشرقية",
+        "en": "10th of Ramadan City, Sharqia",
+        "zh": "东部省斋月十日城",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "أعمال الرفع لمحطة صرف العاشر من رمضان (التفاصيل قيد الإضافة).",
-        "en": "Crane lifting operations at 10th of Ramadan Wastewater Station (details to be added).",
-        "zh": "斋月十日城污水处理/排水泵站起重机吊装作业（详细信息待补充）。",
+        "ar": "تنفيذ أعمال الرفع الثقيل والتركيب الميكانيكي لخطوط الطرد وأحواض المعالجة ووحدات التصفية بمحطة صرف العاشر من رمضان مع استجابة تشغيلية سريعة وفحص دوري شامل للمعدات.",
+        "en": "Heavy crane lifting and mechanical erection for discharge lines, aeration basins, and filtration units at 10th of Ramadan Wastewater Station with rapid dispatch and full inspection records.",
+        "zh": "为斋月十日城污水处理站输送管线、曝气池及过滤单元提供重型吊装与机械安装服务，配备快速响应机制与完整设备检验记录。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.3064, "lng": 31.7414 },
       "imageUrl": "/src/assets/images/proj_10th_ramadan_1798206289499.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "north-giza-power-station",
@@ -169,15 +199,21 @@
         "zh": "北吉萨发电站",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "شمال الجيزة",
+        "en": "North Giza",
+        "zh": "北吉萨",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "أعمال الرفع الثقيل لمحطة توليد كهرباء شمال الجيزة (التفاصيل قيد الإضافة).",
-        "en": "Heavy lifting works at North Giza Power Station (details to be added).",
-        "zh": "北吉萨发电站重型吊装作业（详细信息待补充）。",
+        "ar": "تنفيذ عمليات رفع دقيقة للمحولات والتوربينات الغازية والغلايات المستردة للحرارة ضمن أعمال التوسعة والصيانة الدورية لمحطة كهرباء شمال الجيزة باستخدام أوناش عالية السعة.",
+        "en": "Precision rigging and heavy lifts for power transformers, gas turbines, and HRSG components during expansion and scheduled maintenance outages at North Giza Power Station.",
+        "zh": "在北吉萨发电站扩建与计划检修期间，使用大吨位起重机完成变压器、燃气轮机及余热锅炉核心部件的精准吊装。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.1684, "lng": 31.0692 },
       "imageUrl": "/src/assets/images/proj_north_giza_1798206288712.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "el-sokhna-power-station",
@@ -188,15 +224,21 @@
         "zh": "苏赫奈泉发电站",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "العين السخنة، السويس",
+        "en": "Ain Sokhna, Suez",
+        "zh": "苏伊士省苏赫奈泉",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "عمليات الرفع لمحطة كهرباء العين السخنة (التفاصيل قيد الإضافة).",
-        "en": "Crane operations at El Sokhna Power Station (details to be added).",
-        "zh": "苏赫奈泉发电站起重机作业（详细信息待补充）。",
+        "ar": "أعمال الرفع الهندسي والتركيب الميكانيكي للمداخن ووحدات التوليد البخارية والمكثفات في محطة كهرباء العين السخنة الساحلية مع احتساب أحمال الرياح ومراقبة السلامة لحظياً.",
+        "en": "Engineered heavy lifting and mechanical assembly for stacks, steam turbine halls, and condensers at the coastal El Sokhna Power Station with continuous wind-load monitoring.",
+        "zh": "在苏赫奈泉沿海发电站实施烟囱、汽轮机厂房及冷凝器重型工程吊装与机械安装，全程开展风荷载评估与安全监控。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 29.5931, "lng": 32.3414 },
       "imageUrl": "/src/assets/images/proj_el_sokhna_1798206289777.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "zafarana-wind-farm",
@@ -207,15 +249,21 @@
         "zh": "扎法拉纳风电场",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "خليج السويس، البحر الأحمر",
+        "en": "Gulf of Suez, Red Sea",
+        "zh": "红海省苏伊士湾",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "رفع وتركيب توربينات الرياح في الزعفرانة (التفاصيل قيد الإضافة).",
-        "en": "Wind turbine lifting operations at Zafarana Wind Farm (details to be added).",
-        "zh": "扎法拉纳风电场风机吊装作业（详细信息待补充）。",
+        "ar": "توفير أوناش زاحفة وتلسكوبية ذات أذرع طويلة لرفع وتركيب وصيانة أبراج وتوربينات وريش الرياح بمزرعة الزعفرانة رغم سرعات الرياح العالية والطبيعة الصحراوية الساحلية.",
+        "en": "Long-boom crawler and all-terrain crane deployment for erection, nacelle swaps, and blade maintenance at Zafarana Wind Farm under demanding Gulf of Suez wind conditions.",
+        "zh": "投入长臂履带式及全地形起重机，克服苏伊士湾强风及沿海沙漠工况，完成扎法拉纳风电场塔筒、机舱及叶片吊装与检修。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 29.1167, "lng": 32.65 },
       "imageUrl": "/src/assets/images/proj_zafarana_1798206291005.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "zohr-oil-field",
@@ -226,15 +274,21 @@
         "zh": "佐尔油气田",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "بورسعيد (المحطة البرية)",
+        "en": "Port Said (Onshore Plant)",
+        "zh": "塞得港陆上处理厂",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "عمليات الرفع الثقيل لمنشآت حقل ظهر (التفاصيل قيد الإضافة).",
-        "en": "Heavy lifting support at Zohr Field onshore facilities (details to be added).",
-        "zh": "佐尔油气田陆上设施重型吊装支持（详细信息待补充）。",
+        "ar": "خدمات رفع ثقيل معتمدة لقطاعات البترول والغاز بالمحطة البرية لحقل ظهر، تشمل تركيب الأوعية المضغوطة والضواغط وأبراج الفصل وفق اشتراطات الصحة والسلامة المهنية الصارمة.",
+        "en": "Certified oil-and-gas heavy lifting at the Zohr onshore processing plant, handling pressure vessels, compressor skids, and separation columns under strict HSE compliance.",
+        "zh": "为佐尔气田陆上处理厂提供油气级认证重型吊装服务，完成压力容器、压缩机撬块及分离塔吊装，严格符合 HSE 合规要求。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 31.2816, "lng": 32.1642 },
       "imageUrl": "/src/assets/images/proj_zohr_1798206309679.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "mostorod-refinery",
@@ -245,15 +299,46 @@
         "zh": "莫斯托罗德炼油厂",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "مسطرد، القاهرة",
+        "en": "Mostorod, Cairo",
+        "zh": "开罗莫斯托罗德",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "أعمال الرفع والصيانة الثقيلة في مصفاة مسطرد (التفاصيل قيد الإضافة).",
-        "en": "Refinery maintenance and heavy lift support at Mostorod (details to be added).",
-        "zh": "莫斯托罗德炼油厂检修与重型吊装支持（详细信息待补充）。",
+        "ar": "عمليات رفع ثقيل وإحلال وصيانة دورية داخل مصفاة مسطرد للبترول تشمل مناولة المبادلات الحرارية وأبراج التقطير وخطوط الأنابيب بفرق متخصصة ومعدات مفحوصة ومعتمدة.",
+        "en": "Turnaround maintenance and critical heavy lifts inside the inland Mostorod Petroleum Refinery, hoisting heat exchangers, distillation columns, and pipe racks with certified rigging crews.",
+        "zh": "在开罗莫斯托罗德内陆炼油厂承担停工检修与关键重型吊装任务，由持证索具团队完成换热器、蒸馏塔及管廊吊装作业。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 30.1456, "lng": 31.2947 },
+      "imageUrl": "/src/assets/images/proj_mostorod_refinery_real_1798576108070.jpg",
+      "detailsPending": false
+    },
+    {
+      "id": "ain-sokhna-port",
+      "sector": "marine",
+      "name": {
+        "ar": "أرصفة ميناء العين السخنة البحري",
+        "en": "Ain Sokhna Marine Jetty & Port",
+        "zh": "苏赫奈泉港海运码头",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "location": {
+        "ar": "ميناء العين السخنة، البحر الأحمر",
+        "en": "Ain Sokhna Port, Red Sea",
+        "zh": "红海苏赫奈泉港",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "summary": {
+        "ar": "تنفيذ عمليات الرفع المزدوج ومناولة البلوكات الخرسانية والمعدات البحرية الثقيلة فوق الأرصفة البحرية بميناء العين السخنة مع مراقبة الأحمال البحرية والرياح الساحلية على مدار الساعة.",
+        "en": "Tandem heavy lifts, precast quay wall blocks, and marine equipment handling along the offshore jetties of Ain Sokhna Port under continuous coastal wind and tidal load planning.",
+        "zh": "在苏赫奈泉港海上码头执行双机抬吊、预制沉箱及重型海工设备装卸作业，全程开展沿海风浪与载荷安全规划。",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
+      "coordinates": { "lat": 29.6606, "lng": 32.3619 },
       "imageUrl": "/src/assets/images/proj_mostorod_v2_1798206330850.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "grand-egyptian-museum",
@@ -264,15 +349,21 @@
         "zh": "大埃及博物馆",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "هضبة الأهرامات، الجيزة",
+        "en": "Giza Plateau",
+        "zh": "吉萨高原",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "دعم أعمال الرفع في مشروع المتحف المصري الكبير (التفاصيل قيد الإضافة).",
-        "en": "Heavy lifting support at the Grand Egyptian Museum site (details to be added).",
-        "zh": "大埃及博物馆工地重型吊装支持（详细信息待补充）。",
+        "ar": "مشاركة أسطول الأوناش المتحركة والزاحفة في أعمال الإنشاءات ورفع الهياكل الفولاذية للواجهة والسقف والوحدات الهندسية الدقيقة بمشروع المتحف المصري الكبير بأعلى درجات الدقة والأمان.",
+        "en": "Mobile and crawler crane support for architectural steel truss installation, facade panels, and precision engineered lifts at the iconic Grand Egyptian Museum site.",
+        "zh": "调遣移动式及履带式起重机车队支持大埃及博物馆标志性钢桁架屋顶、幕墙构件与高精度工程吊装作业。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 29.9945, "lng": 31.1194 },
       "imageUrl": "/src/assets/images/proj_grand_egyptian_museum_1798206309468.jpg",
-      "detailsPending": true
+      "detailsPending": false
     },
     {
       "id": "sukari-gold-mine",
@@ -283,15 +374,21 @@
         "zh": "苏卡里金矿",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
+      "location": {
+        "ar": "مرسى علم، الصحراء الشرقية",
+        "en": "Marsa Alam, Eastern Desert",
+        "zh": "东部沙漠马萨阿拉姆",
+        "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
+      },
       "summary": {
-        "ar": "عمليات الرفع الصناعية في منجم السكري (التفاصيل قيد الإضافة).",
-        "en": "Industrial crane lifting at Sukari Gold Mine (details to be added).",
-        "zh": "苏卡里金矿工业起重机吊装作业（详细信息待补充）。",
+        "ar": "دعم أعمال التعدين والصيانة الثقيلة في منجم السكري المكشوف بالصحراء الشرقية عبر رفع وتركيب طواحين الخام (SAG Mills) والكسارات ومكونات محطة المعالجة بأطقم تشغيل عالية الخبرة.",
+        "en": "Industrial mining lift support at the Sukari open-pit gold mine in Egypt's Eastern Desert, hoisting SAG mill shells, crusher assemblies, and mineral processing equipment.",
+        "zh": "在埃及东部沙漠苏卡里露天金矿提供重型工业吊装支持，完成半自磨机（SAG）筒体、破碎机及选矿厂核心设备安装。",
         "status": { "ar": "reviewed", "en": "reviewed", "zh": "reviewed" }
       },
       "coordinates": { "lat": 24.9489, "lng": 34.7114 },
-      "imageUrl": "/src/assets/images/proj_sukari_1798206311471.jpg",
-      "detailsPending": true
+      "imageUrl": "/src/assets/images/proj_sukari_gold_mine_real_1798576107414.jpg",
+      "detailsPending": false
     }
   ]
 }

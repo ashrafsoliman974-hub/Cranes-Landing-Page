@@ -17,34 +17,42 @@
   --overlay: rgba(0, 0, 0, 0.40);
 
   /* Theme-aware glass, scrim, fallback & CAD schematic tokens */
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --scrim-top: rgba(0, 0, 0, 0.65);
-  --scrim-mid: rgba(0, 0, 0, 0.45);
-  --scrim-bottom: rgba(0, 0, 0, 0.88);
-  --surface-fallback-a: #141410;
-  --surface-fallback-b: #0c0c0a;
-  --surface-fallback-c: #000000;
-  --surface-cad: #10100D;
-  --surface-cad-elev: #1E1E19;
-  --surface-cad-track: #24241E;
-  --surface-cad-counterweight: #3B3B38;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --scrim-top: rgba(0, 0, 0, 0.48);
+  --scrim-mid: rgba(0, 0, 0, 0.28);
+  --scrim-bottom: rgba(0, 0, 0, 0.72);
+  --surface-fallback-a: #181813;
+  --surface-fallback-b: #10100c;
+  --surface-fallback-c: #050504;
+  --surface-cad: #12120E;
+  --surface-cad-elev: #22221C;
+  --surface-cad-track: #2A2A22;
+  --surface-cad-counterweight: #42423D;
   --cad-ink: #FFFFFF;
-  --cad-muted: #D4D4D4;
-  --cad-dim: #A3A3A3;
-  --cad-grid: #737373;
-  --cad-accent: #DCAC3F;
+  --cad-muted: #E5E5E5;
+  --cad-dim: #B5B5B5;
+  --cad-grid: #858585;
+  --cad-accent: #F0BE4A;
   --cad-danger: #F87171;
-  --logo-filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.65));
+  --logo-filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.65));
+
+  /* Luminous Ambient Spotlight Tokens (Dark Mode) */
+  --ambient-gold: rgba(220, 172, 63, 0.22);
+  --ambient-gold-strong: rgba(253, 224, 71, 0.34);
+  --ambient-red: rgba(185, 28, 28, 0.18);
+  --panel-rim-glow: 0 -1px 0 0 rgba(253, 224, 71, 0.45), 0 0 38px -12px rgba(220, 172, 63, 0.28);
+  --strip-glow-bg: linear-gradient(105deg, rgba(248, 244, 232, 0.96) 0%, rgba(255, 248, 220, 0.98) 48%, rgba(238, 236, 228, 0.95) 100%);
+  --strip-rim-shadow: 0 0 36px rgba(220, 172, 63, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 18px rgba(220, 172, 63, 0.22);
 
   /* Transparent Red Glass Header Crane Strip (matches brand red #9A3034) */
-  --crane-strip-bg: linear-gradient(135deg, rgba(132, 22, 29, 0.56) 0%, rgba(74, 12, 16, 0.62) 50%, rgba(154, 48, 52, 0.52) 100%);
-  --crane-strip-border: rgba(248, 113, 113, 0.56);
-  --crane-strip-glow: 0 0 22px rgba(220, 38, 38, 0.30), inset 0 0 18px rgba(248, 113, 113, 0.22);
-  --crane-strip-ink: #FEE2E2;
-  --crane-strip-muted: rgba(254, 202, 202, 0.58);
-  --crane-strip-frost: rgba(254, 226, 226, 0.34);
-  --crane-strip-floor: rgba(248, 113, 113, 0.38);
+  --crane-strip-bg: linear-gradient(135deg, rgba(132, 22, 29, 0.38) 0%, rgba(74, 12, 16, 0.44) 50%, rgba(154, 48, 52, 0.34) 100%);
+  --crane-strip-border: rgba(253, 224, 71, 0.58);
+  --crane-strip-glow: 0 0 28px rgba(220, 172, 63, 0.34), 0 0 14px rgba(220, 38, 38, 0.36), inset 0 0 20px rgba(254, 240, 138, 0.22);
+  --crane-strip-ink: #FFFBEB;
+  --crane-strip-muted: rgba(254, 240, 138, 0.72);
+  --crane-strip-frost: rgba(254, 249, 195, 0.42);
+  --crane-strip-floor: rgba(253, 224, 71, 0.48);
 
   /* Egypt Cranes Original Brand Colors (preserved for light backgrounds / accents) */
   --brand-charcoal: #3B3B38;
@@ -127,11 +135,11 @@ html[data-theme="light"] {
   --frame: rgba(20, 20, 16, 0.35);
   --overlay: rgba(20, 20, 16, 0.45);
 
-  --glass-bg: rgba(20, 20, 16, 0.045);
-  --glass-border: rgba(20, 20, 16, 0.16);
-  --scrim-top: rgba(255, 255, 255, 0.84);
-  --scrim-mid: rgba(255, 255, 255, 0.68);
-  --scrim-bottom: rgba(255, 255, 255, 0.96);
+  --glass-bg: rgba(20, 20, 16, 0.055);
+  --glass-border: rgba(20, 20, 16, 0.18);
+  --scrim-top: rgba(255, 255, 255, 0.68);
+  --scrim-mid: rgba(255, 255, 255, 0.52);
+  --scrim-bottom: rgba(255, 255, 255, 0.88);
   --surface-fallback-a: #F4F4EE;
   --surface-fallback-b: #EBEBE4;
   --surface-fallback-c: #FFFFFF;
@@ -147,14 +155,22 @@ html[data-theme="light"] {
   --cad-danger: #B91C1C;
   --logo-filter: none;
 
+  /* Luminous Ambient Spotlight Tokens (Light Mode) */
+  --ambient-gold: rgba(202, 138, 4, 0.14);
+  --ambient-gold-strong: rgba(217, 119, 6, 0.2);
+  --ambient-red: rgba(154, 48, 52, 0.08);
+  --panel-rim-glow: 0 -1px 0 0 rgba(180, 126, 20, 0.45), 0 12px 32px -14px rgba(140, 103, 17, 0.22);
+  --strip-glow-bg: linear-gradient(105deg, rgba(235, 232, 220, 0.96) 0%, rgba(250, 240, 205, 0.98) 50%, rgba(226, 224, 212, 0.95) 100%);
+  --strip-rim-shadow: 0 6px 26px rgba(140, 103, 17, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 16px rgba(202, 138, 4, 0.14);
+
   /* Transparent Red Glass Header Crane Strip (Light / White Mode) */
-  --crane-strip-bg: linear-gradient(135deg, rgba(154, 48, 52, 0.52) 0%, rgba(112, 24, 29, 0.58) 50%, rgba(185, 28, 28, 0.46) 100%);
-  --crane-strip-border: rgba(185, 28, 28, 0.52);
-  --crane-strip-glow: 0 4px 18px rgba(154, 48, 52, 0.22), inset 0 0 16px rgba(254, 226, 226, 0.28);
-  --crane-strip-ink: #FFF1F2;
-  --crane-strip-muted: rgba(254, 226, 226, 0.65);
-  --crane-strip-frost: rgba(255, 241, 242, 0.48);
-  --crane-strip-floor: rgba(220, 38, 38, 0.38);
+  --crane-strip-bg: linear-gradient(135deg, rgba(154, 48, 52, 0.36) 0%, rgba(112, 24, 29, 0.40) 50%, rgba(185, 28, 28, 0.32) 100%);
+  --crane-strip-border: rgba(180, 126, 20, 0.62);
+  --crane-strip-glow: 0 4px 22px rgba(202, 138, 4, 0.28), inset 0 0 18px rgba(254, 249, 195, 0.30);
+  --crane-strip-ink: #FFFBEB;
+  --crane-strip-muted: rgba(254, 243, 199, 0.78);
+  --crane-strip-frost: rgba(255, 251, 235, 0.54);
+  --crane-strip-floor: rgba(217, 119, 6, 0.44);
 }
 
 /* Smooth theme-aware adaptation for existing neutral & glass utility classes in White Mode */

@@ -51,7 +51,7 @@ export const FramedImage: React.FC<FramedImageProps> = ({
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
+          className="w-full h-full object-cover brightness-[1.05] contrast-[1.06] saturate-[1.08] transition-[transform,filter] duration-[600ms] ease-out group-hover:scale-[1.06] group-hover:brightness-[1.13] group-hover:contrast-[1.08] group-hover:saturate-[1.15]"
         />
       ) : (
         <div
@@ -65,26 +65,36 @@ export const FramedImage: React.FC<FramedImageProps> = ({
         </div>
       )}
 
-      {/* Subtle gradient scrim for bracket contrast */}
+      {/* Lighter gradient scrim so photography stays bright and vivid */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-t from-black/32 via-transparent to-black/10 pointer-events-none transition-opacity duration-500 group-hover:opacity-65"
       />
 
-      {/* Top-Start L Bracket (inset ~15px start, ~30px top; arms ~200px x 70px) */}
+      {/* Specular diagonal light sheen sweeping across photo on hover */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-[30px] start-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-t border-s border-white/60 transition-transform duration-500 ease-out ${
+        className="pointer-events-none absolute inset-y-0 -start-1/2 w-1/2 opacity-0 skew-x-[-20deg] transition-[transform,opacity] duration-700 ease-out group-hover:opacity-100 group-hover:translate-x-[340%] rtl:group-hover:-translate-x-[340%]"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, rgba(254,249,195,0.28) 48%, rgba(255,255,255,0.42) 52%, transparent 100%)',
+        }}
+      />
+
+      {/* Top-Start L Bracket (inset ~15px start, ~30px top; illuminates gold on hover) */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-[30px] start-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-t border-s border-white/70 group-hover:border-[#FDE047] transition-[transform,border-color,box-shadow] duration-500 ease-out group-hover:shadow-[-2px_-2px_14px_rgba(253,224,71,0.5)] ${
           isRtl
             ? 'group-hover:translate-x-[6px] group-hover:-translate-y-[6px]'
             : 'group-hover:-translate-x-[6px] group-hover:-translate-y-[6px]'
         }`}
       />
 
-      {/* Bottom-End Mirrored L Bracket (inset ~15px end, ~30px bottom) */}
+      {/* Bottom-End Mirrored L Bracket (illuminates gold on hover) */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-[30px] end-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-b border-e border-white/60 transition-transform duration-500 ease-out ${
+        className={`pointer-events-none absolute bottom-[30px] end-[15px] w-[min(200px,72%)] h-[min(70px,38%)] border-b border-e border-white/70 group-hover:border-[#FDE047] transition-[transform,border-color,box-shadow] duration-500 ease-out group-hover:shadow-[2px_2px_14px_rgba(253,224,71,0.5)] ${
           isRtl
             ? 'group-hover:-translate-x-[6px] group-hover:translate-y-[6px]'
             : 'group-hover:translate-x-[6px] group-hover:translate-y-[6px]'
@@ -97,7 +107,7 @@ export const FramedImage: React.FC<FramedImageProps> = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         >
-          <span className="w-11 h-11 flex items-center justify-center border border-white/60 bg-black/60 text-white">
+          <span className="w-11 h-11 flex items-center justify-center border border-[#FDE047]/80 bg-black/60 text-[#FDE047] shadow-[0_0_20px_rgba(253,224,71,0.4)]">
             <ZoomIcon size={18} />
           </span>
         </span>

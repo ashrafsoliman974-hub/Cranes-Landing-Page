@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Box } from 'lucide-react';
+import { Box, Calculator, X } from 'lucide-react';
 import { Crane3DViewerOverlay } from '../components/crane3d/Crane3DViewerOverlay';
 import {
   FleetCapacityFilter,
@@ -57,15 +57,19 @@ export const FleetPage: React.FC = () => {
   } | null>(null);
   const [capacityRange, setCapacityRange] = useState<[number, number] | null>(null);
   const [scopeAllFleet, setScopeAllFleet] = useState(false);
+  const [calculatorOpen, setCalculatorOpen] = useState<boolean>(
+    () => location.hash === '#calculator'
+  );
 
   useEffect(() => {
     if (location.hash === '#calculator') {
-      requestAnimationFrame(() => {
+      setCalculatorOpen(true);
+      const timer = window.setTimeout(() => {
         document
           .getElementById('calculator')
           ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      return;
+      }, 90);
+      return () => window.clearTimeout(timer);
     }
     setActiveCategory(resolveCategory(location.hash));
   }, [location.hash]);
@@ -190,14 +194,33 @@ export const FleetPage: React.FC = () => {
                 </button>
                 <button
                   type="button"
+                  aria-expanded={calculatorOpen}
+                  aria-controls="calculator"
                   onClick={() => {
-                    navigate(`${location.pathname}#calculator`, { replace: true });
-                    document
-                      .getElementById('calculator')
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (calculatorOpen) {
+                      setCalculatorOpen(false);
+                      navigate(`${location.pathname}#${activeCategory}`, {
+                        replace: true,
+                      });
+                    } else {
+                      setCalculatorOpen(true);
+                      navigate(`${location.pathname}#calculator`, {
+                        replace: true,
+                      });
+                      window.setTimeout(() => {
+                        document
+                          .getElementById('calculator')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 90);
+                    }
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--line)]/70 text-xs text-neutral-200 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer whitespace-nowrap"
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 border text-xs transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                    calculatorOpen
+                      ? 'border-[#FDE047] bg-[#DCAC3F]/18 text-[#FDE047] shadow-[0_0_20px_rgba(220,172,63,0.35)]'
+                      : 'border-[var(--line)]/70 text-neutral-200 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]'
+                  }`}
                 >
+                  <Calculator size={14} aria-hidden="true" />
                   <span>{t('fleet.openCalculator')}</span>
                 </button>
                 <Link
@@ -250,77 +273,102 @@ export const FleetPage: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
                           duration: 0.4,
-                          delay: idx * 0.07,
+                          delay: idx * 0.05,
                           ease: MOTION_EASE.smooth,
                         }}
-                        className="shrink-0 w-[80vw] sm:w-[273px] space-y-4"
+                        className="ec-fleet-card-glow group relative shrink-0 w-[80vw] sm:w-[285px] flex flex-col border border-[#DCAC3F]/35 bg-[#12110e]/92 p-3.5 sm:p-4 overflow-hidden transition-[transform,border-color,box-shadow,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2.5 hover:border-[#FDE047]/95 hover:bg-[#171610]/96 focus-within:-translate-y-1.5 focus-within:border-[#FDE047]/90"
                       >
-                        <FramedImage
-                          src={item.imageUrl}
-                          alt={`${item.brand} ${item.model} ${item.capacity}`}
-                          aspectClass="aspect-[3/4]"
+                        {/* Always-subtle top gold rim, flares brightly on hover */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] origin-center scale-x-[0.38] opacity-75 bg-gradient-to-r from-transparent via-[#FDE047] to-transparent transition-[transform,opacity] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-focus-within:scale-x-100 group-focus-within:opacity-100"
+                          style={{ boxShadow: '0 0 12px rgba(253, 224, 71, 0.7)' }}
                         />
 
-                        <div className="space-y-2">
-                          <div
-                            className="flex items-center gap-2 text-xs text-neutral-400 tabular-nums"
-                            dir="ltr"
-                          >
-                            <span className="text-[var(--accent-gold)] font-medium">
-                              {item.brand}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span className="text-[var(--white)] font-semibold">
-                              {item.capacity}
-                            </span>
-                          </div>
+                        {/* Ambient gold spotlight radiating down from card top */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 z-0 opacity-45 transition-opacity duration-500 group-hover:opacity-100"
+                          style={{
+                            background:
+                              'radial-gradient(125% 65% at 50% 0%, rgba(253,224,71,0.16) 0%, rgba(220,172,63,0.06) 45%, rgba(220,172,63,0) 75%)',
+                          }}
+                        />
 
-                          <h3
-                            className="text-lg font-bold text-[var(--white)]"
-                            dir="ltr"
-                          >
-                            {item.brand} {item.model}
-                          </h3>
+                        <div className="relative z-10 flex flex-col space-y-4">
+                          <FramedImage
+                            src={item.imageUrl}
+                            alt={`${item.brand} ${item.model} ${item.capacity}`}
+                            aspectClass="aspect-[3/4]"
+                            className="border border-white/15 group-hover:border-[#FDE047]/65 transition-colors duration-500 shadow-[0_6px_20px_rgba(0,0,0,0.45)]"
+                          />
 
-                          {item.availability && (
-                            <div className="text-[11px] text-neutral-300">
-                              <span
-                                className={
-                                  item.availability === 'available'
-                                    ? 'text-[var(--accent-gold)]'
-                                    : 'text-neutral-400'
-                                }
-                              >
-                                {t(`fleet.availability.${item.availability}`)}
-                              </span>
+                          <div className="space-y-2">
+                            <div
+                              className="flex items-center justify-between gap-2 text-xs text-white/80 tabular-nums"
+                              dir="ltr"
+                            >
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="text-[#FDE047] font-semibold tracking-wide drop-shadow-[0_0_8px_rgba(253,224,71,0.35)]">
+                                  {item.brand}
+                                </span>
+                                <span aria-hidden="true" className="text-white/40">·</span>
+                                <span className="text-white font-bold">
+                                  {item.capacity}
+                                </span>
+                              </div>
+                              {item.availability && (
+                                <span
+                                  className={`inline-flex items-center gap-1.5 text-[10px] font-semibold shrink-0 ${
+                                    item.availability === 'available'
+                                      ? 'text-[#FEF08A]'
+                                      : 'text-white/70'
+                                  }`}
+                                >
+                                  {item.availability === 'available' && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="ec-calc-dot-gold inline-block w-1.5 h-1.5 rounded-full bg-[#FDE047]"
+                                    />
+                                  )}
+                                  {t(`fleet.availability.${item.availability}`)}
+                                </span>
+                              )}
                             </div>
-                          )}
 
-                          <div className="flex flex-wrap items-center gap-4 pt-1">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setViewerTarget({
-                                  category: item.category,
-                                  title: `${item.brand} ${item.model}`,
-                                  capacityLabel: item.capacity,
-                                  bookingHref: localizedPath(
-                                    `/contact?crane=${item.id}#book`
-                                  ),
-                                })
-                              }
-                              className="inline-flex items-center gap-1.5 text-xs text-[var(--accent-gold)] hover:text-[var(--white)] transition-colors cursor-pointer"
+                            <h3
+                              className="text-lg font-bold text-white group-hover:text-[#FEF08A] transition-colors duration-300 leading-snug drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]"
+                              dir="ltr"
                             >
-                              <Box size={13} aria-hidden="true" />
-                              <span>{t('fleet.inspect3d')}</span>
-                            </button>
-                            <Link
-                              to={localizedPath(`/contact?crane=${item.id}#book`)}
-                              className="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-[var(--accent-gold)] transition-colors"
-                            >
-                              <span>{t('fleet.bookModel')}</span>
-                              <ArrowIcon direction="end" isRtl={isRtl} size={14} />
-                            </Link>
+                              {item.brand} {item.model}
+                            </h3>
+
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 mt-1 border-t border-white/15 group-hover:border-[#FDE047]/45 transition-colors duration-300">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setViewerTarget({
+                                    category: item.category,
+                                    title: `${item.brand} ${item.model}`,
+                                    capacityLabel: item.capacity,
+                                    bookingHref: localizedPath(
+                                      `/contact?crane=${item.id}#book`
+                                    ),
+                                  })
+                                }
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FDE047] hover:text-white transition-colors cursor-pointer"
+                              >
+                                <Box size={13} aria-hidden="true" />
+                                <span>{t('fleet.inspect3d')}</span>
+                              </button>
+                              <Link
+                                to={localizedPath(`/contact?crane=${item.id}#book`)}
+                                className="inline-flex items-center gap-2 text-xs font-semibold text-white/90 hover:text-[#FDE047] transition-colors"
+                              >
+                                <span>{t('fleet.bookModel')}</span>
+                                <ArrowIcon direction="end" isRtl={isRtl} size={14} />
+                              </Link>
+                            </div>
                           </div>
                         </div>
                       </motion.div>
@@ -360,9 +408,35 @@ export const FleetPage: React.FC = () => {
               </AnimatePresence>
             </div>
           </div>
-          <div className="mt-12 border-t border-[var(--line)]/40">
-            <LiftCalculator fleetItems={items} />
-          </div>
+          <AnimatePresence initial={false}>
+            {calculatorOpen && (
+              <motion.div
+                key="fleet-lift-calculator"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: MOTION_EASE.smooth }}
+                className="relative mt-12 border-t border-[#DCAC3F]/40"
+              >
+                <div className="flex justify-end px-6 sm:px-10 lg:px-14 pt-6 -mb-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCalculatorOpen(false);
+                      navigate(`${location.pathname}#${activeCategory}`, {
+                        replace: true,
+                      });
+                    }}
+                    aria-label={t('common.close')}
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[var(--line)]/60 text-neutral-300 hover:border-[#FDE047] hover:text-[#FDE047] transition-colors cursor-pointer"
+                  >
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                </div>
+                <LiftCalculator fleetItems={items} />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </DarkPanel>
       </div>
 

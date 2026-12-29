@@ -96,7 +96,7 @@ export const CardCarousel: React.FC<CardCarouselProps> = ({
             dragState.current.moved = false;
           }
         }}
-        className={`flex items-start gap-[27px] overflow-x-auto pb-4 ps-4 pe-4 lg:ps-[36px] lg:pe-12 select-none scrollbar-none ${
+        className={`flex items-start gap-[27px] overflow-x-auto pt-5 pb-10 ps-4 pe-4 lg:ps-[36px] lg:pe-12 select-none scrollbar-none ${
           dragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
         style={{ scrollbarWidth: 'none' }}
