@@ -1299,8 +1299,16 @@ async function startServer(): Promise<void> {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { index: false }));
-    app.get('/{*splat}', (_req: Request, res: Response) => {
+    app.use(express.static(distDir));
+    app.use((req: Request, res: Response, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        next();
+        return;
+      }
+      if (req.path.startsWith('/api/')) {
+        res.status(404).json({ ok: false, error: 'not_found' });
+        return;
+      }
       const indexFile = path.join(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {
         res.sendFile(indexFile);
